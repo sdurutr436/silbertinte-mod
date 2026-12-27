@@ -368,6 +368,7 @@ Hace falta Java 25. Los comandos, desde la raíz:
 | `welt` | bioma, árboles, cristales y torres; `welt/mixin` tiene los cuatro mixins del mod |
 | `wesen` | Borrón vivo y El Borrador |
 | `buch` | cuaderno de viaje |
+| `pantalla` | piezas que comparten las pantallas: zona, casilla y botón de un solo signo |
 | `spiel` | jugador por órdenes, solo para pruebas |
 
 **Recursos generados**: texturas, modelos, recetas, textos, estructuras, `GolemModelle.java` y `WesenModelle.java` salen de los programas de Python de `herramientas/`. No se editan a mano, porque se sobrescriben.
