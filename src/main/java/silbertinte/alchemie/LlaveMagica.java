@@ -15,6 +15,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
+import silbertinte.buch.Reisebuch.Kategorie;
+import silbertinte.Estudio;
 import silbertinte.Registro;
 
 public final class LlaveMagica extends Item {
@@ -35,6 +37,7 @@ public final class LlaveMagica extends Item {
         if (cobre) {
             level.removeBlock(pos, false);
             Block.popResource(level, pos, new ItemStack(Registro.objeto("kupferrohr"), TUBERIAS));
+            if (c.getPlayer() != null) Estudio.practicar(c.getPlayer(), Kategorie.COBRE, 2);
         } else if (agachado) level.destroyBlock(pos, p == null || !p.hasInfiniteMaterials(), p);
         else {
             BlockState girado = s.rotate(Rotation.CLOCKWISE_90);

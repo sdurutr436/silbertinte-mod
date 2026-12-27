@@ -1,0 +1,111 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:component",
+  "component": "silbertinte:element",
+  "cases": [
+   {
+    "when": "silber",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallast_silber"
+    }
+   },
+   {
+    "when": "feuer",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallast_feuer"
+    }
+   },
+   {
+    "when": "wasser",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallast_wasser"
+    }
+   },
+   {
+    "when": "erde",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallast_erde"
+    }
+   },
+   {
+    "when": "wind",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallast_wind"
+    }
+   },
+   {
+    "when": "licht",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallast_licht"
+    }
+   },
+   {
+    "when": "ordnung",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallast_ordnung"
+    }
+   },
+   {
+    "when": "zerfall",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallast_zerfall"
+    }
+   },
+   {
+    "when": "blitz",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallast_blitz"
+    }
+   },
+   {
+    "when": "frost",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallast_frost"
+    }
+   },
+   {
+    "when": "metall",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallast_metall"
+    }
+   },
+   {
+    "when": "leben",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallast_leben"
+    }
+   },
+   {
+    "when": "leere",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallast_leere"
+    }
+   },
+   {
+    "when": "zeit",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallast_zeit"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "silbertinte:item/kristallast_feuer"
+  }
+ }
+}

@@ -30,7 +30,11 @@ public final class Siegelkunst {
         Registro.objeto("alltagsseite", p -> new AlltagsSeite(p.stacksTo(1)));
         Registro.objeto("omelett", p -> new net.minecraft.world.item.Item(p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(4).saturationModifier(.6F).build())));
         net.minecraftforge.event.LootTableLoadEvent.BUS.addListener(e -> { AlltagsSeite.botin(e); });
-        Registro.objeto("kristallstab", p -> new Kristallstab(p.durability(Kristallstab.CARGA + 1))); // uno de mas: la varita vacia no se rompe
+        Registro.objeto("carboncillo", p -> new Feder(p.durability(16)));
+        Registro.objeto("plumin", p -> new Feder(p.stacksTo(1)));
+        Registro.objeto("kristallast", p -> new Kristallstab(p.durability(Kristallstab.RAMA + 1), -1));
+        Registro.objeto("kristallstab", p -> new Kristallstab(p.durability(Kristallstab.CARGA + 1), 1));
+        Registro.objeto("silberstab", p -> new Kristallstab(p.durability(Kristallstab.VARA + 1).rarity(net.minecraft.world.item.Rarity.RARE), 3));
         spur = Registro.bloque("spur", SpurBlock::new, BlockBehaviour.Properties.of()
             .noCollision().instabreak().noOcclusion().sound(SoundType.WOOL).pushReaction(PushReaction.POPPED).noLootTable());
         spurEntidad = Registro.entidadBloque("spur", SpurEntidad::new, spur);

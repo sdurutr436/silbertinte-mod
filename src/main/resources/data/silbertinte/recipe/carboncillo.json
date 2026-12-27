@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  [
+   "minecraft:charcoal",
+   "minecraft:coal"
+  ],
+  "minecraft:stick"
+ ],
+ "result": {
+  "id": "silbertinte:carboncillo"
+ }
+}

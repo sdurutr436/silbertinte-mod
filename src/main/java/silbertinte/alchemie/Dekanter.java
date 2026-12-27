@@ -1,5 +1,7 @@
 package silbertinte.alchemie;
 
+import silbertinte.buch.Reisebuch.Kategorie;
+import silbertinte.Estudio;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -161,6 +163,7 @@ public class Dekanter extends BaseEntityBlock implements WorldlyContainerHolder,
                 sonar(level, pos, SoundEvents.BOTTLE_FILL);
                 if (nueva == Element.SILBER) Entdeckung.descubrir(player, "silbertinte");
                 Entdeckung.descubrir(player, "element/" + nueva.getSerializedName());
+                Estudio.practicar(player, Kategorie.TINTAS, 2);
             }
         }
         return InteractionResult.SUCCESS;

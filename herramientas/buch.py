@@ -11,8 +11,12 @@ def t(id, *v):
 
 t("start", "Cuaderno de viaje", "Travel notebook",
   "Este cuaderno espera a quien lo abra.", "This notebook is waiting for its reader.",
-  "Aquí anoto todo lo que voy descubriendo; cada hallazgo abre una página. Para empezar: busca el árbol de plata, uno solo y gigantesco en el corazón de cada arboleda, y guarda bien su madera. Fabrica un hornillo, pon encima un alambique corriente y haz tu primera tinta. Con la pluma, esa tinta y papel se dibujan los sellos; sobre cobre se inscriben piezas. Las páginas cerradas guardan una pista.",
-  "I write down everything I find here, and each discovery opens a page. To begin: find the silver tree, a single giant at the heart of each grove, and take good care of its wood. Make a burner, set an ordinary brewing stand on top and make your first ink. With the quill, that ink and some paper you can draw sigils; on copper you inscribe pieces. Closed pages keep a hint.")
+  "Aquí queda todo lo que descubro y todo lo que estudio. Se aprende de dos maneras. Mirando con la lupa gano apuntes, que valen para cualquier rama. Practicando gano práctica en la mía: destilar enseña tintas; inscribir, cobre; dibujar, sellos; lanzar con la varita, cristales; y un gólem que trabaja, gólems. Con eso se estudian las páginas marcadas con un número, de la I a la IV. Los apuntes ayudan en todas, pero del grado II en adelante la mitad ha de ser práctica propia: conviene ahondar en la rama que más guste. Las cerradas dicen qué hay que saber antes.",
+  "Everything I discover and everything I study ends up here. There are two ways to learn. Looking through the magnifier earns notes, good for any branch. Doing things earns practice in their own: distilling teaches inks; inscribing, copper; drawing, sigils; casting with a wand, crystals; and a golem at work, golems. With those I study the pages numbered I to IV. Notes help everywhere, but from grade II on half must be real practice: better go deep into the branch you like most. Closed pages say what must be known first.")
+t("lupa", "La lupa", "The magnifier",
+  "Todo empieza por mirar.", "It all starts with looking.",
+  "Mira con ella bloques y criaturas, o lo que lleves en la otra mano. Cada cosa nueva da dos apuntes, y cada criatura, cuatro; repetir no da nada. También dice qué esencias guarda: con tres cosas distintas del mismo elemento, lo reconoces y se abre su página.",
+  "Look through it at blocks and creatures, or at whatever is in your other hand. Each new thing gives two notes and each creature four; repeats give nothing. It also tells which essences a thing holds: after three different things of the same element, you recognise it and its page opens.")
 t("silberhain", "Arboleda de plata", "Silver grove",
   "Dicen que hay un bosque donde hasta la hierba es celeste.", "They say there is a forest where even the grass is pale blue.",
   "Un bosque de suelo cian pastel y hojas celestes, cian y azul eléctrico. En su corazón se alza un único árbol de plata, gigantesco; a su alrededor crecen grandes robles y robles corrientes. En superficie asoman cristales. Nadie levantó nunca un atelier aquí: los magos dibujaban fuera y venían solo a por la madera.",
@@ -149,7 +153,7 @@ HECHIZO = {
     "spur": ("Huella", "Trace", "Se coloca en el suelo y salta cuando alguien lo pisa.", "Is laid on the ground and springs when stepped on."),
 }
 for k, (ne, nn, de, dn) in HECHIZO.items():
-    t(f"siegel/{k}", ne, nn, "Una página de sello, quizá en un atelier, te lo enseñará.", "A sigil page, perhaps in an atelier, will teach you.",
+    t(f"siegel/{k}", ne, nn, "Se estudia aquí, o lo enseña una página de sello, quizá en un atelier.", "Study it here, or let a sigil page, perhaps in an atelier, teach you.",
       f"Sello de hechizo. {de} El elemento de la tinta decide el efecto. {DIBUJA[0]} La varita puede lanzarlo sin gastar papel.",
       f"A spell sigil. {dn} The ink element decides the effect. {DIBUJA[1]} The wand can cast it without paper.")
 GOLEM = {
@@ -162,8 +166,8 @@ GOLEM = {
     "laterne": ("Farol", "Lantern", "Un gólem pequeño pone antorchas en lo oscuro. Un coloso ilumina y marca a los monstruos.", "A small golem places torches in the dark. A colossus lights up and marks monsters."),
 }
 for k, (ne, nn, de, dn) in GOLEM.items():
-    t(f"siegel/{k}", ne, nn, "Una página de sello, quizá en un atelier, te lo enseñará.", "A sigil page, perhaps in an atelier, will teach you.",
-      f"Sello de gólem: dibújalo y usa el papel en el pecho de uno. {de}",
+    t(f"siegel/{k}", ne, nn, "Se estudia aquí, o lo enseña una página de sello, quizá en un atelier.", "Study it here, or let a sigil page, perhaps in an atelier, teach you.",
+      f"Sello de gólem: dibújalo delante de uno o úsale el papel en el pecho. {de}",
       f"A golem sigil: draw it and use the paper on a golem's chest. {dn}")
 ALLTAG = {
     "trocknen": ('Secar', 'Drying', 'Los marineros vuelven siempre empapados.', 'Sailors always come home soaked.', 'Seca la ropa de un soplo, apaga lo que se te haya prendido y deja como nuevas las esponjas que tengas cerca.', 'Dries your clothes in one puff, puts you out if you are burning and wrings out any sponge nearby.'),
@@ -181,7 +185,7 @@ for k, (ne, nn, pe, pn, de, dn) in ALLTAG.items():
 t("geheimnis", "Lo que hay entre líneas", "Between the lines", "Quien reúna las ocho páginas cotidianas leerá lo que nadie escribió.", "Whoever gathers the eight everyday pages will read what nobody wrote.",
   "Las ocho páginas, juntas, dicen algo más: ninguna sirve para vencer a nadie, y por eso el Borrador las dejó para el final. Acude a lo dibujado, y se le puede llamar. Pon cuatro huellas a dos pasos de un punto, una por lado, y usa en ese punto una hoja en blanco: un papel entre dos papeles emborronados, con tinta Silber arriba y tinta Leere abajo. Vendrá a borrarlo todo.",
   "Together the eight pages say something else: none of them can defeat anyone, and that is why the Eraser left them for last. It comes to whatever is drawn, and it can be called. Lay four traces two steps from one spot, one on each side, and use a blank sheet on that spot: paper between two blotted papers, Silber ink above and Leere ink below. It will come to erase everything.")
-PISTA_MARCA = ("Ocho puntos rodean el dibujo. Una página de atelier te enseñará este.", "Eight points surround the drawing. A page from an atelier will teach you this one.")
+PISTA_MARCA = ("Ocho puntos rodean el dibujo. Este se estudia, o lo enseña una página de atelier.", "Eight points surround the drawing. This one can be studied, or a page from an atelier will teach it.")
 MARCA = {
     "weit": ("Lejos (arriba)", "Far (top)", "Sellos: el doble de alcance.", "Spells: twice the reach.",
              "Gólems: buscan trabajo el doble de lejos.", "Golems: look for work twice as far."),
@@ -204,6 +208,22 @@ for k, (ne, nn, he, hn, ge, gn) in MARCA.items():
     t(f"rand/{k}", ne, nn, *PISTA_MARCA,
       f"Marca de borde. Tras trazar un sello, pulsa su punto; caben tres, sin juntar opuestas, y cada una gasta un trazo más. {he} {ge}",
       f"An edge mark. After drawing a sigil, click its point; three fit, never opposite ones, and each costs one more stroke. {hn} {gn}")
+t("carboncillo", "El carboncillo", "The charcoal stick",
+  "Antes de la tinta, un palo quemado.", "Before ink, a burnt stick.",
+  "Lo más tosco para dibujar. No necesita tinta: con papel saca hechizos sin elemento, de solo dos usos, frente a los ocho de la tinta. No admite marcas, no sirve para gólems ni escribe sobre cobre, pero con él se aprende a dibujar. Da para dieciséis dibujos.",
+  "The crudest way to draw. It needs no ink: on paper it makes spells with no element and only two uses, against eight with ink. It takes no marks, will not do for golems and cannot write on copper, but it is how one learns to draw. It lasts sixteen drawings.")
+t("plumin", "Pluma de cobre", "Copper-nib quill",
+  "A una buena pluma le cunde la tinta.", "A good quill makes ink go further.",
+  "Una pluma con punta de cobre y un poco de amatista. Hace lo mismo que la corriente y gasta la mitad de tinta, tanto al dibujar como al inscribir.",
+  "A quill with a copper nib and a touch of amethyst. It does all an ordinary one does with half the ink, both for drawing and for inscribing.")
+t("kristallast", "Rama con esquirla", "Shard twig",
+  "Un palo, una cuerda y algo que brilla.", "A stick, some string and something that glows.",
+  "La primera varita. Lanza los hechizos que sepas con el elemento de su esquirla y sin gastar papel. Tiene doce de carga, no se puede recargar y al final se parte. Agáchate y úsala para cambiar de sello.",
+  "The first wand. It casts the spells you know with the element of its shard, spending no paper. It holds twelve charge, cannot be recharged and breaks in the end. Sneak and use it to switch sigils.")
+t("silberstab", "Vara de plata", "Silver staff",
+  "Madera del árbol único y un cristal entero.", "Wood from the one tree, and a whole crystal.",
+  "Lo mejor que se puede empuñar: 160 de carga y hasta tres marcas de borde. Pide un cristal entero, arrancado con toque de seda. Para ponerle las marcas, agáchate y úsala con un papel marcado en la otra mano.",
+  "The finest thing to wield: 160 charge and up to three edge marks. It takes a whole crystal, picked with silk touch. To give it marks, sneak and use it with a marked paper in your other hand.")
 t("klecks", "Papel emborronado", "Blotted paper", "Nadie acierta todos los trazos a la primera.", "Nobody gets every stroke right first time.",
   "Un papel emborronado. Sale si el trazo no coincide con ningún sello aprendido, y la tinta se gasta igual. Tiene un efecto al azar, entre travieso e inofensivo.",
   "A smudged paper. You get one when a stroke matches no sigil you know, and the ink is still spent. Its effect is random, somewhere between harmless and mischievous.")
@@ -214,11 +234,11 @@ t("zwilling", "Hechizos gemelos", "Twin spells", "Dos hechizos que se cruzan en 
   "Cada flecha deja un momento su estela. Si otra la cruza y sus elementos combinan, se funden y estalla el compuesto: Feuer y Wind dan Blitz. Vale con otro mago, con un gólem en guardia o contigo mismo, con la varita en una mano y un papel en la otra. Las marcas de los dos se suman.",
   "Each arrow leaves its trail for a moment. If another crosses it and their elements combine, they merge and the compound bursts: Feuer and Wind make Blitz. It works with another mage, with a golem on watch, or alone, with the wand in one hand and a paper in the other. Marks from both add up.")
 t("kristallstab", "Varita de cristal", "Crystal wand", "Un bastón que bebe de los cristales.", "A rod that drinks from crystals.",
-  "Varita hecha en la mesa de trabajo con esquirlas; tiene un elemento y una carga. Lanza los sellos de hechizo aprendidos sin gastar papel. Agáchate y úsala para cambiar de sello. Se recarga en un círculo resonante.",
-  "A wand made at the crafting table with shards; it has an element and a charge. It casts the spell sigils you know without spending paper. Sneak and use it to switch sigils. Recharge it in a resonant circle.")
+  "Varita con punta de oro y 64 de carga. Lanza los hechizos aprendidos sin gastar papel. Agáchate y úsala para cambiar de sello; si llevas en la otra mano un papel con una marca de borde, se queda con ella. Se recarga en un círculo resonante.",
+  "A wand with a gold tip and 64 charge. It casts the spells you know without spending paper. Sneak and use it to switch sigils; with a paper bearing one edge mark in your other hand, it takes the mark. Recharge it in a resonant circle.")
 
-PONER = ("Colócalo y usa en su pecho un papel con un sello de gólem para despertarlo; agachado y con la mano vacía se lo quitas. El elemento de la tinta le da una mejora.",
-         "Place it and use a golem sigil paper on its chest to wake it; sneak with an empty hand to take it back. The ink element grants it a bonus.")
+PONER = ("Para despertarlo, dibuja ante él un sello de gólem o úsale el papel en el pecho; agachado y con la mano vacía se lo quitas. El elemento de la tinta le da una mejora.",
+         "To wake it, draw a golem sigil facing it or use the paper on its chest; sneak with an empty hand to take it back. The ink element grants it a bonus.")
 for k, ne, nn, pe, pn, de, dn in [
         ("lehmling", "Gólem de barro", "Clay golem", "El barro puede ponerse de pie.", "Clay can stand up.", "Gólem de arcilla de tamaño humano.", "A human sized clay golem."),
         ("silberling", "Gólem de plata", "Silver golem", "La madera de plata sirve para algo más que tinta.", "Silver wood is good for more than ink.", "Gólem de madera de plata de tamaño humano.", "A human sized silver wood golem."),
@@ -255,13 +275,15 @@ t("leitkristall", "Cristal guía", "Guide crystal", "La magia también puede via
   "A relay that channels magic as a visible beam. With the wand, touch the source and then the target, up to 16 blocks apart. It carries charge from nearby crystals to the resonant circle.")
 
 java = (RAIZ / "src/main/java/silbertinte/buch/Reisebuch.java").read_text(encoding="utf-8")  # cada entrada de Java necesita textos, y al reves
-lista = re.findall(r"^\s+(?:mundo|alquimia|sellos|alltag|golems|estructuras) (\S+) \S+$", java, re.M)
+lista = re.findall(r"^ {8}(?:mundo|tintas|cobre|sellos|cristales|golems|alltag) (\S+) \S+(?: \d \S+)?$", java, re.M)
 assert len(lista) == len(set(lista)) and set(lista) == T.keys(), f"sin texto o sobrantes: {set(lista) ^ T.keys()}"
 assert {f"element/{e}" for e in ELEMENTOS} | {f"siegel/{s}" for s in SIEGEL} <= T.keys()
 
-es = {"item.silbertinte.reisebuch": "Cuaderno de viaje", "reisebuch.silbertinte.contador": "Descubierto: %s de %s", "reisebuch.silbertinte.capa": "Capa %s"}
-en = {"item.silbertinte.reisebuch": "Travel Notebook", "reisebuch.silbertinte.contador": "Found: %s of %s", "reisebuch.silbertinte.capa": "Layer %s"}
-for k, a, b in [("mundo", "Mundo", "World"), ("alquimia", "Alquimia", "Alchemy"), ("sellos", "Sellos", "Sigils"), ("alltag", "Cotidianos", "Everyday"), ("golems", "Gólems", "Golems"), ("estructuras", "Estructuras", "Structures")]:
+es = {"item.silbertinte.reisebuch": "Cuaderno de viaje", "reisebuch.silbertinte.capa": "Capa %s", "reisebuch.silbertinte.apuntes": "Apuntes: %s",
+      "reisebuch.silbertinte.practica": "Práctica: %s · %s", "reisebuch.silbertinte.antes": "Antes hay que saber: %s", "reisebuch.silbertinte.estudiar": "Estudiar (%s)", "reisebuch.silbertinte.falta": "Te falta: %s de %s", "reisebuch.silbertinte.practicar": "Practica esta rama: %s de %s"}
+en = {"item.silbertinte.reisebuch": "Travel Notebook", "reisebuch.silbertinte.capa": "Layer %s", "reisebuch.silbertinte.apuntes": "Notes: %s",
+      "reisebuch.silbertinte.practica": "Practice: %s · %s", "reisebuch.silbertinte.antes": "You must know first: %s", "reisebuch.silbertinte.estudiar": "Study (%s)", "reisebuch.silbertinte.falta": "Not enough: %s of %s", "reisebuch.silbertinte.practicar": "Practise this branch: %s of %s"}
+for k, a, b in [("mundo", "Mundo", "World"), ("tintas", "Tintas", "Inks"), ("cobre", "Cobre", "Copper"), ("sellos", "Sellos", "Sigils"), ("cristales", "Cristales", "Crystals"), ("golems", "Gólems", "Golems"), ("alltag", "Cotidianos", "Everyday")]:
     es[f"reisebuch.silbertinte.kategorie.{k}"], en[f"reisebuch.silbertinte.kategorie.{k}"] = a, b
 for id, v in T.items():
     c = "reisebuch.silbertinte." + id.replace("/", ".")

@@ -1,5 +1,6 @@
 package silbertinte.siegel;
 
+import net.minecraft.world.InteractionHand;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -48,7 +49,7 @@ final class SiegelClient extends Screen {
     }
 
     static void abrir(Dibujo.Inscribir m) {
-        SiegelClient p = new SiegelClient(new Dibujo.Abrir(m.izquierda(), 0, 0), m.pos(), "silbertinte.inscripcion.titulo");
+        SiegelClient p = new SiegelClient(new Dibujo.Abrir(m.izquierda(), m.sabidas(), 0), m.pos(), "silbertinte.inscripcion.titulo");
         for (Inschrift i : Inschrift.para(Minecraft.getInstance().level.getBlockState(m.pos()))) p.guias.add(new Guia(i.nombre(), i.trazo, i));
         if (p.guias.isEmpty()) return;
         p.elegir(0);
@@ -71,6 +72,10 @@ final class SiegelClient extends Screen {
                 return;
             }
     }
+
+    private ItemStack pluma() { return minecraft.player.getItemInHand(datos.izquierda() ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND); }
+
+    private boolean sabida(Inschrift i) { return (datos.conocidos() & 1 << i.ordinal()) != 0; }
 
     private int iconoY(int n) { return y0 + 28 + n * 20; }
 
@@ -100,7 +105,7 @@ final class SiegelClient extends Screen {
         var inv = minecraft.player.getInventory();
         for (int i = 0; i < inv.getContainerSize(); i++) {
             Element e = Dibujo.tinta(inv.getItem(i));
-            if (e != null && !vistos.contains(e)) {
+            if (e != null && !vistos.contains(e) && Dibujo.esCarbon(inv.getItem(i)) == Dibujo.esCarbon(pluma()) && (!Dibujo.esCarbon(pluma()) || inv.getItem(i) == pluma())) {
                 vistos.add(e);
                 r.add(i);
             }
@@ -244,7 +249,7 @@ final class SiegelClient extends Screen {
         if (!tintas.contains(ranura)) ranura = tintas.isEmpty() ? -1 : tintas.getFirst();
         var inv = minecraft.player.getInventory();
         Element elemento = ranura < 0 ? null : Dibujo.tinta(inv.getItem(ranura));
-        int color = 0xFF000000 | (elemento == null ? 0x6B5A45 : elemento.color);
+        int color = 0xFF000000 | (elemento == null ? 0x6B5A45 : Dibujo.esCarbon(pluma()) ? 0x2E2A33 : elemento.color);
 
         if (guia >= 0) camino(g, guias.get(guia).trazo(), 3, 0x504A3420);
 
@@ -277,7 +282,10 @@ final class SiegelClient extends Screen {
             if (i == guia) g.outline(x - 1, y - 1, 18, 18, 0xFF4A3420);
             ItemStack sale = guias.get(i).inscripcion().objeto();
             g.item(sale, x, y);
-            if (mx >= x && mx < x + 16 && my >= y && my < y + 16) g.setTooltipForNextFrame(font, sale.getHoverName(), mx, my);
+            boolean sabida = sabida(guias.get(i).inscripcion());
+            if (!sabida) g.fill(x, y, x + 16, y + 16, 0xB0E0CCA0);
+            if (mx >= x && mx < x + 16 && my >= y && my < y + 16)
+                g.setTooltipForNextFrame(font, sabida ? sale.getHoverName() : Component.translatable("silbertinte.estudio.falta", sale.getHoverName()), mx, my);
         }
 
         if (bloque == null) for (Rand r : Rand.values()) {
@@ -300,16 +308,16 @@ final class SiegelClient extends Screen {
 
         boolean infinito = minecraft.player.hasInfiniteMaterials();
         Inschrift pide = guia < 0 ? null : guias.get(guia).inscripcion();
-        int trazos = pide != null ? pide.coste : 1 + marcas.size();
+        int trazos = Dibujo.gasto(pluma(), pide != null ? pide.coste : 1 + marcas.size());
         boolean falta = !infinito && ranura >= 0 && Dibujo.quedan(inv.getItem(ranura)) < trazos;
-        falta |= pide != null && elemento != pide.tinta;
+        falta |= pide != null && (elemento != pide.tinta || !sabida(pide));
         Component gasto = pide == null ? Component.literal("" + trazos) : Component.literal(trazos + " ").append(Component.translatable("element.silbertinte." + pide.tinta.getSerializedName()));
         if (bloque == null || pide != null) g.text(font, Component.translatable("silbertinte.siegel.pantalla.tinta", gasto), x0 + 12, y0 + 165, falta ? 0xFF8A2A1A : 0xFF4A3420, false);
 
         if (tintas.isEmpty()) centrado(g, Component.translatable("silbertinte.siegel.sin_tinta"), 181, 0xFF8A2A1A);
         if (bloque == null && !tintas.isEmpty() && Dibujo.ranuraPapel(inv) < 0 && !infinito)
             centrado(g, Component.translatable("silbertinte.siegel.sin_papel"), 165, 0xFF8A2A1A);
-        else if (nombre != null) centrado(g, nombre, 165, 0xFF4A3420);
+        else if (nombre != null) centrado(g, nombre, bloque == null ? 165 : 149, 0xFF4A3420);
         for (int i = 0; i < tintas.size(); i++) {
             int x = tintaX(i, tintas.size()), y = y0 + 178;
             ItemStack pila = inv.getItem(tintas.get(i));

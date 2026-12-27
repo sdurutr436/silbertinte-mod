@@ -1,5 +1,6 @@
 package silbertinte.golem;
 
+import silbertinte.Estudio;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -230,10 +231,8 @@ public class Golem extends PathfinderMob {
         Tracht prenda = vacia && !retira ? puesta() : Tracht.de(mano);
         if (!instala && !retira && (prenda == null || !vacia && lleva(prenda))) return InteractionResult.PASS;
         if (level().isClientSide()) return InteractionResult.SUCCESS;
-        if (dueno != null && !dueno.equals(player.getUUID())) {
-            player.sendOverlayMessage(Component.translatable("silbertinte.golem.ajeno").withStyle(ChatFormatting.RED));
-            return InteractionResult.FAIL;
-        }
+        if (instala) return poner(player, mano) ? InteractionResult.SUCCESS_SERVER : InteractionResult.FAIL;
+        if (ajeno(player)) return InteractionResult.FAIL;
         if (prenda != null) {
             ItemStack antes = getItemBySlot(prenda.hueco);
             setItemSlot(prenda.hueco, vacia ? ItemStack.EMPTY : mano.copyWithCount(1));
@@ -247,19 +246,27 @@ public class Golem extends PathfinderMob {
             return InteractionResult.SUCCESS_SERVER;
         }
         ItemStack viejo = papel();
-        if (instala) {
-            if (dueno == null) setDueno(player);
-            instalar(nuevo, e, mano.getOrDefault(Registro.RAND.get(), List.of()));
-            mano.consume(1, player);
-            Entdeckung.descubrir(player, "golem/" + tipo.id());
-            Entdeckung.descubrir(player, "tamanos");
-            playSound(SoundEvents.ENCHANTMENT_TABLE_USE, 1, coloso() ? .6F : 1.2F);
-        } else {
-            apagar();
-            playSound(SoundEvents.BOOK_PAGE_TURN, 1, .8F);
-        }
-        if (!viejo.isEmpty()) player.getInventory().placeItemBackInInventory(viejo, Prediction.SERVER_ONLY);
+        apagar();
+        playSound(SoundEvents.BOOK_PAGE_TURN, 1, .8F);
+        player.getInventory().placeItemBackInInventory(viejo, Prediction.SERVER_ONLY);
         return InteractionResult.SUCCESS_SERVER;
+    }
+
+    private boolean ajeno(Player p) {
+        if (dueno == null || dueno.equals(p.getUUID())) return false;
+        p.sendOverlayMessage(Component.translatable("silbertinte.golem.ajeno").withStyle(ChatFormatting.RED));
+        return true;
+    }
+
+    public boolean poner(Player p, ItemStack papel) { // devuelve si lo llevara
+        if (ajeno(p) || !Estudio.puede(p, "golem/" + tipo.id()) || tamano().compareTo(tipo.habitual) > 0 && !Estudio.puede(p, "tamanos")) return false;
+        ItemStack viejo = papel();
+        if (dueno == null) setDueno(p);
+        instalar(papel.get(Registro.SIEGEL.get()), papel.get(Registro.ELEMENTO.get()), papel.getOrDefault(Registro.RAND.get(), List.of()));
+        papel.consume(1, p);
+        playSound(SoundEvents.ENCHANTMENT_TABLE_USE, 1, coloso() ? .6F : 1.2F);
+        if (!viejo.isEmpty()) p.getInventory().placeItemBackInInventory(viejo, Prediction.SERVER_ONLY);
+        return true;
     }
 
     boolean lleva(Tracht t) { return getItemBySlot(t.hueco).is(Registro.objeto(t.id())); }

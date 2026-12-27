@@ -21,7 +21,7 @@ public final class PruebaBuch {
     @GameTest
     public static void textos(GameTestHelper h) {
         List<String> contrato = new ArrayList<>(List.of("klecksling", "loescher", "start", "silberhain", "silberbaum", "atelier", "silbertinte", "hornillo", "inscripcion",
-            "kristalle", "tintenglas", "klecks", "spur", "kristallstab", "leitkristall"));
+            "kristalle", "tintenglas", "klecks", "spur", "lupa", "carboncillo", "plumin", "kristallast", "kristallstab", "silberstab", "leitkristall"));
         for (Element e : Element.values()) contrato.add("element/" + e.getSerializedName());
         for (silbertinte.Inschrift i : silbertinte.Inschrift.values()) contrato.add(i.entrada());
         for (Siegel s : Siegel.values()) contrato.add(s.entrada());

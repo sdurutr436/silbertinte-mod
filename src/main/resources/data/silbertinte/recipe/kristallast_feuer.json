@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " X",
+  "SC"
+ ],
+ "key": {
+  "X": "silbertinte:splitter_feuer",
+  "C": "minecraft:string",
+  "S": "minecraft:stick"
+ },
+ "result": {
+  "id": "silbertinte:kristallast",
+  "components": {
+   "silbertinte:element": "feuer"
+  }
+ }
+}

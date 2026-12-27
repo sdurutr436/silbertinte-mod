@@ -1,5 +1,6 @@
 package silbertinte.siegel;
 
+import silbertinte.Estudio;
 import java.util.Arrays;
 import java.util.List;
 import net.minecraft.network.chat.Component;
@@ -41,7 +42,11 @@ final class SiegelSeite extends Item {
                 List<Siegel> faltan = Arrays.stream(Siegel.values()).filter(x -> !Entdeckung.conoce(p, x.entrada())).toList();
                 if (!faltan.isEmpty()) s = faltan.get(level.getRandom().nextInt(faltan.size()));
             }
-            if (s != null && Entdeckung.descubrir(p, s.entrada())) pila.consume(1, p);
+            if (s == null && !p.hasInfiniteMaterials()) { // ya los sabe todos: aun da apuntes
+                Estudio.practicar(p, silbertinte.buch.Reisebuch.Kategorie.MUNDO, 8);
+                pila.consume(1, p);
+                p.sendOverlayMessage(Component.translatable("silbertinte.estudio.repasa", 8));
+            } else if (s != null && Entdeckung.descubrir(p, s.entrada())) pila.consume(1, p);
             else p.sendOverlayMessage(Component.translatable("silbertinte.siegel.sello_sabido"));
         }
         return InteractionResult.SUCCESS;

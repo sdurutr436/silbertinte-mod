@@ -1,5 +1,6 @@
 package silbertinte.struktur;
 
+import silbertinte.siegel.Kristallstab;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -13,8 +14,7 @@ import silbertinte.Registro;
 public final class KlangkreisEntity extends KernEntity {
     KlangkreisEntity(BlockPos pos, BlockState state) { super(Strukturen.klangEntidad.get(), pos, state, 1); }
 
-    // la de la pestana de creativo no lleva elemento
-    static boolean cargable(ItemStack s) { return s.isDamageableItem() && (s.has(Registro.ELEMENTO.get()) || s.is(Registro.objeto("kristallstab"))); }
+    static boolean cargable(ItemStack s) { return Kristallstab.recargable(s); } // la de la pestana de creativo no lleva elemento
 
     @Override public boolean canPlaceItem(int i, ItemStack s) { return cargable(s) && ranuras.get(0).isEmpty(); }
 
