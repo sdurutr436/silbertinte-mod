@@ -1,0 +1,74 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "liquido": "silbertinte:block/dekanter_liquido",
+  "particle": "silbertinte:block/dekanter_cobre"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    3,
+    5
+   ],
+   "to": [
+    6,
+    5.5,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#liquido",
+     "uv": [
+      0,
+      0,
+      5,
+      2.5
+     ],
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#liquido",
+     "uv": [
+      0,
+      0,
+      5,
+      2.5
+     ],
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#liquido",
+     "uv": [
+      0,
+      0,
+      6,
+      2.5
+     ],
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#liquido",
+     "uv": [
+      0,
+      0,
+      6,
+      2.5
+     ],
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#liquido",
+     "uv": [
+      0,
+      0,
+      5,
+      6
+     ],
+     "tintindex": 0
+    }
+   }
+  }
+ ]
+}

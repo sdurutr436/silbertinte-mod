@@ -1,0 +1,48 @@
+{
+ "es": {
+  "entity.silbertinte.lehmling": "Lehmling",
+  "item.silbertinte.golem_lehmling": "Lehmling",
+  "entity.silbertinte.silberling": "Silberling",
+  "item.silbertinte.golem_silberling": "Silberling",
+  "entity.silbertinte.steinriese": "Steinriese",
+  "item.silbertinte.golem_steinriese": "Steinriese",
+  "entity.silbertinte.eichenriese": "Eichenriese",
+  "item.silbertinte.golem_eichenriese": "Eichenriese",
+  "item.silbertinte.strohhut": "Strohhut (sombrero de paja)",
+  "item.silbertinte.strohhut.ayuda": "Para un gólem: cosecha más y abona mejor",
+  "item.silbertinte.grubenhelm": "Grubenhelm (casco de minero)",
+  "item.silbertinte.grubenhelm.ayuda": "Para un gólem: pica el doble en cada golpe",
+  "item.silbertinte.rucksack": "Rucksack (mochila)",
+  "item.silbertinte.rucksack.ayuda": "Para un gólem: lleva el triple",
+  "item.silbertinte.schal": "Schal (bufanda)",
+  "item.silbertinte.schal.ayuda": "Para un gólem: no sirve para nada. Le encanta",
+  "silbertinte.golem.ajeno": "Este gólem obedece a otra persona."
+ },
+ "en": {
+  "entity.silbertinte.lehmling": "Lehmling",
+  "item.silbertinte.golem_lehmling": "Lehmling",
+  "entity.silbertinte.silberling": "Silberling",
+  "item.silbertinte.golem_silberling": "Silberling",
+  "entity.silbertinte.steinriese": "Steinriese",
+  "item.silbertinte.golem_steinriese": "Steinriese",
+  "entity.silbertinte.eichenriese": "Eichenriese",
+  "item.silbertinte.golem_eichenriese": "Eichenriese",
+  "item.silbertinte.strohhut": "Strohhut (straw hat)",
+  "item.silbertinte.strohhut.ayuda": "For a golem: bigger harvests, better growth",
+  "item.silbertinte.grubenhelm": "Grubenhelm (miner's helmet)",
+  "item.silbertinte.grubenhelm.ayuda": "For a golem: mines twice as much per swing",
+  "item.silbertinte.rucksack": "Rucksack (backpack)",
+  "item.silbertinte.rucksack.ayuda": "For a golem: carries three times as much",
+  "item.silbertinte.schal": "Schal (scarf)",
+  "item.silbertinte.schal.ayuda": "For a golem: quite useless. They love it",
+  "silbertinte.golem.ajeno": "This golem answers to someone else."
+ },
+ "tags": {
+  "silbertinte:item/golem_silberholz": [
+   {
+    "id": "silbertinte:silberbretter",
+    "required": false
+   }
+  ]
+ }
+}

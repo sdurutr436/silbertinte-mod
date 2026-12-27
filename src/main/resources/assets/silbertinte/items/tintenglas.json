@@ -1,0 +1,238 @@
+{
+ "model": {
+  "type": "minecraft:composite",
+  "models": [
+   {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:custom_model_data",
+    "fallback": {
+     "type": "minecraft:empty"
+    },
+    "entries": [
+     {
+      "threshold": 1,
+      "model": {
+       "type": "minecraft:model",
+       "model": "silbertinte:block/tintenglas_liquido_1",
+       "tints": [
+        {
+         "type": "minecraft:custom_model_data",
+         "default": 14214384
+        }
+       ]
+      }
+     },
+     {
+      "threshold": 2,
+      "model": {
+       "type": "minecraft:model",
+       "model": "silbertinte:block/tintenglas_liquido_2",
+       "tints": [
+        {
+         "type": "minecraft:custom_model_data",
+         "default": 14214384
+        }
+       ]
+      }
+     },
+     {
+      "threshold": 3,
+      "model": {
+       "type": "minecraft:model",
+       "model": "silbertinte:block/tintenglas_liquido_3",
+       "tints": [
+        {
+         "type": "minecraft:custom_model_data",
+         "default": 14214384
+        }
+       ]
+      }
+     },
+     {
+      "threshold": 4,
+      "model": {
+       "type": "minecraft:model",
+       "model": "silbertinte:block/tintenglas_liquido_4",
+       "tints": [
+        {
+         "type": "minecraft:custom_model_data",
+         "default": 14214384
+        }
+       ]
+      }
+     },
+     {
+      "threshold": 5,
+      "model": {
+       "type": "minecraft:model",
+       "model": "silbertinte:block/tintenglas_liquido_5",
+       "tints": [
+        {
+         "type": "minecraft:custom_model_data",
+         "default": 14214384
+        }
+       ]
+      }
+     },
+     {
+      "threshold": 6,
+      "model": {
+       "type": "minecraft:model",
+       "model": "silbertinte:block/tintenglas_liquido_6",
+       "tints": [
+        {
+         "type": "minecraft:custom_model_data",
+         "default": 14214384
+        }
+       ]
+      }
+     },
+     {
+      "threshold": 7,
+      "model": {
+       "type": "minecraft:model",
+       "model": "silbertinte:block/tintenglas_liquido_7",
+       "tints": [
+        {
+         "type": "minecraft:custom_model_data",
+         "default": 14214384
+        }
+       ]
+      }
+     },
+     {
+      "threshold": 8,
+      "model": {
+       "type": "minecraft:model",
+       "model": "silbertinte:block/tintenglas_liquido_8",
+       "tints": [
+        {
+         "type": "minecraft:custom_model_data",
+         "default": 14214384
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "type": "minecraft:condition",
+    "property": "minecraft:custom_model_data",
+    "on_false": {
+     "type": "minecraft:empty"
+    },
+    "on_true": {
+     "type": "minecraft:select",
+     "property": "minecraft:custom_model_data",
+     "fallback": {
+      "type": "minecraft:empty"
+     },
+     "cases": [
+      {
+       "when": "silber",
+       "model": {
+        "type": "minecraft:model",
+        "model": "silbertinte:block/etiqueta_silber"
+       }
+      },
+      {
+       "when": "feuer",
+       "model": {
+        "type": "minecraft:model",
+        "model": "silbertinte:block/etiqueta_feuer"
+       }
+      },
+      {
+       "when": "wasser",
+       "model": {
+        "type": "minecraft:model",
+        "model": "silbertinte:block/etiqueta_wasser"
+       }
+      },
+      {
+       "when": "erde",
+       "model": {
+        "type": "minecraft:model",
+        "model": "silbertinte:block/etiqueta_erde"
+       }
+      },
+      {
+       "when": "wind",
+       "model": {
+        "type": "minecraft:model",
+        "model": "silbertinte:block/etiqueta_wind"
+       }
+      },
+      {
+       "when": "licht",
+       "model": {
+        "type": "minecraft:model",
+        "model": "silbertinte:block/etiqueta_licht"
+       }
+      },
+      {
+       "when": "ordnung",
+       "model": {
+        "type": "minecraft:model",
+        "model": "silbertinte:block/etiqueta_ordnung"
+       }
+      },
+      {
+       "when": "zerfall",
+       "model": {
+        "type": "minecraft:model",
+        "model": "silbertinte:block/etiqueta_zerfall"
+       }
+      },
+      {
+       "when": "blitz",
+       "model": {
+        "type": "minecraft:model",
+        "model": "silbertinte:block/etiqueta_blitz"
+       }
+      },
+      {
+       "when": "frost",
+       "model": {
+        "type": "minecraft:model",
+        "model": "silbertinte:block/etiqueta_frost"
+       }
+      },
+      {
+       "when": "metall",
+       "model": {
+        "type": "minecraft:model",
+        "model": "silbertinte:block/etiqueta_metall"
+       }
+      },
+      {
+       "when": "leben",
+       "model": {
+        "type": "minecraft:model",
+        "model": "silbertinte:block/etiqueta_leben"
+       }
+      },
+      {
+       "when": "leere",
+       "model": {
+        "type": "minecraft:model",
+        "model": "silbertinte:block/etiqueta_leere"
+       }
+      },
+      {
+       "when": "zeit",
+       "model": {
+        "type": "minecraft:model",
+        "model": "silbertinte:block/etiqueta_zeit"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "type": "minecraft:model",
+    "model": "silbertinte:block/tintenglas"
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "C": "minecraft:copper_ingot",
+  "G": "minecraft:glass",
+  "F": "minecraft:furnace"
+ },
+ "pattern": [
+  "C C",
+  "GCG",
+  "CFC"
+ ],
+ "result": {
+  "id": "silbertinte:dekanter",
+  "count": 1
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:entity",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:ink_sac",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:klecks"
+    }
+   ]
+  }
+ ]
+}

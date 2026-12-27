@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "silbertinte:atelier_klein",
+   "required": false
+  },
+  {
+   "id": "silbertinte:atelier_hoch",
+   "required": false
+  },
+  {
+   "id": "silbertinte:atelier_ruine",
+   "required": false
+  }
+ ]
+}

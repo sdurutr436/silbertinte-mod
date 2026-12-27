@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SPS",
+  "SIS",
+  "S S"
+ ],
+ "key": {
+  "S": "minecraft:stone",
+  "P": "minecraft:carved_pumpkin",
+  "I": "minecraft:iron_block"
+ },
+ "result": {
+  "id": "silbertinte:golem_steinriese"
+ }
+}

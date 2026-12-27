@@ -1,0 +1,70 @@
+{
+ "es": {
+  "block.silbertinte.mondkolben": "Mondkolben",
+  "block.silbertinte.glutschlund": "Glutschlund",
+  "block.silbertinte.klangkreis": "Klangkreis",
+  "block.silbertinte.strukturteil": "Parte de estructura",
+  "block.silbertinte.leitkristall": "Leitkristall",
+  "silbertinte.leitkristall.ayuda": "Con la varita: clic en el origen y luego en el destino",
+  "silbertinte.leitkristall.origen": "Origen elegido. Toca ahora el destino",
+  "silbertinte.leitkristall.enlazado": "Enlace creado",
+  "silbertinte.leitkristall.borrado": "Enlace borrado",
+  "silbertinte.leitkristall.imposible": "No se puede enlazar: demasiado lejos o cerraría un bucle",
+  "silbertinte.struktur.sin_tinta": "Necesitas un tintero con tinta de plata",
+  "silbertinte.struktur.incompleta": "Al %s aún le falta algo",
+  "silbertinte.mondkolben.contiene": "Esencias:",
+  "silbertinte.mondkolben.falta": "No hay esencia suficiente"
+ },
+ "en": {
+  "block.silbertinte.mondkolben": "Mondkolben",
+  "block.silbertinte.glutschlund": "Glutschlund",
+  "block.silbertinte.klangkreis": "Klangkreis",
+  "block.silbertinte.strukturteil": "Structure part",
+  "block.silbertinte.leitkristall": "Leitkristall",
+  "silbertinte.leitkristall.ayuda": "With the staff: click the source, then the target",
+  "silbertinte.leitkristall.origen": "Source chosen. Now click the target",
+  "silbertinte.leitkristall.enlazado": "Link created",
+  "silbertinte.leitkristall.borrado": "Link removed",
+  "silbertinte.leitkristall.imposible": "Cannot link: too far away or it would form a loop",
+  "silbertinte.struktur.sin_tinta": "You need an inkwell with silver ink",
+  "silbertinte.struktur.incompleta": "The %s is still missing something",
+  "silbertinte.mondkolben.contiene": "Essences:",
+  "silbertinte.mondkolben.falta": "Not enough essence"
+ },
+ "tags": {
+  "silbertinte:block/kristalle": [
+   "minecraft:amethyst_cluster",
+   {
+    "id": "silbertinte:kristall_feuer",
+    "required": false
+   },
+   {
+    "id": "silbertinte:kristall_wasser",
+    "required": false
+   },
+   {
+    "id": "silbertinte:kristall_erde",
+    "required": false
+   },
+   {
+    "id": "silbertinte:kristall_wind",
+    "required": false
+   },
+   {
+    "id": "silbertinte:kristall_licht",
+    "required": false
+   },
+   {
+    "id": "silbertinte:kristall_ordnung",
+    "required": false
+   },
+   {
+    "id": "silbertinte:kristall_zerfall",
+    "required": false
+   }
+  ],
+  "minecraft:block/mineable/pickaxe": [
+   "silbertinte:leitkristall"
+  ]
+ }
+}

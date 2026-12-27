@@ -1,0 +1,20 @@
+modLoader="javafml"
+loaderVersion="[66,)"
+license="All Rights Reserved"
+[[mods]]
+modId="silbertinte"
+version="0.1.0"
+displayName="Silbertinte"
+description='''Magia dibujada con tinta de plata: esencias, sellos, varitas de cristal, golems y torres atelier.'''
+[[dependencies.silbertinte]]
+    modId="forge"
+    mandatory=true
+    versionRange="[66,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.silbertinte]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.3,26.4)"
+    ordering="NONE"
+    side="BOTH"

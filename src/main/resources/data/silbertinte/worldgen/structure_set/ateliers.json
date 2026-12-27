@@ -1,0 +1,26 @@
+{
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 24,
+  "separation": 9,
+  "salt": 71830412,
+  "exclusion_zone": {
+   "other_set": "silbertinte:riesenbaum",
+   "chunk_count": 7
+  }
+ },
+ "structures": [
+  {
+   "structure": "silbertinte:atelier_klein",
+   "weight": 3
+  },
+  {
+   "structure": "silbertinte:atelier_hoch",
+   "weight": 2
+  },
+  {
+   "structure": "silbertinte:atelier_ruine",
+   "weight": 2
+  }
+ ]
+}

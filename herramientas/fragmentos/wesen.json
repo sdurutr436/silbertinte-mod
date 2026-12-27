@@ -1,0 +1,33 @@
+{
+ "es": {
+  "entity.silbertinte.loescher": "Der Löscher, el Borrador",
+  "item.silbertinte.leeres_blatt": "Leeres Blatt (hoja en blanco)",
+  "item.silbertinte.weissfeder": "Weißfeder (pluma blanca, no gasta tinta)",
+  "silbertinte.loescher.borra": "El Löscher ha borrado: %s",
+  "silbertinte.loescher.huellas": "Faltan huellas alrededor: hay %s de 4",
+  "silbertinte.loescher.paz": "En un mundo pacífico no acude nadie",
+  "silbertinte.loescher.ya": "Ya hay uno cerca",
+  "silbertinte.loescher.sitio": "Aquí no cabe: necesita tres bloques y medio de alto",
+  "entity.silbertinte.klecksling": "Klecksling",
+  "item.silbertinte.klecksling": "Klecksling en su tintero",
+  "silbertinte.klecksling.sabe": "Sabe copiar: %s",
+  "silbertinte.klecksling.lleno": "Está lleno. Tendrá hambre en %s s",
+  "silbertinte.klecksling.robo": "¡Un Klecksling se ha comido tu papel!"
+ },
+ "en": {
+  "entity.silbertinte.loescher": "Der Löscher, the Eraser",
+  "item.silbertinte.leeres_blatt": "Leeres Blatt (blank sheet)",
+  "item.silbertinte.weissfeder": "Weißfeder (white quill, uses no ink)",
+  "silbertinte.loescher.borra": "The Löscher erased: %s",
+  "silbertinte.loescher.huellas": "Traces are missing around it: %s of 4",
+  "silbertinte.loescher.paz": "Nobody answers in a peaceful world",
+  "silbertinte.loescher.ya": "There is already one nearby",
+  "silbertinte.loescher.sitio": "No room here: it needs three and a half blocks of height",
+  "entity.silbertinte.klecksling": "Klecksling",
+  "item.silbertinte.klecksling": "Klecksling in an inkwell",
+  "silbertinte.klecksling.sabe": "Can copy: %s",
+  "silbertinte.klecksling.lleno": "It is full. Hungry again in %s s",
+  "silbertinte.klecksling.robo": "A Klecksling ate your paper!"
+ },
+ "tags": {}
+}

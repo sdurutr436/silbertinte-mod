@@ -1,0 +1,6 @@
+{
+ "type": "silbertinte:riesenbaum",
+ "biomes": "#silbertinte:has_structure/riesenbaum",
+ "step": "surface_structures",
+ "spawn_overrides": {}
+}

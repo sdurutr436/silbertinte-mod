@@ -1,0 +1,57 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "silbertinte:block/kupferrohr_brazo_north"
+   },
+   "when": {
+    "north": "true"
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/kupferrohr_brazo_south"
+   },
+   "when": {
+    "south": "true"
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/kupferrohr_brazo_east"
+   },
+   "when": {
+    "east": "true"
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/kupferrohr_brazo_west"
+   },
+   "when": {
+    "west": "true"
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/kupferrohr_brazo_up"
+   },
+   "when": {
+    "up": "true"
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/kupferrohr_brazo_down"
+   },
+   "when": {
+    "down": "true"
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/rohrfilter_nudo"
+   }
+  }
+ ]
+}

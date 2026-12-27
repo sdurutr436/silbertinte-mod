@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "C": "minecraft:copper_ingot",
+  "G": "minecraft:glass"
+ },
+ "pattern": [
+  " C ",
+  "G G",
+  "GGG"
+ ],
+ "result": {
+  "id": "silbertinte:tintenglas",
+  "count": 1
+ }
+}

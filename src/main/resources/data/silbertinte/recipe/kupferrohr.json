@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "C": "minecraft:copper_ingot",
+  "G": "minecraft:glass"
+ },
+ "pattern": [
+  "CCC",
+  "G G",
+  "CCC"
+ ],
+ "result": {
+  "id": "silbertinte:kupferrohr",
+  "count": 8
+ }
+}

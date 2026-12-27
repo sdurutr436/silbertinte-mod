@@ -1,0 +1,19 @@
+{
+ "values": [
+  "silbertinte:silberhain",
+  "minecraft:plains",
+  "minecraft:sunflower_plains",
+  "minecraft:forest",
+  "minecraft:flower_forest",
+  "minecraft:birch_forest",
+  "minecraft:old_growth_birch_forest",
+  "minecraft:meadow",
+  "minecraft:taiga",
+  "minecraft:snowy_taiga",
+  "minecraft:snowy_plains",
+  "minecraft:savanna",
+  "minecraft:cherry_grove",
+  "minecraft:windswept_hills",
+  "minecraft:windswept_forest"
+ ]
+}

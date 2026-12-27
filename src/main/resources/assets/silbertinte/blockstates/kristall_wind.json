@@ -1,0 +1,30 @@
+{
+ "variants": {
+  "facing=down": {
+   "model": "silbertinte:block/kristall_wind",
+   "x": 180
+  },
+  "facing=east": {
+   "model": "silbertinte:block/kristall_wind",
+   "x": 90,
+   "y": 90
+  },
+  "facing=north": {
+   "model": "silbertinte:block/kristall_wind",
+   "x": 90
+  },
+  "facing=south": {
+   "model": "silbertinte:block/kristall_wind",
+   "x": 90,
+   "y": 180
+  },
+  "facing=up": {
+   "model": "silbertinte:block/kristall_wind"
+  },
+  "facing=west": {
+   "model": "silbertinte:block/kristall_wind",
+   "x": 90,
+   "y": 270
+  }
+ }
+}

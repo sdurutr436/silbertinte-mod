@@ -1,0 +1,111 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:component",
+  "component": "silbertinte:element",
+  "cases": [
+   {
+    "when": "silber",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallstab_silber"
+    }
+   },
+   {
+    "when": "feuer",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallstab_feuer"
+    }
+   },
+   {
+    "when": "wasser",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallstab_wasser"
+    }
+   },
+   {
+    "when": "erde",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallstab_erde"
+    }
+   },
+   {
+    "when": "wind",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallstab_wind"
+    }
+   },
+   {
+    "when": "licht",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallstab_licht"
+    }
+   },
+   {
+    "when": "ordnung",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallstab_ordnung"
+    }
+   },
+   {
+    "when": "zerfall",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallstab_zerfall"
+    }
+   },
+   {
+    "when": "blitz",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallstab_blitz"
+    }
+   },
+   {
+    "when": "frost",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallstab_frost"
+    }
+   },
+   {
+    "when": "metall",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallstab_metall"
+    }
+   },
+   {
+    "when": "leben",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallstab_leben"
+    }
+   },
+   {
+    "when": "leere",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallstab_leere"
+    }
+   },
+   {
+    "when": "zeit",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/kristallstab_zeit"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "silbertinte:item/kristallstab_feuer"
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "values": [
+  "minecraft:amethyst_cluster",
+  {
+   "id": "silbertinte:kristall_feuer",
+   "required": false
+  },
+  {
+   "id": "silbertinte:kristall_wasser",
+   "required": false
+  },
+  {
+   "id": "silbertinte:kristall_erde",
+   "required": false
+  },
+  {
+   "id": "silbertinte:kristall_wind",
+   "required": false
+  },
+  {
+   "id": "silbertinte:kristall_licht",
+   "required": false
+  },
+  {
+   "id": "silbertinte:kristall_ordnung",
+   "required": false
+  },
+  {
+   "id": "silbertinte:kristall_zerfall",
+   "required": false
+  }
+ ]
+}

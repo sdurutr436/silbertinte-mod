@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "  F",
+  " N ",
+  "S  "
+ ],
+ "key": {
+  "F": "minecraft:feather",
+  "N": "minecraft:iron_nugget",
+  "S": "minecraft:stick"
+ },
+ "result": {
+  "id": "silbertinte:feder"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "silbertinte:block/glutschlund"
+  },
+  "facing=east": {
+   "model": "silbertinte:block/glutschlund",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "silbertinte:block/glutschlund",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "silbertinte:block/glutschlund",
+   "y": 270
+  }
+ }
+}

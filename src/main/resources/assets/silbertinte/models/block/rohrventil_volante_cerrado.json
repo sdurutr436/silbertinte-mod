@@ -1,0 +1,42 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "rueda": "silbertinte:block/rohrventil_volante_cerrado",
+  "eje": "silbertinte:block/rohr_nudo",
+  "particle": "silbertinte:block/rohrventil_volante_cerrado"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    12,
+    4
+   ],
+   "to": [
+    12,
+    13,
+    12
+   ],
+   "faces": {
+    "up": {
+     "texture": "#rueda",
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ]
+    },
+    "down": {
+     "texture": "#rueda",
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ]
+    }
+   }
+  }
+ ]
+}
