@@ -395,6 +395,7 @@ Hace falta Java 25. Los comandos, desde la raíz:
 **Otros documentos**:
 
 - [docs/DISENO.md](docs/DISENO.md): diseño de cada sistema, con sus reglas y medidas.
+- [docs/capturas](docs/capturas/README.md): lo que se ha visto en el juego, por temas.
 
 ## Estado y pendientes
 

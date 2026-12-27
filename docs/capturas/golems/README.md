@@ -1,0 +1,18 @@
+# Gólems de ahora: seis tipos, cinco tamaños, ropa y trabajo
+
+[Todas las capturas](../README.md)
+
+| | | | |
+|---|---|---|---|
+| [![g3](001-g3.webp)](001-g3.webp)<br>g3 | [![g1](002-g1.webp)](002-g1.webp)<br>g1 | [![g2](003-g2.webp)](003-g2.webp)<br>g2 | [![iconos](004-iconos.webp)](004-iconos.webp)<br>iconos |
+| [![lamina-barrenero](005-lamina-barrenero.webp)](005-lamina-barrenero.webp)<br>lamina-barrenero | [![lamina-minero](006-lamina-minero.webp)](006-lamina-minero.webp)<br>lamina-minero | [![lamina](007-lamina.webp)](007-lamina.webp)<br>lamina | [![2](008-2.webp)](008-2.webp)<br>2 |
+| [![3](009-3.webp)](009-3.webp)<br>3 | [![4](010-4.webp)](010-4.webp)<br>4 | [![g0a](011-g0a.webp)](011-g0a.webp)<br>g0a | [![g1a](012-g1a.webp)](012-g1a.webp)<br>g1a |
+| [![g2a](013-g2a.webp)](013-g2a.webp)<br>g2a | [![g3a](014-g3a.webp)](014-g3a.webp)<br>g3a | [![o0](015-o0.webp)](015-o0.webp)<br>o0 | [![r0](016-r0.webp)](016-r0.webp)<br>r0 |
+| [![o1](017-o1.webp)](017-o1.webp)<br>o1 | [![r1](018-r1.webp)](018-r1.webp)<br>r1 | [![o2](019-o2.webp)](019-o2.webp)<br>o2 | [![r2](020-r2.webp)](020-r2.webp)<br>r2 |
+| [![o3](021-o3.webp)](021-o3.webp)<br>o3 | [![r3](022-r3.webp)](022-r3.webp)<br>r3 | [![m0](023-m0.webp)](023-m0.webp)<br>m0 | [![m1](024-m1.webp)](024-m1.webp)<br>m1 |
+| [![m2](025-m2.webp)](025-m2.webp)<br>m2 | [![m3](026-m3.webp)](026-m3.webp)<br>m3 | [![m4](027-m4.webp)](027-m4.webp)<br>m4 | [![m5](028-m5.webp)](028-m5.webp)<br>m5 |
+| [![w0](029-w0.webp)](029-w0.webp)<br>w0 | [![w1](030-w1.webp)](030-w1.webp)<br>w1 | [![w2](031-w2.webp)](031-w2.webp)<br>w2 | [![w3](032-w3.webp)](032-w3.webp)<br>w3 |
+| [![w4](033-w4.webp)](033-w4.webp)<br>w4 | [![w5](034-w5.webp)](034-w5.webp)<br>w5 | [![n-lehmling](035-n-lehmling.webp)](035-n-lehmling.webp)<br>n-lehmling | [![n-silberling](036-n-silberling.webp)](036-n-silberling.webp)<br>n-silberling |
+| [![n-steinriese](037-n-steinriese.webp)](037-n-steinriese.webp)<br>n-steinriese | [![n-eichenriese](038-n-eichenriese.webp)](038-n-eichenriese.webp)<br>n-eichenriese | [![n-minero](039-n-minero.webp)](039-n-minero.webp)<br>n-minero | [![n-barrenero](040-n-barrenero.webp)](040-n-barrenero.webp)<br>n-barrenero |
+| [![m-lehmling](041-m-lehmling.webp)](041-m-lehmling.webp)<br>m-lehmling | [![m-silberling](042-m-silberling.webp)](042-m-silberling.webp)<br>m-silberling | [![m-steinriese](043-m-steinriese.webp)](043-m-steinriese.webp)<br>m-steinriese | [![m-eichenriese](044-m-eichenriese.webp)](044-m-eichenriese.webp)<br>m-eichenriese |
+| [![m-minero](045-m-minero.webp)](045-m-minero.webp)<br>m-minero | [![m-barrenero](046-m-barrenero.webp)](046-m-barrenero.webp)<br>m-barrenero | | |
