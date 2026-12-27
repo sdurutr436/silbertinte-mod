@@ -20,6 +20,8 @@ public enum Tipo {
         this.dano = dano;
     }
 
+    public float alto(Tamano g) { return this == LEHMLING && g == Tamano.COLOSO ? 4 : g.alto; } // el haniwa saca un bloque a los demas
+
     public double vida(Tamano g) { return vida * g.vida / habitual.vida; }
 
     public double velocidad(Tamano g) { return velocidad * g.velocidad / habitual.velocidad; }

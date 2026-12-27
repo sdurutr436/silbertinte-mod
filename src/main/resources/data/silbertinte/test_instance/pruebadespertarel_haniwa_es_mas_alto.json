@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:function",
+ "function": "silbertinte:pruebadespertarel_haniwa_es_mas_alto",
+ "environment": "minecraft:default",
+ "structure": "silbertinte:golem_llano",
+ "max_ticks": 100,
+ "sky_access": false
+}

@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
+import java.util.function.ToDoubleFunction;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
@@ -24,7 +25,7 @@ final class GolemModelo extends EntityModel<GolemEstado> {
         super(raiz);
         this.tipo = tipo;
         this.tamano = tamano;
-        k = tamano.alto / tipo.habitual.alto;
+        k = tipo.alto(tamano) / tipo.habitual.alto;
         ritmo = RITMO[tamano.ordinal()] / RITMO[tipo.habitual.ordinal()];
         animacion = Animacion.de(tipo);
         piezas = raiz.createPartLookup();
@@ -48,12 +49,15 @@ final class GolemModelo extends EntityModel<GolemEstado> {
         super.setupAnim(s);
         destapar(s);
         if (s.siegel == null) {
-            GolemModelle.apagar(GolemRutas.clave(tipo, tamano), this::pieza);
+            apagar(p -> 1);
             return;
         }
         float fase = s.walkAnimationPos * ritmo * animacion.cadencia(), paso = Math.min(s.walkAnimationSpeed * 1.5F, 1);
         animacion.mover(this, s, new Compas(fase, paso, s.ageInTicks, Mth.sin(s.accion * Mth.PI)));
+        AnimacionDespertar.mover(this, s);
     }
+
+    void apagar(ToDoubleFunction<String> peso) { GolemModelle.apagar(GolemRutas.clave(tipo, tamano), this::pieza, peso); }
 
     private void destapar(GolemEstado s) { // la ropa sustituye a lo que cubre
         pieza("capa").visible = pieza("cesta").visible = !s.ropa.contains(Tracht.RUCKSACK);

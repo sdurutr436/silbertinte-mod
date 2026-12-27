@@ -16,7 +16,7 @@ TRAZOS = {"ernte": [6, 7, 8, 7, 4, 0, 4, 2], "faeller": [7, 4, 3, 1, 5, 4], "wac
 
 def modelo_java(todos):
     s = ["package silbertinte.golem;", "",
-         "import java.util.Set;", "import java.util.function.Function;",
+         "import java.util.Set;", "import java.util.function.Function;", "import java.util.function.ToDoubleFunction;",
          "import net.minecraft.client.model.geom.ModelPart;",
          "import net.minecraft.client.model.geom.PartPose;",
          "import net.minecraft.client.model.geom.builders.CubeDeformation;",
@@ -31,19 +31,19 @@ def modelo_java(todos):
          "        return switch (cuerpo) {"]
     s += [f'            case "{n}" -> {n}();' for n in todos]
     s += ["            default -> throw new IllegalArgumentException(cuerpo);", "        };", "    }", "",
-          "    static void apagar(String cuerpo, Function<String, ModelPart> pieza) {",
+          "    static void apagar(String cuerpo, Function<String, ModelPart> pieza, ToDoubleFunction<String> peso) {",
           "        switch (cuerpo) {"]
     for nombre, (cuerpo, _, _) in todos.items():
         if not cuerpo.inerte: continue
         s.append(f'            case "{nombre}" -> {{')
         for parte, v in cuerpo.inerte.items():
             assert any(p.nombre == parte for p in cuerpo.piezas), parte
-            s.append(f"                suma(pieza.apply(\"{parte}\"), {', '.join(num(x) for x in v)});")
+            s.append(f"                suma(pieza.apply(\"{parte}\"), (float) peso.applyAsDouble(\"{parte}\"), {', '.join(num(x) for x in v)});")
         s.append("            }")
     s += ["            default -> throw new IllegalArgumentException(cuerpo);", "        }", "    }", "",
-          "    private static void suma(ModelPart p, float x, float y, float z, float rx, float ry, float rz) {",
-          "        p.x += x;", "        p.y += y;", "        p.z += z;",
-          "        p.xRot += rx;", "        p.yRot += ry;", "        p.zRot += rz;", "    }"]
+          "    private static void suma(ModelPart p, float peso, float x, float y, float z, float rx, float ry, float rz) {",
+          "        p.x += x * peso;", "        p.y += y * peso;", "        p.z += z * peso;",
+          "        p.xRot += rx * peso;", "        p.yRot += ry * peso;", "        p.zRot += rz * peso;", "    }"]
     s += datos(todos) + metodos(todos)
     s.append("}")
     (RAIZ / "src/main/java/silbertinte/golem/GolemModelle.java").write_text("\n".join(s) + "\n", encoding="utf-8", newline="\n")

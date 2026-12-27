@@ -61,7 +61,7 @@ public final class PruebaTamano {
         g.setHealth(150);
         g.bolsa.cosas().setItem(17, new ItemStack(Items.DIAMOND));
         Golem copia = cargar(h, Tipo.LEHMLING, guardar(h, g));
-        h.assertTrue(copia.tamano() == Tamano.COLOSO && copia.getBbWidth() == 2.9F && copia.getBbHeight() == 3, "tamano y caja");
+        h.assertTrue(copia.tamano() == Tamano.COLOSO && copia.getBbWidth() == 2.9F && copia.getBbHeight() == 4, "tamano y caja");
         h.assertTrue(copia.getHealth() == 150 && copia.getMaxHealth() == 200, "vida: " + copia.getHealth());
         h.assertTrue(copia.bolsa.cosas().countItem(Items.DIAMOND) == 1, "carga");
         for (Tipo t : Tipo.values()) { // de antes de que hubiera tamanos

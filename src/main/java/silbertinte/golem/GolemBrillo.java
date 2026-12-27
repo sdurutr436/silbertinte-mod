@@ -38,7 +38,7 @@ final class GolemBrillo extends RenderLayer<GolemEstado, GolemModelo> { // ojos,
     private static int color(GolemEstado s) { // late, y los oscuros se aclaran para que se lean
         int c = s.element.color, claro = Math.max(ARGB.red(c), Math.max(ARGB.green(c), ARGB.blue(c)));
         int vivo = ARGB.linearLerp(Math.max(0, (190 - claro) / 260F), ARGB.opaque(c), 0xFFFFFFFF);
-        return ARGB.linearLerp(.85F + .15F * Mth.sin(s.ageInTicks * .1F), 0xFF000000, vivo);
+        return ARGB.linearLerp((.85F + .15F * Mth.sin(s.ageInTicks * .1F)) * s.brasa(), 0xFF000000, vivo);
     }
 
     private void sello(PoseStack pose, SubmitNodeCollector nodos, GolemEstado s, int color) {

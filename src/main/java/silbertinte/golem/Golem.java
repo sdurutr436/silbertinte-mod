@@ -45,7 +45,7 @@ public class Golem extends PathfinderMob {
     private static final EntityDataAccessor<Integer> ELEMENT = SynchedEntityData.defineId(Golem.class, EntityDataSerializers.INT);
     // -1 = el habitual de su tipo
     private static final EntityDataAccessor<Integer> TAMANO = SynchedEntityData.defineId(Golem.class, EntityDataSerializers.INT);
-    private static final byte ACTUAR = 4;
+    private static final byte ACTUAR = 4, DESPERTAR = 5;
     public static final int DURA_ACCION = 12;
 
     private static final List<Pasiva> PASIVAS = List.of(new Hojarasca(), new Faro(), new Mejora(), new Motas());
@@ -53,6 +53,7 @@ public class Golem extends PathfinderMob {
     public final Tipo tipo;
     final Bolsa bolsa = new Bolsa(this);
     private final Farol farol = new Farol();
+    final Despertar despertar = new Despertar(this);
     ArbeitGoal trabajo; // registerGoals() corre antes que los campos
     private @Nullable UUID dueno;
     private BlockPos base = BlockPos.ZERO;
@@ -84,10 +85,13 @@ public class Golem extends PathfinderMob {
         setHealth(getMaxHealth());
     }
 
-    static EntityDimensions medidas(Tamano g) { return EntityDimensions.scalable(g.ancho, g.alto).withEyeHeight(g.alto * .9F); }
+    private EntityDimensions medidas() {
+        float alto = tipo.alto(tamano());
+        return EntityDimensions.scalable(tamano().ancho, alto).withEyeHeight(alto * .9F);
+    }
 
     // el constructor de Entity pregunta antes de que haya tipo
-    @Override protected EntityDimensions getDefaultDimensions(Pose pose) { return tipo == null ? super.getDefaultDimensions(pose) : medidas(tamano()); }
+    @Override protected EntityDimensions getDefaultDimensions(Pose pose) { return tipo == null ? super.getDefaultDimensions(pose) : medidas(); }
 
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> dato) {
@@ -142,6 +146,10 @@ public class Golem extends PathfinderMob {
     }
 
     public void instalar(Siegel s, Element e, List<Rand> nuevas) {
+        if (siegel() == null && Despertar.tiene(tipo)) {
+            despertar.empezar();
+            level().broadcastEntityEvent(this, DESPERTAR);
+        }
         trabajo.stop(); // olvida el objetivo anterior
         Mejora.quitar(this);
         entityData.set(SIEGEL, s.ordinal());
@@ -155,7 +163,9 @@ public class Golem extends PathfinderMob {
     public void apagar() {
         Mejora.quitar(this);
         entityData.set(SIEGEL, -1);
+        despertar.parar();
         marcar(List.of());
+        if (Despertar.tiene(tipo)) playSound(SonidosBarro.TAPA.get(), 1, tamano().tono() * .7F);
         getNavigation().stop();
     }
 
@@ -190,6 +200,7 @@ public class Golem extends PathfinderMob {
     @Override
     public void handleEntityEvent(byte id) {
         if (id == ACTUAR) accion = DURA_ACCION;
+        else if (id == DESPERTAR) despertar.empezar();
         else super.handleEntityEvent(id);
     }
 
@@ -204,6 +215,7 @@ public class Golem extends PathfinderMob {
     public void aiStep() {
         super.aiStep();
         if (accion > 0) accion--;
+        despertar.avanzar();
         if (!(level() instanceof ServerLevel l)) {
             Motas.humo(this);
             return;
@@ -226,7 +238,7 @@ public class Golem extends PathfinderMob {
 
     @Override protected Component getTypeName() { return GolemItem.nombre(super.getTypeName(), tamano()); }
 
-    @Override protected boolean isImmobile() { return super.isImmobile() || siegel() == null; }
+    @Override protected boolean isImmobile() { return super.isImmobile() || siegel() == null || despertar.activo(); }
 
     @Override public boolean canTrample(ServerLevel level, BlockState state, BlockPos pos, double fallDistance) { return false; }
 
@@ -243,7 +255,8 @@ public class Golem extends PathfinderMob {
     }
 
     @Override protected void playStepSound(BlockPos pos, BlockState s) {
-        if (coloso()) playSound(SoundEvents.IRON_GOLEM_STEP, .8F, .7F);
+        if (tipo == Tipo.LEHMLING) playSound(SonidosBarro.PASO.get(), coloso() ? .8F : .35F, tamano().tono());
+        else if (coloso()) playSound(SoundEvents.IRON_GOLEM_STEP, .8F, .7F);
         else super.playStepSound(pos, s);
     }
 

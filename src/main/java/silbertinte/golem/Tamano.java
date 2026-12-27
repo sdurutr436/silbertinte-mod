@@ -29,6 +29,8 @@ public enum Tamano implements StringRepresentable {
         this.alcance = alcance;
     }
 
+    float tono() { return 1.3F - .14F * ordinal(); } // cuanto mayor, mas grave
+
     public boolean coloso() { return ordinal() >= GRANDE.ordinal(); }
 
     @Override public String getSerializedName() { return name().toLowerCase(Locale.ROOT); }

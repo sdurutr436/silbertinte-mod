@@ -1,0 +1,56 @@
+package silbertinte.golem;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraftforge.gametest.GameTest;
+import net.minecraftforge.gametest.GameTestNamespace;
+import silbertinte.Element;
+import silbertinte.Siegel;
+import silbertinte.Silbertinte;
+
+@GameTestNamespace(Silbertinte.ID)
+public final class PruebaDespertar {
+    private static final BlockPos SITIO = new BlockPos(12, 4, 12);
+
+    private static Golem despierto(GameTestHelper h, Tipo t) {
+        Golem g = h.spawn(Golems.entidad(t), SITIO);
+        g.instalar(Siegel.WACHT, Element.ERDE);
+        return g;
+    }
+
+    @GameTest(structure = "silbertinte:golem_llano")
+    public static void soloElDeBarro(GameTestHelper h) {
+        for (Tipo t : Tipo.values()) {
+            Golem g = despierto(h, t);
+            h.assertTrue(g.despertar.activo() == (t == Tipo.LEHMLING) && g.isImmobile() == g.despertar.activo(), "tarda en levantarse: " + t);
+            g.discard();
+        }
+        h.succeed();
+    }
+
+    @GameTest(structure = "silbertinte:golem_llano")
+    public static void unaVezPorEncendido(GameTestHelper h) {
+        Golem g = despierto(h, Tipo.LEHMLING);
+        h.runAfterDelay(Despertar.DURA + 2, () -> {
+            h.assertTrue(!g.despertar.activo() && !g.isImmobile(), "ya se mueve");
+            g.instalar(Siegel.HIRTE, Element.WIND);
+            h.assertTrue(!g.despertar.activo(), "cambiar el sello no lo duerme");
+            g.apagar();
+            h.assertTrue(g.isImmobile(), "apagado");
+            g.instalar(Siegel.HIRTE, Element.WIND);
+            h.assertTrue(g.despertar.activo(), "al encenderlo otra vez, si");
+            h.succeed();
+        });
+    }
+
+    @GameTest(structure = "silbertinte:golem_llano")
+    public static void elHaniwaEsMasAlto(GameTestHelper h) {
+        for (Tipo t : Tipo.values()) {
+            Golem g = h.spawn(Golems.entidad(t), SITIO);
+            g.setTamano(Tamano.COLOSO);
+            h.assertTrue(g.getBbHeight() == (t == Tipo.LEHMLING ? 4 : 3), "alto de " + t);
+            g.discard();
+        }
+        h.succeed();
+    }
+}

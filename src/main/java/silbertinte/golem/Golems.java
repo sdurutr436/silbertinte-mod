@@ -24,12 +24,14 @@ public final class Golems {
             Registro.objeto("golem_" + t.id(), p -> new GolemItem(p, t));
         }
         Tracht.init();
+        SonidosBarro.init();
         Registro.RECETAS.register("crecer", () -> Crecer.SERIALIZADOR);
         EntityAttributeCreationEvent.BUS.addListener(e ->
             ENTIDADES.forEach((t, tipo) -> e.put(tipo.get(), Atributos.de(t).build())));
         Registro.pruebas(PruebaGolem.class);
         Registro.pruebas(PruebaRandGolem.class);
         Registro.pruebas(PruebaTamano.class);
+        Registro.pruebas(PruebaDespertar.class);
     }
 
     public static EntityType<Golem> entidad(Tipo t) { return ENTIDADES.get(t).get(); }
