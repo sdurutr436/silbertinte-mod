@@ -3,8 +3,10 @@ from collections import namedtuple
 from types import SimpleNamespace
 from figuras.cuerpo import LADOS, Cuerpo
 
-# pierna: largo, sitio y grueso; torso: ancho, alto, fondo; cabeza: ancho, alto, fondo y cuanto se adelanta; brazo: sitio, grueso, largo de cada mitad
-Medidas = namedtuple("Medidas", "lp lx lg tw th td hw hh hd hz sx bg bl bm")
+Medidas = namedtuple("Medidas", "lp lx lg "  # pierna: largo, sitio y grueso
+                     "tw th td "  # torso: ancho, alto y fondo
+                     "hw hh hd hz "  # cabeza: igual, y cuanto se adelanta
+                     "sx bg bl bm")  # brazo: sitio, grueso y largo de cada mitad
 PLANTAS = {
     "diminuto": Medidas(4, 2.5, 3, 9, 5, 7, 10, 7, 9, 0, 5.75, 2, 2, 3),
     "pequeno": Medidas(11, 2.5, 3, 9, 11, 6, 8, 7, 7, 0, 6.25, 3, 5, 5),
