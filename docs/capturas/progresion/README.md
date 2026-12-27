@@ -1,4 +1,4 @@
-# Progresión de la rama `experimental`
+# Progresión: cuaderno, estudio y herramientas
 
 [Todas las capturas](../README.md)
 

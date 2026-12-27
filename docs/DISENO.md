@@ -215,7 +215,7 @@ Cada marca gasta un trazo más de tinta y se aprende con páginas de atelier. La
 | arriba izquierda | `still` | sin sonido ni partículas del sello (quien recibe daño se queja igual) | trabaja en silencio |
 
 Salen 65 combinaciones válidas por sello. Lógica en `Rand`, componente `Registro.RAND`, multiplicadores en `Rand.Kraft`.
-`weit` no cambia la flor ni el manto, `breit` casi no cambia el manto ni el farol pequeño, y la varita aún no tiene forma de recibir marcas.
+`weit` no cambia la flor ni el manto, `breit` casi no cambia el manto ni el farol pequeño. La varita de cristal lleva una marca y la vara de plata, tres.
 
 ## 11. Tuberías y botes (`rohre`)
 

@@ -14,5 +14,5 @@ Sacadas al probar el mod, por temas y en orden. Las más antiguas enseñan cosas
 | [borrador](borrador/README.md) | Borrón vivo y El Borrador | 38 |
 | [cristales](cristales/README.md) | Cristales en 3D | 13 |
 | [torres](torres/README.md) | Torres de mago, por fuera, por dentro y en el mundo | 114 |
-| [progresion](progresion/README.md) | Progresión de la rama `experimental` | 4 |
+| [progresion](progresion/README.md) | Progresión: cuaderno, estudio y herramientas | 4 |
 | [pantallas](pantallas/README.md) | Pantalla de dibujo y cuaderno, por piezas | 82 |

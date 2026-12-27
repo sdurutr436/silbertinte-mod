@@ -1,6 +1,6 @@
-# Progresión (rama `experimental`)
+# Progresión
 
-La idea de Thaumcraft con lo nuestro: se mira, se practica, se estudia y se fabrica algo mejor. Nada de esto está en `main`.
+La idea de Thaumcraft con lo nuestro: se mira, se practica, se estudia y se fabrica algo mejor.
 
 ## Cómo se aprende
 
@@ -29,12 +29,13 @@ La idea de Thaumcraft con lo nuestro: se mira, se practica, se estudia y se fabr
 | Echar cosas | a mano | embudo (II) | embudo de viento (III) |
 | Agua | cubo | cristal de agua (II) | manantial (IV) |
 | Guardar y mover | tinteros y tarros | grifo (I), extractor (II), depósito (III) | bomba (IV) |
-| Gólems | barro (I) | plata (II) | piedra, roble y minero (III); despertar uno crecido por encima de su tamaño pide «Tamaños de gólem» (III) |
+| Gólems | barro (I) | plata (II) | piedra, roble y minero (III), barrenero (IV); despertar uno crecido por encima de su tamaño pide «Tamaños de gólem» (III) |
 
 ## Dónde está cada cosa
 
 - `Estudio.java`: práctica, apuntes, estudiar y las puertas (`puede`, `sabe`).
 - `buch/Reisebuch.java`: la lista de páginas, `rama id icono [grado requisitos]`. Cambiar aquí grados y requisitos; `COSTE` son los precios.
+- `buch/pantalla/`: el cuaderno por piezas. `Progreso` dice qué se sabe y qué alcanza, `Precio` es el rótulo del botón de estudiar, `Indice` pinta los grados y `Contador`, la práctica.
 - `buch/Lupa.java`, `buch/Rezept.java` (dibuja la receta de cada página), `siegel/Kristallstab.java` (las tres varitas).
 - `buch/PruebaEstudio.java` comprueba que se llega a todo, que ningún grado depende de otro mayor y que ningún requisito es un callejón.
 

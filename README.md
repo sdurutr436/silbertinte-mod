@@ -19,7 +19,6 @@ Toma ideas de juego de Thaumcraft, Witch Hat Atelier, Frieren y Black Clover; va
 - [Hechizos cotidianos](#hechizos-cotidianos)
 - [Cuaderno de viaje](#cuaderno-de-viaje)
 - [Recetas](#recetas)
-- [Rama experimental](#rama-experimental)
 - [Desarrollo](#desarrollo)
 - [Estado y pendientes](#estado-y-pendientes)
 
@@ -41,12 +40,13 @@ Los ids internos siguen en alemán para no romper partidas. La tabla de equivale
 
 1. Busca una **Arboleda de plata** y su árbol gigante. Hay uno por bosque y no se replanta.
 2. Fabrica un **hornillo** y pon encima un alambique corriente. Agua y carbón dan tinta común; tinta común y tronco de plata, tinta Silber.
-3. Fabrica la **pluma**. Con tinta y papel dibuja sellos; sobre un bloque de cobre inscribe piezas.
-4. Entra en las **torres de mago**: sus páginas enseñan sellos y marcas.
-5. Monta el alambique de cobre y ve cambiando piezas por otras mejores. Con esencias salen las tintas de elemento.
-6. Fabrica **gólems** y despiértalos con un sello en el pecho.
-7. Junta esquirlas para la **varita** y levanta las estructuras de 3x3x3.
-8. Al final se puede invocar a **El Borrador**.
+3. Con la **lupa** toma apuntes de lo que veas y con el **carboncillo** haz los primeros dibujos. Lo que practicas y apuntas se gasta en **estudiar** páginas del cuaderno.
+4. Fabrica la **pluma**. Con tinta y papel dibuja sellos; sobre un bloque de cobre inscribe piezas.
+5. Entra en las **torres de mago**: sus páginas enseñan sellos y marcas.
+6. Monta el alambique de cobre y ve cambiando piezas por otras mejores. Con esencias salen las tintas de elemento.
+7. Fabrica **gólems** y despiértalos con un sello en el pecho.
+8. Junta esquirlas para la **varita** y levanta las estructuras de 3x3x3.
+9. Al final se puede invocar a **El Borrador**.
 
 ## Elementos
 
@@ -87,7 +87,7 @@ Sobre un bloque, Feuer enciende, Wasser moja, Erde y Leben abonan, Licht alumbra
 
 Un **tintero** lleno da 32 trazos y al acabarse vuelve a quedar vacío. La tinta del alambique corriente sale aguada y da 8 por tintero.
 
-Las piezas no se fabrican en la mesa: se **inscriben**. Con la pluma sobre el bloque de base se abre la rejilla y se traza su dibujo. Cada pieza mejora a otra anterior.
+Las piezas no se fabrican en la mesa: se **inscriben**. Con la pluma sobre el bloque de base se abre la rejilla y se traza su dibujo. Cada pieza mejora a otra anterior y hay que estudiarla antes.
 
 La rejilla, para los sellos y para las piezas:
 
@@ -117,7 +117,7 @@ El **decantador** mide 1x1x2 y lleva fuego propio. Arriba van los troncos y las 
 
 ## Sellos
 
-Se dibujan con la pluma sobre papel. Da igual el orden y el sentido: cuentan las líneas. Solo salen los sellos aprendidos en páginas. Un trazo equivocado gasta la tinta y deja un **papel emborronado**, con un efecto corto al azar; uno de cada tres suelta un Borrón vivo.
+Se dibujan con la pluma sobre papel. Da igual el orden y el sentido: cuentan las líneas. Solo salen los sellos aprendidos, en páginas de las torres o estudiando. El **carboncillo** no gasta tinta, pero da sellos de dos usos, sin elemento ni marcas; la **pluma de cobre** gasta la mitad de tinta. Un trazo equivocado gasta la tinta y deja un **papel emborronado**, con un efecto corto al azar; uno de cada tres suelta un Borrón vivo.
 
 | Sello | Trazo | De hechizo |
 |---|---|---|
@@ -154,6 +154,8 @@ Tras trazar un sello se pueden pulsar hasta tres puntos del borde. Cada una gast
 | Callado | arriba izquierda | sin ruido ni brillo | trabaja en silencio |
 
 ## Gólems
+
+Para despertar uno hay que haber estudiado su página. Si se dibuja un sello de gólem mirando a uno, se le pone directamente.
 
 Se colocan apagados. Al usar en su pecho un papel con un sello de gólem se despiertan; agachado y con la mano vacía se les quita. Hay seis tipos y todos existen en cinco tamaños.
 
@@ -228,7 +230,9 @@ En la Arboleda de plata salen los siete en superficie, sin importar la altura. E
 
 Al romperlos sueltan de 2 a 4 esquirlas, más con Fortuna; con Toque de seda, el cristal.
 
-- **Varita de cristal**: tiene el elemento de su esquirla y 64 de carga. Lanza los sellos de hechizo aprendidos sin papel. Agachado y usar cambia de sello.
+- **Rama con esquirla**: la primera varita. Tiene 12 de carga, no se recarga y al final se parte.
+- **Varita de cristal**: hay que estudiarla. Tiene el elemento de su esquirla y 64 de carga. Lanza los sellos de hechizo aprendidos sin papel. Agachado y usar cambia de sello; con un papel marcado en la otra mano, le pone su marca. Lleva una.
+- **Vara de plata**: 160 de carga y hasta tres marcas.
 - **Cristal guía**: repetidor con un haz visible. Con la varita se toca el origen y luego el destino, a 16 bloques como mucho. Lleva la carga de los cristales cercanos al círculo resonante.
 
 ## Estructuras de 3x3x3
@@ -292,7 +296,7 @@ Ocho páginas que no se gastan y no sirven para pelear. Salen en las torres y en
 
 ## Cuaderno de viaje
 
-Se rellena solo: cada página se abre al descubrir algo y las cerradas muestran una pista. Tiene 82 entradas. Las de sello dibujan su trazo una vez aprendido.
+Tiene 87 entradas en siete ramas. Unas se abren al descubrir algo; las demás se estudian, por grados del I al IV, con la práctica de su rama y los apuntes de la lupa. Las cerradas muestran una pista y lo que falta por saber. En creativo se sabe todo. Los precios y lo que da práctica están en [docs/PROGRESION.md](docs/PROGRESION.md). Las de sello dibujan su trazo una vez aprendido.
 
 ## Recetas
 
@@ -301,15 +305,20 @@ Cada línea es una fila de la mesa; el punto es un hueco.
 | Objeto | Filas | Ingredientes |
 |---|---|---|
 | Cuaderno de viaje | sin forma | libro, lapislázuli |
+| Lupa | `.C` `GC` `S.` | C lingote de cobre, G panel de vidrio, S palo |
+| Carboncillo | sin forma | carbón o carbón vegetal, palo |
 | Tintero | `C` `B` | C bola de arcilla, B botella de vidrio |
 | Pluma | `..F` `.N.` `S..` | F pluma, N pepita de hierro, S palo |
+| Pluma de cobre | `.F` `CA` | F pluma del mod, C lingote de cobre, A fragmento de amatista |
 | Hornillo | `CCC` `LHL` | C lingote de cobre, L ladrillos, H horno |
 | Alambique corriente | `.C.` `SSS` | C lingote de cobre, S roca |
 | Bote de tinta | `.C.` `G.G` `GGG` | C lingote de cobre, G vidrio |
 | Válvula | sin forma | tubería de cobre, palanca |
 | Filtro | sin forma | tubería de cobre, panel de vidrio, fragmento de amatista |
 | Tablones de plata (4) | sin forma | tronco de plata |
+| Rama con esquirla | `.X` `SC` | X esquirla, S palo, C hilo |
 | Varita de cristal | `..X` `.N.` `S..` | X esquirla, N lingote de oro, S palo |
+| Vara de plata | `.CX` `.SC` `S..` | X cristal entero, C lingote de cobre, S tronco de plata |
 | Cristal guía (2) | `.A.` `.V.` `CCC` | A fragmento de amatista, V vidrio, C lingote de cobre |
 | Hoja en blanco | `.S.` `KPK` `.L.` | S tinta Silber, K papel emborronado, P papel, L tinta Leere |
 | Sombrero de paja | `.W.` `WWW` `S.S` | W trigo, S hilo |
@@ -337,10 +346,6 @@ En el alambique corriente:
 |---|---|---|
 | tintero con agua | carbón, carbón vegetal o saco de tinta | tinta común |
 | tinta común | tronco de plata | tinta Silber aguada, 8 trazos |
-
-## Rama experimental
-
-`experimental` es `main` más una progresión parecida a la de Thaumcraft, y está sin unir. Añade una lupa para examinar cosas, práctica por ramas, estudio con coste en el cuaderno y tres niveles de herramientas para dibujar y lanzar. Se explica en `docs/PROGRESION.md`, dentro de esa rama.
 
 ## Desarrollo
 
@@ -386,7 +391,7 @@ Hace falta Java 25. Los comandos, desde la raíz:
 | `wesen.py` | criaturas |
 | `unir.py` | junta idiomas y etiquetas, revisa que no haya nombres en alemán y registra las pruebas |
 
-**Pruebas**: 138 GameTests en los ficheros `Prueba*.java`; al ejecutarlas salen 139 porque Minecraft suma una suya.
+**Pruebas**: 143 GameTests en los ficheros `Prueba*.java`; al ejecutarlas salen 144 porque Minecraft suma una suya.
 
 **Probar jugando**: `herramientas/juego/abrir.sh jugar <mundo>` abre el juego en la segunda pantalla sin quitar el foco, y `abrir.sh robot` atiende a las órdenes de `jugar.sh`.
 
@@ -395,6 +400,7 @@ Hace falta Java 25. Los comandos, desde la raíz:
 **Otros documentos**:
 
 - [docs/DISENO.md](docs/DISENO.md): diseño de cada sistema, con sus reglas y medidas.
+- [docs/PROGRESION.md](docs/PROGRESION.md): cómo se aprende y lo que cuesta.
 - [docs/capturas](docs/capturas/README.md): lo que se ha visto en el juego, por temas.
 
 ## Estado y pendientes
@@ -404,7 +410,7 @@ Es un prototipo. Casi todo se ha probado en creativo y con pruebas automáticas;
 - Jugar una partida desde cero en supervivencia y ajustar costes.
 - Un duelo completo contra El Borrador sin órdenes, también con varios jugadores.
 - Ver Borrones vivos salvajes en una Arboleda recién generada.
-- Decidir si se une `experimental`. En `main`, la varita no recibe marcas, en creativo no se conocen todos los sellos y el cuaderno no enseña todas las recetas; en esa rama está resuelto.
+- Ajustar los precios de estudio jugando en supervivencia: están puestos a ojo.
 - Agrandar un gólem paso a paso gasta menos hierro que la receta directa del coloso.
 - El cristal de agua inunda lo de alrededor si no se le hace un hueco.
 - Con biomas grandes, una de cada cinco semillas no tiene Arboleda a menos de 3.000 bloques del origen.
