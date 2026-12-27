@@ -1,0 +1,82 @@
+package silbertinte.golem;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.function.Function;
+import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.util.Mth;
+
+final class GolemModelo extends EntityModel<GolemEstado> {
+    private static final float[] RITMO = {1.35F, 1, .95F, .75F, .55F};
+    private static final ModelPart NADA = new ModelPart(List.of(), Map.of());
+
+    final Tamano tamano;
+    final float k; // respecto al cuerpo habitual de su tipo
+    final ModelPart torso, sello, cabeza, brazoDer, brazoIzq, antebrazoDer, antebrazoIzq, piernaDer, piernaIzq, espinillaDer, espinillaIzq;
+    private final Tipo tipo;
+    private final float ritmo;
+    private final Animacion animacion;
+    private final Function<String, ModelPart> piezas;
+
+    GolemModelo(ModelPart raiz, Tipo tipo, Tamano tamano) {
+        super(raiz);
+        this.tipo = tipo;
+        this.tamano = tamano;
+        k = tamano.alto / tipo.habitual.alto;
+        ritmo = RITMO[tamano.ordinal()] / RITMO[tipo.habitual.ordinal()];
+        animacion = Animacion.de(tipo);
+        piezas = raiz.createPartLookup();
+        torso = pieza("torso");
+        sello = pieza("sello");
+        cabeza = pieza("cabeza");
+        brazoDer = pieza("brazo_der");
+        brazoIzq = pieza("brazo_izq");
+        antebrazoDer = pieza("antebrazo_der");
+        antebrazoIzq = pieza("antebrazo_izq");
+        piernaDer = pieza("pierna_der");
+        piernaIzq = pieza("pierna_izq");
+        espinillaDer = pieza("espinilla_der");
+        espinillaIzq = pieza("espinilla_izq");
+    }
+
+    ModelPart pieza(String nombre) { return Objects.requireNonNullElse(piezas.apply(nombre), NADA); } // vacia si ese tamano no la tiene
+
+    @Override
+    public void setupAnim(GolemEstado s) {
+        super.setupAnim(s);
+        destapar(s);
+        if (s.siegel == null) {
+            GolemModelle.apagar(GolemRutas.clave(tipo, tamano), this::pieza);
+            return;
+        }
+        float fase = s.walkAnimationPos * ritmo * animacion.cadencia(), paso = Math.min(s.walkAnimationSpeed * 1.5F, 1);
+        animacion.mover(this, s, new Compas(fase, paso, s.ageInTicks, Mth.sin(s.accion * Mth.PI)));
+    }
+
+    private void destapar(GolemEstado s) { // la ropa sustituye a lo que cubre
+        pieza("capa").visible = pieza("cesta").visible = !s.ropa.contains(Tracht.RUCKSACK);
+        boolean pelado = !s.ropa.contains(Tracht.STROHHUT) && !s.ropa.contains(Tracht.GRUBENHELM);
+        pieza("casco").visible = pelado;
+        pieza("copa").visible = pelado || tamano == Tamano.DIMINUTO; // la seta es su propio sombrero
+    }
+
+    void andar(float fase, float paso, float zancada, float rodilla) {
+        float c = Mth.cos(fase) * paso * zancada, s = Mth.sin(fase) * paso * rodilla;
+        piernaDer.xRot += c;
+        piernaIzq.xRot -= c;
+        espinillaDer.xRot += Math.max(0, -s);
+        espinillaIzq.xRot += Math.max(0, s);
+    }
+
+    void brazos(float der, float izq) {
+        brazoDer.xRot += der;
+        brazoIzq.xRot += izq;
+    }
+
+    void mirar(GolemEstado s, float tope) {
+        cabeza.yRot += Mth.clamp(s.yRot * Mth.DEG_TO_RAD, -tope, tope);
+        cabeza.xRot += Mth.clamp(s.xRot * Mth.DEG_TO_RAD, -tope * .6F, tope * .6F);
+    }
+}
