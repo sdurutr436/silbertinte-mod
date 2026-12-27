@@ -211,7 +211,7 @@ public final class PruebaWesen {
         b.manchar(Element.ERDE);
         h.assertTrue(b.akt() == Loescher.Akt.ATURDIDO && golpe(h, b) == 12, "mancharlo mientras se alza lo aturde");
         b.poner(Loescher.Akt.NADA);
-        b.secar(30);
+        b.tinta.secar(30);
         b.manchar(Element.ERDE);
         h.assertTrue(b.mancha() == null && golpe(h, b) == 2, "la misma tinta dos veces se la limpia");
         b.manchar(Element.FROST);
@@ -233,7 +233,7 @@ public final class PruebaWesen {
             huella(h, cerca, Element.LICHT);
             var suelo = h.getLevel().getBlockState(piso);
             Loescher b = jefe(h);
-            b.borrar(h.getLevel());
+            Borrado.borrar(b, h.getLevel());
             h.assertTrue(p.getInventory().getItem(4).is(Items.PAPER), "deja en blanco un sello de la barra");
             h.assertTrue(p.getInventory().getItem(20).has(Registro.SIEGEL.get()), "lo guardado en la mochila no lo ve");
             h.assertTrue(h.getLevel().isEmptyBlock(cerca), "borra las huellas");
