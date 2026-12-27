@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "A",
+  "I",
+  "M"
+ ],
+ "key": {
+  "A": "minecraft:lantern",
+  "I": "minecraft:iron_ingot",
+  "M": [
+   "minecraft:deepslate",
+   "minecraft:cobbled_deepslate"
+  ]
+ },
+ "result": {
+  "id": "silbertinte:golem_minero",
+  "components": {
+   "silbertinte:tamano": "diminuto"
+  }
+ }
+}

@@ -1,0 +1,1076 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "up"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/kristall_ordnung_0"
+    },
+    {
+     "model": "silbertinte:block/kristall_ordnung_0",
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/kristall_ordnung_0",
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/kristall_ordnung_0",
+     "y": 270
+    },
+    {
+     "model": "silbertinte:block/kristall_ordnung_1"
+    },
+    {
+     "model": "silbertinte:block/kristall_ordnung_1",
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/kristall_ordnung_1",
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/kristall_ordnung_1",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "down"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/kristall_ordnung_0",
+     "x": 180
+    },
+    {
+     "model": "silbertinte:block/kristall_ordnung_0",
+     "x": 180,
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/kristall_ordnung_0",
+     "x": 180,
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/kristall_ordnung_0",
+     "x": 180,
+     "y": 270
+    },
+    {
+     "model": "silbertinte:block/kristall_ordnung_1",
+     "x": 180
+    },
+    {
+     "model": "silbertinte:block/kristall_ordnung_1",
+     "x": 180,
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/kristall_ordnung_1",
+     "x": 180,
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/kristall_ordnung_1",
+     "x": 180,
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/kristall_ordnung_0",
+     "x": 90
+    },
+    {
+     "model": "silbertinte:block/kristall_ordnung_1",
+     "x": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/kristall_ordnung_0",
+     "x": 90,
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/kristall_ordnung_1",
+     "x": 90,
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/kristall_ordnung_0",
+     "x": 90,
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/kristall_ordnung_1",
+     "x": 90,
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/kristall_ordnung_0",
+     "x": 90,
+     "y": 270
+    },
+    {
+     "model": "silbertinte:block/kristall_ordnung_1",
+     "x": 90,
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "up",
+    "roca": "stone"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_stone_0"
+    },
+    {
+     "model": "silbertinte:block/mogote_stone_0",
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_stone_0",
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_stone_0",
+     "y": 270
+    },
+    {
+     "model": "silbertinte:block/mogote_stone_1"
+    },
+    {
+     "model": "silbertinte:block/mogote_stone_1",
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_stone_1",
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_stone_1",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "up",
+    "roca": "deepslate"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_deepslate_0"
+    },
+    {
+     "model": "silbertinte:block/mogote_deepslate_0",
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_deepslate_0",
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_deepslate_0",
+     "y": 270
+    },
+    {
+     "model": "silbertinte:block/mogote_deepslate_1"
+    },
+    {
+     "model": "silbertinte:block/mogote_deepslate_1",
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_deepslate_1",
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_deepslate_1",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "up",
+    "roca": "granite"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_granite_0"
+    },
+    {
+     "model": "silbertinte:block/mogote_granite_0",
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_granite_0",
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_granite_0",
+     "y": 270
+    },
+    {
+     "model": "silbertinte:block/mogote_granite_1"
+    },
+    {
+     "model": "silbertinte:block/mogote_granite_1",
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_granite_1",
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_granite_1",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "up",
+    "roca": "diorite"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_diorite_0"
+    },
+    {
+     "model": "silbertinte:block/mogote_diorite_0",
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_diorite_0",
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_diorite_0",
+     "y": 270
+    },
+    {
+     "model": "silbertinte:block/mogote_diorite_1"
+    },
+    {
+     "model": "silbertinte:block/mogote_diorite_1",
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_diorite_1",
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_diorite_1",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "up",
+    "roca": "andesite"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_andesite_0"
+    },
+    {
+     "model": "silbertinte:block/mogote_andesite_0",
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_andesite_0",
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_andesite_0",
+     "y": 270
+    },
+    {
+     "model": "silbertinte:block/mogote_andesite_1"
+    },
+    {
+     "model": "silbertinte:block/mogote_andesite_1",
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_andesite_1",
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_andesite_1",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "up",
+    "roca": "tuff"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_tuff_0"
+    },
+    {
+     "model": "silbertinte:block/mogote_tuff_0",
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_tuff_0",
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_tuff_0",
+     "y": 270
+    },
+    {
+     "model": "silbertinte:block/mogote_tuff_1"
+    },
+    {
+     "model": "silbertinte:block/mogote_tuff_1",
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_tuff_1",
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_tuff_1",
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "down",
+    "roca": "stone"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_stone_0",
+     "x": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_stone_0",
+     "x": 180,
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_stone_0",
+     "x": 180,
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_stone_0",
+     "x": 180,
+     "y": 270
+    },
+    {
+     "model": "silbertinte:block/mogote_stone_1",
+     "x": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_stone_1",
+     "x": 180,
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_stone_1",
+     "x": 180,
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_stone_1",
+     "x": 180,
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "down",
+    "roca": "deepslate"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_deepslate_0",
+     "x": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_deepslate_0",
+     "x": 180,
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_deepslate_0",
+     "x": 180,
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_deepslate_0",
+     "x": 180,
+     "y": 270
+    },
+    {
+     "model": "silbertinte:block/mogote_deepslate_1",
+     "x": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_deepslate_1",
+     "x": 180,
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_deepslate_1",
+     "x": 180,
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_deepslate_1",
+     "x": 180,
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "down",
+    "roca": "granite"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_granite_0",
+     "x": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_granite_0",
+     "x": 180,
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_granite_0",
+     "x": 180,
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_granite_0",
+     "x": 180,
+     "y": 270
+    },
+    {
+     "model": "silbertinte:block/mogote_granite_1",
+     "x": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_granite_1",
+     "x": 180,
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_granite_1",
+     "x": 180,
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_granite_1",
+     "x": 180,
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "down",
+    "roca": "diorite"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_diorite_0",
+     "x": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_diorite_0",
+     "x": 180,
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_diorite_0",
+     "x": 180,
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_diorite_0",
+     "x": 180,
+     "y": 270
+    },
+    {
+     "model": "silbertinte:block/mogote_diorite_1",
+     "x": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_diorite_1",
+     "x": 180,
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_diorite_1",
+     "x": 180,
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_diorite_1",
+     "x": 180,
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "down",
+    "roca": "andesite"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_andesite_0",
+     "x": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_andesite_0",
+     "x": 180,
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_andesite_0",
+     "x": 180,
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_andesite_0",
+     "x": 180,
+     "y": 270
+    },
+    {
+     "model": "silbertinte:block/mogote_andesite_1",
+     "x": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_andesite_1",
+     "x": 180,
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_andesite_1",
+     "x": 180,
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_andesite_1",
+     "x": 180,
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "down",
+    "roca": "tuff"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_tuff_0",
+     "x": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_tuff_0",
+     "x": 180,
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_tuff_0",
+     "x": 180,
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_tuff_0",
+     "x": 180,
+     "y": 270
+    },
+    {
+     "model": "silbertinte:block/mogote_tuff_1",
+     "x": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_tuff_1",
+     "x": 180,
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_tuff_1",
+     "x": 180,
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_tuff_1",
+     "x": 180,
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "north",
+    "roca": "stone"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_stone_0",
+     "x": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_stone_1",
+     "x": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "north",
+    "roca": "deepslate"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_deepslate_0",
+     "x": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_deepslate_1",
+     "x": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "north",
+    "roca": "granite"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_granite_0",
+     "x": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_granite_1",
+     "x": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "north",
+    "roca": "diorite"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_diorite_0",
+     "x": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_diorite_1",
+     "x": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "north",
+    "roca": "andesite"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_andesite_0",
+     "x": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_andesite_1",
+     "x": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "north",
+    "roca": "tuff"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_tuff_0",
+     "x": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_tuff_1",
+     "x": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "east",
+    "roca": "stone"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_stone_0",
+     "x": 90,
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_stone_1",
+     "x": 90,
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "east",
+    "roca": "deepslate"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_deepslate_0",
+     "x": 90,
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_deepslate_1",
+     "x": 90,
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "east",
+    "roca": "granite"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_granite_0",
+     "x": 90,
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_granite_1",
+     "x": 90,
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "east",
+    "roca": "diorite"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_diorite_0",
+     "x": 90,
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_diorite_1",
+     "x": 90,
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "east",
+    "roca": "andesite"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_andesite_0",
+     "x": 90,
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_andesite_1",
+     "x": 90,
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "east",
+    "roca": "tuff"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_tuff_0",
+     "x": 90,
+     "y": 90
+    },
+    {
+     "model": "silbertinte:block/mogote_tuff_1",
+     "x": 90,
+     "y": 90
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "south",
+    "roca": "stone"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_stone_0",
+     "x": 90,
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_stone_1",
+     "x": 90,
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "south",
+    "roca": "deepslate"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_deepslate_0",
+     "x": 90,
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_deepslate_1",
+     "x": 90,
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "south",
+    "roca": "granite"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_granite_0",
+     "x": 90,
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_granite_1",
+     "x": 90,
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "south",
+    "roca": "diorite"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_diorite_0",
+     "x": 90,
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_diorite_1",
+     "x": 90,
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "south",
+    "roca": "andesite"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_andesite_0",
+     "x": 90,
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_andesite_1",
+     "x": 90,
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "south",
+    "roca": "tuff"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_tuff_0",
+     "x": 90,
+     "y": 180
+    },
+    {
+     "model": "silbertinte:block/mogote_tuff_1",
+     "x": 90,
+     "y": 180
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "west",
+    "roca": "stone"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_stone_0",
+     "x": 90,
+     "y": 270
+    },
+    {
+     "model": "silbertinte:block/mogote_stone_1",
+     "x": 90,
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "west",
+    "roca": "deepslate"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_deepslate_0",
+     "x": 90,
+     "y": 270
+    },
+    {
+     "model": "silbertinte:block/mogote_deepslate_1",
+     "x": 90,
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "west",
+    "roca": "granite"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_granite_0",
+     "x": 90,
+     "y": 270
+    },
+    {
+     "model": "silbertinte:block/mogote_granite_1",
+     "x": 90,
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "west",
+    "roca": "diorite"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_diorite_0",
+     "x": 90,
+     "y": 270
+    },
+    {
+     "model": "silbertinte:block/mogote_diorite_1",
+     "x": 90,
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "west",
+    "roca": "andesite"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_andesite_0",
+     "x": 90,
+     "y": 270
+    },
+    {
+     "model": "silbertinte:block/mogote_andesite_1",
+     "x": 90,
+     "y": 270
+    }
+   ]
+  },
+  {
+   "when": {
+    "facing": "west",
+    "roca": "tuff"
+   },
+   "apply": [
+    {
+     "model": "silbertinte:block/mogote_tuff_0",
+     "x": 90,
+     "y": 270
+    },
+    {
+     "model": "silbertinte:block/mogote_tuff_1",
+     "x": 90,
+     "y": 270
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:component",
+  "component": "silbertinte:tamano",
+  "cases": [
+   {
+    "when": "diminuto",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/golem_eichenriese_diminuto"
+    }
+   },
+   {
+    "when": "pequeno",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/golem_eichenriese_pequeno"
+    }
+   },
+   {
+    "when": "ancho",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/golem_eichenriese_ancho"
+    }
+   },
+   {
+    "when": "grande",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/golem_eichenriese_grande"
+    }
+   },
+   {
+    "when": "coloso",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/golem_eichenriese_coloso"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "silbertinte:item/golem_eichenriese_coloso"
+  }
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "silbertinte:item/golem_barrenero",
+  "layer1": "silbertinte:item/golem_puntos_pequeno"
+ }
+}

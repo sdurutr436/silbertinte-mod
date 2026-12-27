@@ -1,0 +1,85 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "lado": "silbertinte:block/tintenglas_liquido",
+  "arriba": "silbertinte:block/tintenglas_superficie",
+  "particle": "silbertinte:block/tintenglas_liquido"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0.5,
+    3
+   ],
+   "to": [
+    13,
+    5.5,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#lado",
+     "uv": [
+      3,
+      5.5,
+      13,
+      10.5
+     ],
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#lado",
+     "uv": [
+      3,
+      5.5,
+      13,
+      10.5
+     ],
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#lado",
+     "uv": [
+      3,
+      5.5,
+      13,
+      10.5
+     ],
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#lado",
+     "uv": [
+      3,
+      5.5,
+      13,
+      10.5
+     ],
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#arriba",
+     "uv": [
+      3,
+      3,
+      13,
+      13
+     ],
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#lado",
+     "uv": [
+      3,
+      3,
+      13,
+      13
+     ],
+     "tintindex": 0
+    }
+   }
+  }
+ ]
+}

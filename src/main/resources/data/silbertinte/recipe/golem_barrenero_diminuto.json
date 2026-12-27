@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "A",
+  "I",
+  "M"
+ ],
+ "key": {
+  "A": "minecraft:pointed_dripstone",
+  "I": "minecraft:iron_ingot",
+  "M": "minecraft:copper_ingot"
+ },
+ "result": {
+  "id": "silbertinte:golem_barrenero",
+  "components": {
+   "silbertinte:tamano": "diminuto"
+  }
+ }
+}

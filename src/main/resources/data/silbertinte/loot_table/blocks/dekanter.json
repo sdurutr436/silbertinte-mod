@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "condition": {
+    "type": "minecraft:survives_explosion"
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:dekanter",
+     "condition": {
+      "type": "minecraft:match_block",
+      "blocks": "silbertinte:dekanter",
+      "state": {
+       "half": "lower"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

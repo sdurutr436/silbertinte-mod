@@ -1,0 +1,49 @@
+{
+ "es": {
+  "block.silbertinte.kupferrohr": "Tubería de cobre",
+  "block.silbertinte.rohrventil": "Válvula",
+  "block.silbertinte.rohrfilter": "Filtro",
+  "block.silbertinte.tintenglas": "Bote de tinta",
+  "block.silbertinte.deposito": "Depósito de tinta",
+  "silbertinte.rohrventil.abierta": "Válvula abierta",
+  "silbertinte.rohrventil.cerrada": "Válvula cerrada",
+  "silbertinte.rohrventil.redstone": "La redstone la mantiene cerrada",
+  "silbertinte.rohrfilter.solo": "Solo deja pasar %s",
+  "silbertinte.rohrfilter.todo": "Deja pasar todo",
+  "silbertinte.tintenglas.contiene": "%s %s/%s",
+  "silbertinte.tintenglas.vacio": "Vacío",
+  "silbertinte.tintenglas.etiqueta": "Etiquetado",
+  "silbertinte.tintenglas.reservado": "Reservado para %s",
+  "silbertinte.tintenglas.grifo": "Para sacar la tinta hace falta un grifo en el costado",
+  "silbertinte.tintenglas.otra": "El bote guarda otra tinta",
+  "silbertinte.tintenglas.sin_tinta": "Lleva una tinta o agua en la otra mano para etiquetar el bote"
+ },
+ "en": {
+  "block.silbertinte.kupferrohr": "Copper Pipe",
+  "block.silbertinte.rohrventil": "Valve",
+  "block.silbertinte.rohrfilter": "Filter",
+  "block.silbertinte.tintenglas": "Ink Jar",
+  "block.silbertinte.deposito": "Ink Tank",
+  "silbertinte.rohrventil.abierta": "Valve open",
+  "silbertinte.rohrventil.cerrada": "Valve closed",
+  "silbertinte.rohrventil.redstone": "Redstone holds it closed",
+  "silbertinte.rohrfilter.solo": "Only lets %s through",
+  "silbertinte.rohrfilter.todo": "Lets everything through",
+  "silbertinte.tintenglas.contiene": "%s %s/%s",
+  "silbertinte.tintenglas.vacio": "Empty",
+  "silbertinte.tintenglas.etiqueta": "Labelled",
+  "silbertinte.tintenglas.reservado": "Reserved for %s",
+  "silbertinte.tintenglas.grifo": "You need a tap on its side to draw the ink",
+  "silbertinte.tintenglas.otra": "The jar holds another ink",
+  "silbertinte.tintenglas.sin_tinta": "Hold an ink or water in the other hand to label the jar"
+ },
+ "tags": {
+  "minecraft:block/mineable/pickaxe": [
+   "silbertinte:kupferrohr",
+   "silbertinte:rohrventil",
+   "silbertinte:rohrfilter",
+   "silbertinte:tintenglas",
+   "silbertinte:deposito"
+  ]
+ }
+}

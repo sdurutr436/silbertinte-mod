@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:jigsaw",
+ "biomes": "#silbertinte:has_structure/atelier_taiga",
+ "step": "surface_structures",
+ "terrain_adaptation": "beard_thin",
+ "spawn_overrides": {},
+ "start_pool": "silbertinte:atelier_taiga",
+ "size": 1,
+ "max_distance_from_center": 80,
+ "project_start_to_heightmap": "WORLD_SURFACE_WG",
+ "start_height": {
+  "absolute": -1
+ },
+ "use_expansion_hack": false
+}

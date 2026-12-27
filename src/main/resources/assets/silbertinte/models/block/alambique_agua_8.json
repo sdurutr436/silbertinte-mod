@@ -1,0 +1,42 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "agua": "silbertinte:block/pieza_agua",
+  "particle": "silbertinte:block/pieza_agua"
+ },
+ "elements": [
+  {
+   "from": [
+    6.5,
+    3.5,
+    1.4
+   ],
+   "to": [
+    12,
+    8.5,
+    1.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#agua",
+     "uv": [
+      4,
+      7.5,
+      9.5,
+      12.5
+     ]
+    },
+    "up": {
+     "texture": "#agua",
+     "uv": [
+      6.5,
+      1.4,
+      12,
+      1.8
+     ]
+    }
+   }
+  }
+ ]
+}

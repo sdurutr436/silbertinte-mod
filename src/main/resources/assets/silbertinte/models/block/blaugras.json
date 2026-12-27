@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "silbertinte:block/blaugras_top",
+  "side": "silbertinte:block/blaugras_side",
+  "bottom": "silbertinte:block/blauerde"
+ }
+}

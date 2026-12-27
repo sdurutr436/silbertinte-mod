@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "snowy=false": {
+   "model": "silbertinte:block/blaugras"
+  },
+  "snowy=true": {
+   "model": "silbertinte:block/blaugras"
+  }
+ }
+}

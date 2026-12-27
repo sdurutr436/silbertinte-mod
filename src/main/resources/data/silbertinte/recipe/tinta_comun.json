@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:brewing",
+ "input": {
+  "item": "silbertinte:tintero_agua"
+ },
+ "reagent": {
+  "item": [
+   "minecraft:charcoal",
+   "minecraft:coal",
+   "minecraft:ink_sac"
+  ]
+ },
+ "output": {
+  "id": "silbertinte:tinta_comun"
+ }
+}

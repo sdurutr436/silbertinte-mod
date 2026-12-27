@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PCP",
+  "CIC",
+  "C C"
+ ],
+ "key": {
+  "P": "minecraft:pointed_dripstone",
+  "C": "minecraft:copper_ingot",
+  "I": "minecraft:iron_block"
+ },
+ "result": {
+  "id": "silbertinte:golem_barrenero"
+ }
+}

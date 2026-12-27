@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:brewing",
+ "input": {
+  "item": "silbertinte:tinta_comun"
+ },
+ "reagent": {
+  "item": "silbertinte:silberstamm"
+ },
+ "output": {
+  "id": "silbertinte:tinta_silber",
+  "components": {
+   "minecraft:damage": 24
+  }
+ }
+}

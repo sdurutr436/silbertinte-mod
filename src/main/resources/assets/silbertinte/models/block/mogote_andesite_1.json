@@ -1,0 +1,6 @@
+{
+ "parent": "silbertinte:block/mogote_1",
+ "textures": {
+  "roca": "minecraft:block/andesite"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "silbertinte:kupferrohr",
+  "minecraft:lever"
+ ],
+ "result": {
+  "id": "silbertinte:rohrventil",
+  "count": 1
+ }
+}

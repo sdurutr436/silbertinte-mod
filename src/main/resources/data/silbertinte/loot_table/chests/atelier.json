@@ -1,0 +1,674 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 4,
+    "max": 7
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:paper",
+     "weight": 14,
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 7
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:book",
+     "weight": 6,
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:ink_sac",
+     "weight": 6,
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 4
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:feather",
+     "weight": 6,
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 4
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:candle",
+     "weight": 4,
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:amethyst_shard",
+     "weight": 4,
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 4
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:glass_bottle",
+     "weight": 4,
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:bread",
+     "weight": 5,
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:iron_ingot",
+     "weight": 3,
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:map",
+     "weight": 2
+    }
+   ]
+  },
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 1,
+    "max": 2
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:siegelseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:siegel": "pfeil"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:siegelseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:siegel": "bluete"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:siegelseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:siegel": "mantel"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:siegelseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:siegel": "spur"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:siegelseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:siegel": "ernte"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:siegelseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:siegel": "faeller"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:siegelseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:siegel": "wacht"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:siegelseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:siegel": "traeger"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:siegelseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:siegel": "hirte"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:siegelseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:siegel": "grube"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:siegelseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:siegel": "laterne"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:siegelseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:rand": [
+         "weit"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:siegelseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:rand": [
+         "schnell"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:siegelseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:rand": [
+         "lang"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:siegelseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:rand": [
+         "doppelt"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:siegelseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:rand": [
+         "breit"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:siegelseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:rand": [
+         "sanft"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:siegelseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:rand": [
+         "stark"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:siegelseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:rand": [
+         "still"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "condition": {
+    "type": "minecraft:random_chance",
+    "chance": 0.6
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:alltagsseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:alltag": "trocknen"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:alltagsseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:alltag": "wiese"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:alltagsseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:alltag": "tee"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:alltagsseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:alltag": "omelett"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:alltagsseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:alltag": "streicheln"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:alltagsseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:alltag": "sterne"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:alltagsseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:alltag": "knopf"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:alltagsseite",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "silbertinte:alltag": "farbe"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 2,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:splitter_feuer",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:splitter_wasser",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:splitter_erde",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:splitter_wind",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:splitter_licht",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:splitter_ordnung",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:splitter_zerfall",
+     "weight": 1,
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:tintero",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:feder",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "silbertinte:reisebuch",
+     "weight": 3
+    }
+   ]
+  }
+ ]
+}

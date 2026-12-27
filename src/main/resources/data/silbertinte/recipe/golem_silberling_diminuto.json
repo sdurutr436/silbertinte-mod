@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AMA"
+ ],
+ "key": {
+  "A": "minecraft:stick",
+  "M": "#silbertinte:golem_silberholz"
+ },
+ "result": {
+  "id": "silbertinte:golem_silberling",
+  "components": {
+   "silbertinte:tamano": "diminuto"
+  }
+ }
+}

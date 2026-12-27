@@ -1,0 +1,69 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:component",
+  "component": "silbertinte:alltag",
+  "cases": [
+   {
+    "when": "trocknen",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/alltagsseite_trocknen"
+    }
+   },
+   {
+    "when": "wiese",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/alltagsseite_wiese"
+    }
+   },
+   {
+    "when": "tee",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/alltagsseite_tee"
+    }
+   },
+   {
+    "when": "omelett",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/alltagsseite_omelett"
+    }
+   },
+   {
+    "when": "streicheln",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/alltagsseite_streicheln"
+    }
+   },
+   {
+    "when": "sterne",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/alltagsseite_sterne"
+    }
+   },
+   {
+    "when": "knopf",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/alltagsseite_knopf"
+    }
+   },
+   {
+    "when": "farbe",
+    "model": {
+     "type": "minecraft:model",
+     "model": "silbertinte:item/alltagsseite_farbe"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "silbertinte:item/alltagsseite"
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "placement": {
+  "type": "silbertinte:haine"
+ },
+ "structures": [
+  {
+   "structure": "silbertinte:riesenbaum",
+   "weight": 1
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "es": {
+  "entity.silbertinte.lehmling": "Gólem de barro",
+  "item.silbertinte.golem_lehmling": "Gólem de barro",
+  "entity.silbertinte.silberling": "Gólem de plata",
+  "item.silbertinte.golem_silberling": "Gólem de plata",
+  "entity.silbertinte.steinriese": "Gólem de piedra",
+  "item.silbertinte.golem_steinriese": "Gólem de piedra",
+  "entity.silbertinte.eichenriese": "Gólem de roble",
+  "item.silbertinte.golem_eichenriese": "Gólem de roble",
+  "entity.silbertinte.minero": "Gólem minero",
+  "item.silbertinte.golem_minero": "Gólem minero",
+  "entity.silbertinte.barrenero": "Gólem barrenero",
+  "item.silbertinte.golem_barrenero": "Gólem barrenero",
+  "item.silbertinte.strohhut": "Sombrero de paja",
+  "item.silbertinte.strohhut.ayuda": "Para un gólem: cosecha más y abona mejor",
+  "item.silbertinte.grubenhelm": "Casco de minero",
+  "item.silbertinte.grubenhelm.ayuda": "Para un gólem: pica el doble en cada golpe",
+  "item.silbertinte.rucksack": "Mochila",
+  "item.silbertinte.rucksack.ayuda": "Para un gólem: lleva el triple",
+  "item.silbertinte.schal": "Bufanda",
+  "item.silbertinte.schal.ayuda": "Para un gólem: no sirve para nada. Le encanta",
+  "silbertinte.tamano.diminuto": "diminuto",
+  "silbertinte.tamano.pequeno": "pequeño",
+  "silbertinte.tamano.ancho": "ancho",
+  "silbertinte.tamano.grande": "grande",
+  "silbertinte.tamano.coloso": "coloso",
+  "silbertinte.golem.nombre": "%1$s %2$s",
+  "silbertinte.golem.ajeno": "Este gólem obedece a otra persona."
+ },
+ "en": {
+  "entity.silbertinte.lehmling": "Clay Golem",
+  "item.silbertinte.golem_lehmling": "Clay Golem",
+  "entity.silbertinte.silberling": "Silver Golem",
+  "item.silbertinte.golem_silberling": "Silver Golem",
+  "entity.silbertinte.steinriese": "Stone Golem",
+  "item.silbertinte.golem_steinriese": "Stone Golem",
+  "entity.silbertinte.eichenriese": "Oak Golem",
+  "item.silbertinte.golem_eichenriese": "Oak Golem",
+  "entity.silbertinte.minero": "Miner Golem",
+  "item.silbertinte.golem_minero": "Miner Golem",
+  "entity.silbertinte.barrenero": "Driller Golem",
+  "item.silbertinte.golem_barrenero": "Driller Golem",
+  "item.silbertinte.strohhut": "Straw hat",
+  "item.silbertinte.strohhut.ayuda": "For a golem: bigger harvests, better growth",
+  "item.silbertinte.grubenhelm": "Miner's helmet",
+  "item.silbertinte.grubenhelm.ayuda": "For a golem: mines twice as much per swing",
+  "item.silbertinte.rucksack": "Backpack",
+  "item.silbertinte.rucksack.ayuda": "For a golem: carries three times as much",
+  "item.silbertinte.schal": "Scarf",
+  "item.silbertinte.schal.ayuda": "For a golem: quite useless. They love it",
+  "silbertinte.tamano.diminuto": "Tiny",
+  "silbertinte.tamano.pequeno": "Small",
+  "silbertinte.tamano.ancho": "Wide",
+  "silbertinte.tamano.grande": "Large",
+  "silbertinte.tamano.coloso": "Colossal",
+  "silbertinte.golem.nombre": "%2$s %1$s",
+  "silbertinte.golem.ajeno": "This golem answers to someone else."
+ },
+ "tags": {
+  "silbertinte:item/golem_silberholz": [
+   {
+    "id": "silbertinte:silberbretter",
+    "required": false
+   }
+  ]
+ }
+}

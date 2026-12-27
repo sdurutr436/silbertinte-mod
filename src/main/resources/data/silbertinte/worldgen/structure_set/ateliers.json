@@ -1,0 +1,74 @@
+{
+ "placement": {
+  "type": "silbertinte:fuera_de_haine",
+  "spacing": 24,
+  "separation": 9,
+  "salt": 71830412
+ },
+ "structures": [
+  {
+   "structure": "silbertinte:atelier_klein",
+   "weight": 4
+  },
+  {
+   "structure": "silbertinte:atelier_llano",
+   "weight": 3
+  },
+  {
+   "structure": "silbertinte:atelier_hoch",
+   "weight": 2
+  },
+  {
+   "structure": "silbertinte:atelier_ruine",
+   "weight": 3
+  },
+  {
+   "structure": "silbertinte:atelier_faro",
+   "weight": 3
+  },
+  {
+   "structure": "silbertinte:atelier_taiga",
+   "weight": 3
+  },
+  {
+   "structure": "silbertinte:atelier_observatorio",
+   "weight": 2
+  },
+  {
+   "structure": "silbertinte:atelier_minarete",
+   "weight": 3
+  },
+  {
+   "structure": "silbertinte:atelier_klein_anexo",
+   "weight": 4
+  },
+  {
+   "structure": "silbertinte:atelier_ruine_anexo",
+   "weight": 3
+  },
+  {
+   "structure": "silbertinte:atelier_molino",
+   "weight": 3
+  },
+  {
+   "structure": "silbertinte:atelier_taiga_anexo",
+   "weight": 3
+  },
+  {
+   "structure": "silbertinte:atelier_minarete_anexo",
+   "weight": 3
+  },
+  {
+   "structure": "silbertinte:atelier_faro_anexo",
+   "weight": 3
+  },
+  {
+   "structure": "silbertinte:atelier_observatorio_anexo",
+   "weight": 2
+  },
+  {
+   "structure": "silbertinte:atelier_hoch_anexo",
+   "weight": 2
+  }
+ ]
+}

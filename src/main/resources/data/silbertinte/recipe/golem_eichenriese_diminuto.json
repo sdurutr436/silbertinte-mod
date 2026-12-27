@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "A",
+  "I",
+  "M"
+ ],
+ "key": {
+  "A": "minecraft:carved_pumpkin",
+  "I": "minecraft:iron_ingot",
+  "M": "minecraft:oak_log"
+ },
+ "result": {
+  "id": "silbertinte:golem_eichenriese",
+  "components": {
+   "silbertinte:tamano": "diminuto"
+  }
+ }
+}

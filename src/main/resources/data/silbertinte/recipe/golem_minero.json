@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ILI",
+  "DID",
+  "D D"
+ ],
+ "key": {
+  "D": [
+   "minecraft:deepslate",
+   "minecraft:cobbled_deepslate"
+  ],
+  "I": "minecraft:iron_ingot",
+  "L": "minecraft:lantern"
+ },
+ "result": {
+  "id": "silbertinte:golem_minero"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "WWW",
+  "W  "
+ ],
+ "key": {
+  "W": "#minecraft:wool"
+ },
+ "result": {
+  "id": "silbertinte:schal"
+ }
+}

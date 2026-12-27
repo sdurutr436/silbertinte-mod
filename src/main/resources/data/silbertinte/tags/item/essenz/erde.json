@@ -1,0 +1,15 @@
+{
+ "values": [
+  "minecraft:dirt",
+  "minecraft:coarse_dirt",
+  "minecraft:clay_ball",
+  "minecraft:gravel",
+  "minecraft:sand",
+  "minecraft:cobblestone",
+  "minecraft:mud",
+  "minecraft:flint",
+  "minecraft:terracotta",
+  "silbertinte:splitter_erde",
+  "silbertinte:kristall_erde"
+ ]
+}

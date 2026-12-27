@@ -1,0 +1,33 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "papel": "silbertinte:block/etiqueta_zerfall",
+  "particle": "silbertinte:block/etiqueta_zerfall"
+ },
+ "elements": [
+  {
+   "from": [
+    4.5,
+    4.5,
+    0.25
+   ],
+   "to": [
+    11.5,
+    11.5,
+    0.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#papel",
+     "uv": [
+      0,
+      0,
+      7,
+      7
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "es": {
+  "block.silbertinte.kristall_feuer": "Cristal de Feuer (fuego)",
+  "block.silbertinte.kristall_wasser": "Cristal de Wasser (agua)",
+  "block.silbertinte.kristall_erde": "Cristal de Erde (tierra)",
+  "block.silbertinte.kristall_wind": "Cristal de Wind (viento)",
+  "block.silbertinte.kristall_licht": "Cristal de Licht (luz)",
+  "block.silbertinte.kristall_ordnung": "Cristal de Ordnung (orden)",
+  "block.silbertinte.kristall_zerfall": "Cristal de Zerfall (descomposición)"
+ },
+ "en": {
+  "block.silbertinte.kristall_feuer": "Feuer Crystal (fire)",
+  "block.silbertinte.kristall_wasser": "Wasser Crystal (water)",
+  "block.silbertinte.kristall_erde": "Erde Crystal (earth)",
+  "block.silbertinte.kristall_wind": "Wind Crystal (wind)",
+  "block.silbertinte.kristall_licht": "Licht Crystal (light)",
+  "block.silbertinte.kristall_ordnung": "Ordnung Crystal (order)",
+  "block.silbertinte.kristall_zerfall": "Zerfall Crystal (decay)"
+ },
+ "tags": {}
+}
