@@ -14,7 +14,7 @@ record Recado(Predicate<ItemStack> que) implements Arbeit { // coger algo de un 
         if (c == null) return false;
         for (int i = 0; i < c.getContainerSize(); i++)
             if (que.test(c.getItem(i))) {
-                c.setItem(i, g.inventario.addItem(c.getItem(i).copy()));
+                c.setItem(i, g.bolsa.cosas().addItem(c.getItem(i).copy()));
                 c.setChanged();
                 break;
             }

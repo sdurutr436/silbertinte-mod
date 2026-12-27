@@ -44,7 +44,7 @@ final class Cosecha implements Arbeit {
         if (g.lleva(Tracht.STROHHUT) && !botin.isEmpty() && g.getRandom().nextBoolean()) botin.getFirst().grow(1);
         Terreno.evento(g, l, 2001, p, Block.getId(s));
         l.setBlockAndUpdate(p, c.getStateForAge(0));
-        botin.forEach(g::guardar);
+        botin.forEach(g.bolsa::guardar);
     }
 
     private static void abonar(Golem g, ServerLevel l, BlockPos centro) {

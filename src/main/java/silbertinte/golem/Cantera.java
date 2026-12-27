@@ -19,7 +19,7 @@ final class Cantera implements Arbeit { // el coloso excava por capas delante de
         List<BlockPos> quedan = capa(g, l);
         int cuantos = Math.round(5 * g.kraft().fuerza() * g.kraft().radio()) * Rendimiento.menasPorGolpe(g);
         for (BlockPos p : quedan.subList(0, Math.min(cuantos, quedan.size()))) Terreno.romper(g, l, p);
-        return !quedan.isEmpty() && !g.lleno();
+        return !quedan.isEmpty() && !g.bolsa.llena();
     }
 
     @Override public int pausa() { return 10; }

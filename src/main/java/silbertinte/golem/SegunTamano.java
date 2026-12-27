@@ -1,6 +1,7 @@
 package silbertinte.golem;
 
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 record SegunTamano(Arbeit humano, Arbeit coloso) implements Arbeit {
@@ -11,4 +12,6 @@ record SegunTamano(Arbeit humano, Arbeit coloso) implements Arbeit {
     @Override public boolean handeln(Golem g, ServerLevel l, Ziel z) { return de(g).handeln(g, l, z); }
 
     @Override public int pausa() { return humano.pausa(); }
+
+    @Override public boolean conserva(ItemStack s) { return humano.conserva(s); }
 }

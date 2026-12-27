@@ -14,7 +14,7 @@ import org.jspecify.annotations.Nullable;
 final class Pastoreo implements Arbeit { // esquila y, si no hay lana, cria
     @Override public @Nullable Ziel suchen(Golem g, ServerLevel l) {
         Animal a = Busqueda.ente(g, Sheep.class, Sheep::readyForShearing);
-        if (a == null) a = Busqueda.ente(g, Animal.class, x -> Cria.lista(x) && Cria.alcanza(g.inventario, x) && Cria.pareja(x) != null);
+        if (a == null) a = Busqueda.ente(g, Animal.class, x -> Cria.lista(x) && Cria.alcanza(g.bolsa.cosas(), x) && Cria.pareja(x) != null);
         return a != null ? Ziel.ente(this, g, a) : porComida(g, l);
     }
 
@@ -23,11 +23,13 @@ final class Pastoreo implements Arbeit { // esquila y, si no hay lana, cria
         if (z.ente() instanceof Sheep s && s.readyForShearing()) {
             List<Sheep> ovejas = Rendimiento.breit(g) ? l.getEntitiesOfClass(Sheep.class, s.getBoundingBox().inflate(3), Sheep::readyForShearing) : List.of(s);
             ovejas.forEach(o -> esquilar(g, l, o));
-        } else if (z.ente() instanceof Animal a && Cria.lista(a) && Cria.alcanza(g.inventario, a)) Cria.criar(g.inventario, a);
+        } else if (z.ente() instanceof Animal a && Cria.lista(a) && Cria.alcanza(g.bolsa.cosas(), a)) Cria.criar(g.bolsa.cosas(), a);
         return false;
     }
 
     @Override public int pausa() { return 40; }
+
+    @Override public boolean conserva(ItemStack s) { return s.is(Items.WHEAT) || s.is(Items.CARROT) || s.is(Items.WHEAT_SEEDS); }
 
     private static @Nullable Ziel porComida(Golem g, ServerLevel l) {
         Animal hambriento = Busqueda.ente(g, Animal.class, x -> Cria.lista(x) && Cria.pareja(x) != null);
@@ -43,7 +45,7 @@ final class Pastoreo implements Arbeit { // esquila y, si no hay lana, cria
         oveja.setSilent(callada);
         for (ItemEntity e : l.getEntitiesOfClass(ItemEntity.class, oveja.getBoundingBox().inflate(2))) {
             e.setNoPickUpDelay();
-            g.recoger(e);
+            g.bolsa.recoger(e);
         }
     }
 }

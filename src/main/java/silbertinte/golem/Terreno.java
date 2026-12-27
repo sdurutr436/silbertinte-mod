@@ -24,7 +24,7 @@ final class Terreno { // que puede romper un golem y como lo rompe
         List<ItemStack> botin = Block.getDrops(l.getBlockState(p), l, p, null);
         if (g.kraft().still()) l.removeBlock(p, false); // destroyBlock suena y salpica
         else l.destroyBlock(p, false, g);
-        botin.forEach(g::guardar);
+        botin.forEach(g.bolsa::guardar);
     }
 
     static void evento(Golem g, ServerLevel l, int evento, BlockPos p, int dato) {

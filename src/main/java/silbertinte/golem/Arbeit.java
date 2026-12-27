@@ -4,6 +4,7 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 interface Arbeit {
@@ -12,6 +13,8 @@ interface Arbeit {
     boolean handeln(Golem g, ServerLevel l, Ziel z); // true = sigue con el mismo objetivo
 
     default int pausa() { return 20; } // en ticks
+
+    default boolean conserva(ItemStack s) { return false; } // lo que no lleva al cofre porque lo gasta
 
     // puesto = adonde ir; ente y bloques pueden ser null
     record Ziel(Arbeit arbeit, BlockPos pos, BlockPos puesto, double alcance, @Nullable Entity ente, @Nullable List<BlockPos> bloques) {

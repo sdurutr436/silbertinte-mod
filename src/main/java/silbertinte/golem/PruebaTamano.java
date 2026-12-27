@@ -57,13 +57,13 @@ public final class PruebaTamano {
     @GameTest(structure = "silbertinte:golem_llano")
     public static void guardado(GameTestHelper h) {
         Golem g = golem(h, Tipo.LEHMLING, Tamano.COLOSO, 12, 12);
-        h.assertTrue(g.getMaxHealth() == 200 && g.inventario.getContainerSize() == 18, "crece: " + g.getMaxHealth());
+        h.assertTrue(g.getMaxHealth() == 200 && g.bolsa.cosas().getContainerSize() == 18, "crece: " + g.getMaxHealth());
         g.setHealth(150);
-        g.inventario.setItem(17, new ItemStack(Items.DIAMOND));
+        g.bolsa.cosas().setItem(17, new ItemStack(Items.DIAMOND));
         Golem copia = cargar(h, Tipo.LEHMLING, guardar(h, g));
         h.assertTrue(copia.tamano() == Tamano.COLOSO && copia.getBbWidth() == 2.9F && copia.getBbHeight() == 3, "tamano y caja");
         h.assertTrue(copia.getHealth() == 150 && copia.getMaxHealth() == 200, "vida: " + copia.getHealth());
-        h.assertTrue(copia.inventario.countItem(Items.DIAMOND) == 1, "carga");
+        h.assertTrue(copia.bolsa.cosas().countItem(Items.DIAMOND) == 1, "carga");
         for (Tipo t : Tipo.values()) { // de antes de que hubiera tamanos
             CompoundTag viejo = guardar(h, golem(h, t, t.habitual, 12, 12));
             viejo.remove("Tamano");
@@ -92,7 +92,7 @@ public final class PruebaTamano {
         Golem alto = golem(h, Tipo.LEHMLING, Tamano.PEQUENO, 14, 8), bajo = golem(h, Tipo.LEHMLING, Tamano.DIMINUTO, 10, 8);
         alto.instalar(Siegel.TRAEGER, Element.ERDE);
         bajo.instalar(Siegel.TRAEGER, Element.ERDE);
-        h.succeedWhen(() -> h.assertTrue(bajo.inventario.countItem(Items.BREAD) == 1 && alto.inventario.isEmpty(), "entra por el hueco"));
+        h.succeedWhen(() -> h.assertTrue(bajo.bolsa.cosas().countItem(Items.BREAD) == 1 && alto.bolsa.cosas().isEmpty(), "entra por el hueco"));
     }
 
     private static ItemStack mesa(GameTestHelper h, ItemStack figura, Item material, int n) {

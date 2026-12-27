@@ -62,10 +62,10 @@ public final class PruebaRandGolem {
     @GameTest(structure = "silbertinte:golem_llano")
     public static void esperaYFuerza(GameTestHelper h) {
         Golem normal = golem(h, Tipo.LEHMLING, 5, 5, Siegel.WACHT);
-        h.assertTrue(normal.descanso(20) == 20, "normal");
-        h.assertTrue(golem(h, Tipo.LEHMLING, 6, 5, Siegel.WACHT, Rand.SCHNELL).descanso(20) == 10, "schnell");
+        h.assertTrue(Rendimiento.descanso(normal, 20) == 20, "normal");
+        h.assertTrue(Rendimiento.descanso(golem(h, Tipo.LEHMLING, 6, 5, Siegel.WACHT, Rand.SCHNELL), 20) == 10, "schnell");
         Golem fuerte = golem(h, Tipo.LEHMLING, 10, 12, Siegel.WACHT, Rand.STARK);
-        h.assertTrue(fuerte.descanso(20) == 30, "stark descansa mas");
+        h.assertTrue(Rendimiento.descanso(fuerte, 20) == 30, "stark descansa mas");
         h.assertTrue(fuerte.getAttributeValue(Attributes.ATTACK_DAMAGE) == Tipo.LEHMLING.dano(Tamano.PEQUENO) * 1.75, "stark pega mas");
         var zombi = h.spawnWithNoFreeWill(EntityTypes.ZOMBIE, p(11, 12));
         var arbeit = Arbeiten.de(Siegel.WACHT);
@@ -100,7 +100,7 @@ public final class PruebaRandGolem {
     @GameTest(structure = "silbertinte:golem_llano")
     public static void minero(GameTestHelper h) {
         Golem g = golem(h, Tipo.MINERO, 10, 12, Siegel.GRUBE);
-        h.assertTrue(g.descanso(30) == 20, "descansa menos en la mina");
+        h.assertTrue(Rendimiento.descanso(g, 30) == 20, "descansa menos en la mina");
         h.setBlock(p(11, 12), Blocks.IRON_ORE);
         h.setBlock(p(11, 13), Blocks.IRON_ORE);
         Arbeiten.de(Siegel.GRUBE).handeln(g, h.getLevel(), Arbeit.Ziel.bloque(Arbeiten.de(Siegel.GRUBE), g, h.absolutePos(p(11, 12))));
@@ -113,7 +113,7 @@ public final class PruebaRandGolem {
         broca.discard();
         h.setBlock(p(11, 14), Blocks.AIR);
         Golem otro = golem(h, Tipo.MINERO, 10, 12, Siegel.ERNTE);
-        h.assertTrue(otro.descanso(30) == 30, "con otro sello, como los demas");
+        h.assertTrue(Rendimiento.descanso(otro, 30) == 30, "con otro sello, como los demas");
         otro.tickCount = 4;
         otro.aiStep();
         BlockPos ojos = BlockPos.containing(otro.getEyePosition());
@@ -134,7 +134,7 @@ public final class PruebaRandGolem {
         Golem g = golem(h, Tipo.LEHMLING, 10, 12, Siegel.ERNTE, Rand.BREIT);
         var arbeit = Arbeiten.de(Siegel.ERNTE);
         arbeit.handeln(g, h.getLevel(), Arbeit.Ziel.bloque(arbeit, g, h.absolutePos(p(12, 12))));
-        h.assertTrue(g.inventario.countItem(Items.WHEAT) == 9, "breit cosecha 3x3: " + g.inventario.countItem(Items.WHEAT));
+        h.assertTrue(g.bolsa.cosas().countItem(Items.WHEAT) == 9, "breit cosecha 3x3: " + g.bolsa.cosas().countItem(Items.WHEAT));
         limpiar(h);
     }
 
@@ -159,7 +159,7 @@ public final class PruebaRandGolem {
         var cerdo = h.spawnWithNoFreeWill(EntityTypes.PIG, p(12, 10));
         Golem g = golem(h, Tipo.LEHMLING, 10, 12, Siegel.TRAEGER, Rand.LANG);
         g.setDueno(jugador);
-        g.compartir(h.getLevel());
+        Mejora.compartir(g, h.getLevel());
         h.assertTrue(lobo.hasEffect(MobEffects.RESISTANCE), "el lobo del duenio recibe la mejora");
         h.assertTrue(!cerdo.hasEffect(MobEffects.RESISTANCE), "el cerdo no");
         limpiar(h);

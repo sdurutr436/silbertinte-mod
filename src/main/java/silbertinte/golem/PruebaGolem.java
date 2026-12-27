@@ -51,7 +51,7 @@ public final class PruebaGolem { // se pisa en y = 4
     }
 
     private static int cuantos(Golem g, ChestBlockEntity c, net.minecraft.world.item.Item i) {
-        return g.inventario.countItem(i) + (c == null ? 0 : c.countItem(i));
+        return g.bolsa.cosas().countItem(i) + (c == null ? 0 : c.countItem(i));
     }
 
     @GameTest(structure = "silbertinte:golem_llano", maxTicks = 120)
@@ -62,7 +62,7 @@ public final class PruebaGolem { // se pisa en y = 4
         Vec3 antes = g.position();
         h.runAfterDelay(80, () -> {
             h.assertTrue(g.position().distanceToSqr(antes) < .01, "un golem sin sello no se mueve");
-            h.assertTrue(g.inventario.isEmpty(), "ni trabaja");
+            h.assertTrue(g.bolsa.cosas().isEmpty(), "ni trabaja");
             h.succeed();
         });
     }
@@ -98,7 +98,7 @@ public final class PruebaGolem { // se pisa en y = 4
     public static void guardado(GameTestHelper h) {
         Golem g = golem(h, Tipo.STEINRIESE, 12, 12, Siegel.GRUBE);
         g.setDueno(h.makeMockPlayer(GameType.SURVIVAL));
-        g.inventario.addItem(new ItemStack(Items.RAW_IRON, 7));
+        g.bolsa.cosas().addItem(new ItemStack(Items.RAW_IRON, 7));
         var registros = h.getLevel().registryAccess();
         TagValueOutput salida = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registros);
         g.saveWithoutId(salida);
@@ -107,7 +107,7 @@ public final class PruebaGolem { // se pisa en y = 4
         h.assertTrue(copia.siegel() == Siegel.GRUBE && copia.element() == Element.ERDE, "sello");
         h.assertTrue(copia.base().equals(g.base()) && copia.frente() == g.frente(), "base");
         h.assertTrue(g.dueno().equals(copia.dueno()), "dueno");
-        h.assertTrue(copia.inventario.countItem(Items.RAW_IRON) == 7, "inventario");
+        h.assertTrue(copia.bolsa.cosas().countItem(Items.RAW_IRON) == 7, "inventario");
         h.assertTrue(!copia.removeWhenFarAway(1e6), "no desaparece");
         h.succeed();
     }
@@ -122,7 +122,7 @@ public final class PruebaGolem { // se pisa en y = 4
         Golem g = golem(h, Tipo.LEHMLING, 11, 12, Siegel.ERNTE);
         h.succeedWhen(() -> {
             for (int x = 13; x <= 15; x++) h.assertBlockPresent(Blocks.WHEAT, p(x, 12));
-            h.assertTrue(c.countItem(Items.WHEAT) == 3, "tres de trigo en el cofre: " + c.countItem(Items.WHEAT) + "/" + g.inventario.countItem(Items.WHEAT));
+            h.assertTrue(c.countItem(Items.WHEAT) == 3, "tres de trigo en el cofre: " + c.countItem(Items.WHEAT) + "/" + g.bolsa.cosas().countItem(Items.WHEAT));
         });
     }
 
@@ -136,7 +136,7 @@ public final class PruebaGolem { // se pisa en y = 4
         Golem g = golem(h, Tipo.EICHENRIESE, 7, 12, Siegel.ERNTE);
         h.assertTrue(!g.canTrample(h.getLevel(), Blocks.FARMLAND.defaultBlockState(), BlockPos.ZERO, 5), "no pisotea");
         h.succeedWhen(() -> {
-            h.assertTrue(g.inventario.countItem(Items.WHEAT) >= 9, "cosecha 3x3: " + g.inventario.countItem(Items.WHEAT));
+            h.assertTrue(g.bolsa.cosas().countItem(Items.WHEAT) >= 9, "cosecha 3x3: " + g.bolsa.cosas().countItem(Items.WHEAT));
             for (int x = 14; x <= 16; x++) h.assertBlockPresent(Blocks.FARMLAND, p(x, 11).below());
         });
     }
@@ -160,7 +160,7 @@ public final class PruebaGolem { // se pisa en y = 4
         h.succeedWhen(() -> {
             h.assertBlockPresent(Blocks.OAK_SAPLING, p(15, 12));
             for (int y = 1; y < 4; y++) h.assertBlockPresent(Blocks.AIR, p(15, 12).above(y));
-            h.assertTrue(g.inventario.countItem(Items.OAK_LOG) == 4, "4 troncos: " + g.inventario.countItem(Items.OAK_LOG));
+            h.assertTrue(g.bolsa.cosas().countItem(Items.OAK_LOG) == 4, "4 troncos: " + g.bolsa.cosas().countItem(Items.OAK_LOG));
             for (int y = 0; y < 3; y++) h.assertBlockPresent(Blocks.OAK_LOG, p(9, 9).above(y));
             h.assertBlockPresent(Blocks.OAK_LOG, p(8, 17));
         });
@@ -172,7 +172,7 @@ public final class PruebaGolem { // se pisa en y = 4
         Golem g = golem(h, Tipo.EICHENRIESE, 7, 12, Siegel.FAELLER);
         h.succeedWhen(() -> {
             h.assertBlockPresent(Blocks.OAK_SAPLING, p(17, 12));
-            h.assertTrue(g.inventario.countItem(Items.OAK_LOG) == 4, "4 troncos: " + g.inventario.countItem(Items.OAK_LOG));
+            h.assertTrue(g.bolsa.cosas().countItem(Items.OAK_LOG) == 4, "4 troncos: " + g.bolsa.cosas().countItem(Items.OAK_LOG));
         });
     }
 
@@ -228,7 +228,7 @@ public final class PruebaGolem { // se pisa en y = 4
         Golem g = golem(h, Tipo.STEINRIESE, 8, 12, Siegel.TRAEGER);
         h.spawnItem(Items.DIAMOND, p(16, 12));
         h.spawnItem(Items.EMERALD, p(16, 16));
-        h.succeedWhen(() -> h.assertTrue(g.inventario.countItem(Items.DIAMOND) == 1 && g.inventario.countItem(Items.EMERALD) == 1, "atrae todo"));
+        h.succeedWhen(() -> h.assertTrue(g.bolsa.cosas().countItem(Items.DIAMOND) == 1 && g.bolsa.cosas().countItem(Items.EMERALD) == 1, "atrae todo"));
     }
 
     @GameTest(structure = "silbertinte:golem_llano", maxTicks = 500)
@@ -237,7 +237,7 @@ public final class PruebaGolem { // se pisa en y = 4
         Sheep oveja = h.spawnWithNoFreeWill(EntityTypes.SHEEP, p(14, 12));
         h.succeedWhen(() -> {
             h.assertTrue(oveja.isSheared(), "esquilada");
-            h.assertTrue(!g.inventario.isEmpty(), "recoge la lana");
+            h.assertTrue(!g.bolsa.cosas().isEmpty(), "recoge la lana");
         });
     }
 
@@ -265,7 +265,7 @@ public final class PruebaGolem { // se pisa en y = 4
         Golem g = golem(h, Tipo.LEHMLING, 11, 12, Siegel.GRUBE);
         h.succeedWhen(() -> {
             h.assertBlockPresent(Blocks.AIR, p(15, 12));
-            h.assertTrue(g.inventario.countItem(Items.RAW_IRON) >= 1, "hierro en bruto");
+            h.assertTrue(g.bolsa.cosas().countItem(Items.RAW_IRON) >= 1, "hierro en bruto");
             h.assertBlockPresent(Blocks.STONE, p(15, 15));
         });
     }
@@ -319,7 +319,7 @@ public final class PruebaGolem { // se pisa en y = 4
         Golem g = golems.getFirst();
         h.assertTrue(jugador.getUUID().equals(g.dueno()) && g.siegel() == null, "con dueno e inerte");
         h.assertTrue(g.getBbWidth() > 2.8F && g.getBbHeight() == 3, "3x3x3");
-        g.inventario.addItem(new ItemStack(Items.DIAMOND));
+        g.bolsa.cosas().addItem(new ItemStack(Items.DIAMOND));
         g.hurtServer(h.getLevel(), h.getLevel().damageSources().genericKill(), Float.MAX_VALUE);
         h.succeedWhen(() -> {
             h.assertItemEntityPresent(Registro.objeto("golem_steinriese"), p(12, 12), 4);
@@ -350,13 +350,13 @@ public final class PruebaGolem { // se pisa en y = 4
         for (Tracht t : Tracht.values()) usar(g, j, new ItemStack(Registro.objeto(t.id()), 2));
         h.assertTrue(g.lleva(Tracht.GRUBENHELM) && !g.lleva(Tracht.STROHHUT) && g.lleva(Tracht.RUCKSACK) && g.lleva(Tracht.SCHAL), "una prenda por sitio");
         h.assertTrue(j.getInventory().countItem(Registro.objeto("strohhut")) == 1, "el sombrero cambiado vuelve");
-        for (int i = 0; i < Tamano.PEQUENO.bolsillos * 3; i++) g.inventario.setItem(i, new ItemStack(Items.COBBLESTONE, 64));
-        h.assertTrue(g.lleno() && g.inventario.countItem(Items.COBBLESTONE) == 27 * 64, "27 huecos");
+        for (int i = 0; i < Tamano.PEQUENO.bolsillos * 3; i++) g.bolsa.cosas().setItem(i, new ItemStack(Items.COBBLESTONE, 64));
+        h.assertTrue(g.bolsa.llena() && g.bolsa.cosas().countItem(Items.COBBLESTONE) == 27 * 64, "27 huecos");
         var salida = net.minecraft.world.level.storage.TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING, h.getLevel().registryAccess());
         g.saveWithoutId(salida);
         Golem copia = Golems.entidad(Tipo.LEHMLING).create(h.getLevel(), net.minecraft.world.entity.EntitySpawnReason.LOAD);
         copia.load(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, h.getLevel().registryAccess(), salida.buildResult()));
-        h.assertTrue(copia.lleva(Tracht.RUCKSACK) && copia.lleva(Tracht.SCHAL) && copia.inventario.countItem(Items.COBBLESTONE) == 27 * 64, "se guarda vestido y cargado");
+        h.assertTrue(copia.lleva(Tracht.RUCKSACK) && copia.lleva(Tracht.SCHAL) && copia.bolsa.cosas().countItem(Items.COBBLESTONE) == 27 * 64, "se guarda vestido y cargado");
         h.setBlock(p(14, 12), Blocks.IRON_ORE);
         h.setBlock(p(14, 13), Blocks.IRON_ORE);
         Arbeiten.de(Siegel.GRUBE).handeln(g, h.getLevel(), Arbeit.Ziel.bloque(Arbeiten.de(Siegel.GRUBE), g, h.absolutePos(p(14, 12))));
@@ -367,7 +367,7 @@ public final class PruebaGolem { // se pisa en y = 4
             h.assertTrue(g.siegel() == null == i > 0, "el sello sale primero");
             usar(g, j, ItemStack.EMPTY);
         }
-        h.assertTrue(g.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).isEmpty() && g.inventario.getContainerSize() == Tamano.PEQUENO.bolsillos, "sin mochila");
+        h.assertTrue(g.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).isEmpty() && g.bolsa.cosas().getContainerSize() == Tamano.PEQUENO.bolsillos, "sin mochila");
         h.assertItemEntityPresent(Items.COBBLESTONE, p(12, 12), 4);
         usar(g, j, new ItemStack(Registro.objeto("strohhut")));
         g.hurtServer(h.getLevel(), h.getLevel().damageSources().genericKill(), Float.MAX_VALUE);
@@ -385,8 +385,8 @@ public final class PruebaGolem { // se pisa en y = 4
             h.setBlock(campo.below(), Blocks.FARMLAND);
             h.setBlock(campo, ((net.minecraft.world.level.block.CropBlock) Blocks.WHEAT).getStateForAge(7));
             Arbeiten.de(Siegel.ERNTE).handeln(g, h.getLevel(), Arbeit.Ziel.bloque(Arbeiten.de(Siegel.ERNTE), g, h.absolutePos(campo)));
-            total += g.inventario.countItem(Items.WHEAT);
-            g.inventario.clearContent();
+            total += g.bolsa.cosas().countItem(Items.WHEAT);
+            g.bolsa.cosas().clearContent();
         }
         h.assertTrue(total > 260 && total < 340, "200 plantas dan unos 300 trigos: " + total);
         h.succeed();

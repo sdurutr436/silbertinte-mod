@@ -26,7 +26,7 @@ public final class Golems {
         Tracht.init();
         Registro.RECETAS.register("crecer", () -> Crecer.SERIALIZADOR);
         EntityAttributeCreationEvent.BUS.addListener(e ->
-            ENTIDADES.forEach((t, tipo) -> e.put(tipo.get(), Golem.atributos(t).build())));
+            ENTIDADES.forEach((t, tipo) -> e.put(tipo.get(), Atributos.de(t).build())));
         Registro.pruebas(PruebaGolem.class);
         Registro.pruebas(PruebaRandGolem.class);
         Registro.pruebas(PruebaTamano.class);

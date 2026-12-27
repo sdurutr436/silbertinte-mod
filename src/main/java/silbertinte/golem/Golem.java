@@ -1,14 +1,10 @@
 package silbertinte.golem;
 
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
 import net.minecraft.core.UUIDUtil;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -16,45 +12,30 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Prediction;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.NeutralMob;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.LeavesBlock;
-import net.minecraft.world.level.block.LightBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 import silbertinte.Element;
-import silbertinte.Entdeckung;
 import silbertinte.Rand;
 import silbertinte.Registro;
 import silbertinte.Siegel;
@@ -67,41 +48,24 @@ public class Golem extends PathfinderMob {
     private static final byte ACTUAR = 4;
     public static final int DURA_ACCION = 12;
 
-    private static final Map<Element, Holder<MobEffect>> MEJORAS = Map.ofEntries(
-        Map.entry(Element.SILBER, MobEffects.ABSORPTION), Map.entry(Element.FEUER, MobEffects.FIRE_RESISTANCE),
-        Map.entry(Element.WASSER, MobEffects.WATER_BREATHING), Map.entry(Element.ERDE, MobEffects.RESISTANCE),
-        Map.entry(Element.WIND, MobEffects.SPEED), Map.entry(Element.LICHT, MobEffects.GLOWING),
-        Map.entry(Element.ORDNUNG, MobEffects.HASTE), Map.entry(Element.ZERFALL, MobEffects.STRENGTH),
-        Map.entry(Element.BLITZ, MobEffects.SPEED), Map.entry(Element.FROST, MobEffects.RESISTANCE),
-        Map.entry(Element.METALL, MobEffects.STRENGTH), Map.entry(Element.LEBEN, MobEffects.REGENERATION),
-        Map.entry(Element.LEERE, MobEffects.SLOW_FALLING), Map.entry(Element.ZEIT, MobEffects.HASTE));
+    private static final List<Pasiva> PASIVAS = List.of(new Hojarasca(), new Faro(), new Mejora(), new Motas());
 
     public final Tipo tipo;
-    public SimpleContainer inventario = new SimpleContainer(Tamano.PEQUENO.bolsillos);
+    final Bolsa bolsa = new Bolsa(this);
+    private final Farol farol = new Farol();
     ArbeitGoal trabajo; // registerGoals() corre antes que los campos
     private @Nullable UUID dueno;
     private BlockPos base = BlockPos.ZERO;
     private Direction frente = Direction.SOUTH;
     private List<Rand> marcas = List.of();
     private Rand.Kraft kraft = Rand.Kraft.de(List.of());
-    private @Nullable BlockPos luz;
     private int accion;
 
     public Golem(EntityType<? extends Golem> type, Level level, Tipo tipo) {
         super(type, level);
         this.tipo = tipo;
         setPersistenceRequired();
-        ajustar();
-    }
-
-    public static AttributeSupplier.Builder atributos(Tipo t) {
-        return Mob.createMobAttributes()
-            .add(Attributes.MAX_HEALTH, t.vida(t.habitual))
-            .add(Attributes.MOVEMENT_SPEED, t.velocidad(t.habitual))
-            .add(Attributes.ATTACK_DAMAGE, t.dano(t.habitual))
-            .add(Attributes.KNOCKBACK_RESISTANCE, t.habitual.coloso() ? 1 : .4)
-            .add(Attributes.STEP_HEIGHT, t.habitual.coloso() ? 1.5 : 1)
-            .add(Attributes.SAFE_FALL_DISTANCE, t.habitual.coloso() ? 8 : 4);
+        bolsa.ajustar();
     }
 
     public Tamano tamano() {
@@ -113,14 +77,10 @@ public class Golem extends PathfinderMob {
 
     public void setTamano(Tamano g) {
         entityData.set(TAMANO, g.ordinal());
-        getAttribute(Attributes.MAX_HEALTH).setBaseValue(tipo.vida(g));
-        getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(tipo.velocidad(g));
-        getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(g.coloso() ? 1 : .4);
-        getAttribute(Attributes.STEP_HEIGHT).setBaseValue(g.coloso() ? 1.5 : 1);
-        getAttribute(Attributes.SAFE_FALL_DISTANCE).setBaseValue(g.coloso() ? 8 : 4);
+        Atributos.ajustar(this);
         marcar(marcas);
         refreshDimensions();
-        ajustar();
+        bolsa.ajustar();
         setHealth(getMaxHealth());
     }
 
@@ -174,12 +134,6 @@ public class Golem extends PathfinderMob {
 
     Rand.Kraft kraft() { return kraft; }
 
-    int descanso(int pausa) {
-        int d = Math.round(pausa * kraft.espera());
-        if (tipo == Tipo.MINERO && siegel() == Siegel.GRUBE) d = d * 2 / 3;
-        return hasEffect(MobEffects.HASTE) ? d * 2 / 3 : d;
-    }
-
     private void marcar(List<Rand> nuevas) {
         marcas = nuevas;
         kraft = Rand.Kraft.de(nuevas);
@@ -189,27 +143,23 @@ public class Golem extends PathfinderMob {
 
     public void instalar(Siegel s, Element e, List<Rand> nuevas) {
         trabajo.stop(); // olvida el objetivo anterior
-        quitarMejora();
+        Mejora.quitar(this);
         entityData.set(SIEGEL, s.ordinal());
         entityData.set(ELEMENT, e.ordinal());
         base = blockPosition();
         frente = Direction.fromYRot(getYRot());
         marcar(nuevas);
-        addEffect(new MobEffectInstance(MEJORAS.get(e), MobEffectInstance.INFINITE_DURATION, 0, true, false));
+        Mejora.poner(this);
     }
 
     public void apagar() {
-        quitarMejora();
+        Mejora.quitar(this);
         entityData.set(SIEGEL, -1);
         marcar(List.of());
         getNavigation().stop();
     }
 
-    private void quitarMejora() {
-        if (siegel() != null) removeEffect(MEJORAS.get(element()));
-    }
-
-    private ItemStack papel() {
+    ItemStack papel() { // el sello que lleva, o nada
         Siegel s = siegel();
         if (s == null) return ItemStack.EMPTY;
         ItemStack papel = new ItemStack(Registro.objeto("siegelpapier"));
@@ -220,68 +170,14 @@ public class Golem extends PathfinderMob {
         return papel;
     }
 
-    @Override
-    protected InteractionResult mobInteract(Player player, InteractionHand hand) {
-        ItemStack mano = player.getItemInHand(hand);
-        Siegel nuevo = mano.get(Registro.SIEGEL.get());
-        Element e = mano.get(Registro.ELEMENTO.get());
-        boolean instala = nuevo != null && nuevo.golem && e != null;
-        // primero el sello y luego la ropa
-        boolean vacia = hand == InteractionHand.MAIN_HAND && mano.isEmpty() && player.isShiftKeyDown(), retira = vacia && siegel() != null;
-        Tracht prenda = vacia && !retira ? puesta() : Tracht.de(mano);
-        if (!instala && !retira && (prenda == null || !vacia && lleva(prenda))) return InteractionResult.PASS;
-        if (level().isClientSide()) return InteractionResult.SUCCESS;
-        if (dueno != null && !dueno.equals(player.getUUID())) {
-            player.sendOverlayMessage(Component.translatable("silbertinte.golem.ajeno").withStyle(ChatFormatting.RED));
-            return InteractionResult.FAIL;
-        }
-        if (prenda != null) {
-            ItemStack antes = getItemBySlot(prenda.hueco);
-            setItemSlot(prenda.hueco, vacia ? ItemStack.EMPTY : mano.copyWithCount(1));
-            setGuaranteedDrop(prenda.hueco);
-            if (!vacia) {
-                mano.consume(1, player);
-                Entdeckung.descubrir(player, "golemtracht");
-            }
-            if (!antes.isEmpty()) player.getInventory().placeItemBackInInventory(antes, Prediction.SERVER_ONLY);
-            playSound(SoundEvents.ARMOR_EQUIP_LEATHER.value(), 1, coloso() ? .7F : 1.2F);
-            return InteractionResult.SUCCESS_SERVER;
-        }
-        ItemStack viejo = papel();
-        if (instala) {
-            if (dueno == null) setDueno(player);
-            instalar(nuevo, e, mano.getOrDefault(Registro.RAND.get(), List.of()));
-            mano.consume(1, player);
-            Entdeckung.descubrir(player, "golem/" + tipo.id());
-            Entdeckung.descubrir(player, "tamanos");
-            playSound(SoundEvents.ENCHANTMENT_TABLE_USE, 1, coloso() ? .6F : 1.2F);
-        } else {
-            apagar();
-            playSound(SoundEvents.BOOK_PAGE_TURN, 1, .8F);
-        }
-        if (!viejo.isEmpty()) player.getInventory().placeItemBackInInventory(viejo, Prediction.SERVER_ONLY);
-        return InteractionResult.SUCCESS_SERVER;
-    }
+    @Override protected InteractionResult mobInteract(Player p, InteractionHand hand) { return Trato.usar(this, p, hand); }
 
     boolean lleva(Tracht t) { return getItemBySlot(t.hueco).is(Registro.objeto(t.id())); }
-
-    private @Nullable Tracht puesta() {
-        for (Tracht t : Tracht.values()) if (lleva(t)) return t;
-        return null;
-    }
 
     @Override
     public void setItemSlot(EquipmentSlot hueco, ItemStack s) {
         super.setItemSlot(hueco, s);
-        if (!level().isClientSide()) ajustar();
-    }
-
-    private void ajustar() {
-        int n = tamano().bolsillos * (lleva(Tracht.RUCKSACK) ? 3 : 1);
-        if (n == inventario.getContainerSize()) return;
-        List<ItemStack> cosas = inventario.removeAllItems();
-        inventario = new SimpleContainer(n);
-        cosas.forEach(this::guardar);
+        if (!level().isClientSide()) bolsa.ajustar();
     }
 
     void actuar() {
@@ -297,32 +193,6 @@ public class Golem extends PathfinderMob {
         else super.handleEntityEvent(id);
     }
 
-    boolean seQueda(ItemStack s) {
-        return siegel() == Siegel.LATERNE && s.is(Items.TORCH)
-            || siegel() == Siegel.HIRTE && (s.is(Items.WHEAT) || s.is(Items.CARROT) || s.is(Items.WHEAT_SEEDS));
-    }
-
-    boolean tieneCarga() {
-        return inventario.getItems().stream().anyMatch(s -> !s.isEmpty() && !seQueda(s));
-    }
-
-    boolean lleno() { return inventario.getItems().stream().noneMatch(ItemStack::isEmpty); }
-
-    void guardar(ItemStack s) {
-        ItemStack resto = inventario.addItem(s);
-        if (!resto.isEmpty()) spawnAtLocation((ServerLevel) level(), resto);
-    }
-
-    void recoger(ItemEntity e) {
-        if (!e.isAlive() || e.hasPickUpDelay()) return;
-        ItemStack s = e.getItem();
-        ItemStack resto = inventario.addItem(s.copy());
-        if (resto.getCount() == s.getCount()) return;
-        take(e, s.getCount() - resto.getCount());
-        if (resto.isEmpty()) e.discard();
-        else e.setItem(resto);
-    }
-
     boolean enemigo(LivingEntity e) { // nunca jugadores, mascotas, aldeanos ni golems
         return e != this && e.isAlive() && e instanceof Enemy && !(e instanceof Creeper) && !(e instanceof NeutralMob)
             && !(e instanceof OwnableEntity o && o.getOwnerReference() != null);
@@ -330,57 +200,22 @@ public class Golem extends PathfinderMob {
 
     @Override public boolean canAttack(LivingEntity e) { return !kraft.sanft() && enemigo(e) && super.canAttack(e); }
 
-    boolean apartaHojas() { return coloso() && siegel() == Siegel.FAELLER && !kraft.sanft(); }
-
-    private boolean aliado(LivingEntity e) {
-        if (e == this || dueno == null) return false;
-        return e.getUUID().equals(dueno) || e instanceof Golem g && dueno.equals(g.dueno)
-            || e instanceof OwnableEntity o && o.getOwnerReference() != null && dueno.equals(o.getOwnerReference().getUUID());
-    }
-
-    void compartir(ServerLevel l) {
-        for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(8 * kraft.radio()), this::aliado))
-            e.addEffect(new MobEffectInstance(MEJORAS.get(element()), 100, 0, true, !kraft.still()));
-    }
-
     @Override
     public void aiStep() {
         super.aiStep();
         if (accion > 0) accion--;
         if (!(level() instanceof ServerLevel l)) {
-            if ((tipo == Tipo.MINERO || tipo == Tipo.BARRENERO) && siegel() != null && random.nextInt(coloso() ? 3 : 7) == 0)
-                level().addParticle(ParticleTypes.SMOKE, getRandomX(.35), getY() + getBbHeight(), getRandomZ(.35), 0, .04, 0);
+            Motas.humo(this);
             return;
         }
-        if (tipo == Tipo.MINERO && tickCount % 4 == 0) alumbrar(l, siegel() == null || siegel() == Siegel.LATERNE ? null : BlockPos.containing(getEyePosition())); // la suya no le deja ver lo oscuro
-        if (siegel() == null) return;
-        if (apartaHojas() && horizontalCollision && Terreno.puedeRomper(this, l))
-            for (BlockPos p : BlockPos.betweenClosed(getBoundingBox().inflate(.4, 0, .4))) {
-                BlockState s = l.getBlockState(p);
-                if (s.is(BlockTags.LEAVES) && !(s.getBlock() instanceof LeavesBlock && s.getValue(LeavesBlock.PERSISTENT)))
-                    l.destroyBlock(p, true, this);
-            }
-        if (coloso() && siegel() == Siegel.LATERNE && tickCount % 40 == 0) {
-            double r = 16 * kraft.radio();
-            for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(r, 8, r), this::enemigo))
-                e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0, true, false));
-        }
-        if (marcas.contains(Rand.LANG) && tickCount % 40 == 0) compartir(l);
-        if (tickCount % 10 == 0 && !kraft.still())
-            l.sendParticles(ParticleTypes.ENCHANT, getX(), getY() + getBbHeight() * .7, getZ(), coloso() ? 4 : 1, getBbWidth() / 3, .2, getBbWidth() / 3, 0);
-    }
-
-    private void alumbrar(ServerLevel l, @Nullable BlockPos nueva) {
-        if (nueva != null && luz != null && !l.isEmptyBlock(nueva) && luz.closerThan(nueva, 3)) return; // sigue valiendo la que hay
-        if (luz != null && l.isLoaded(luz) && l.getBlockState(luz).is(Blocks.LIGHT)) l.removeBlock(luz, false);
-        luz = nueva != null && l.isEmptyBlock(nueva) ? nueva : null;
-        if (luz != null) l.setBlockAndUpdate(luz, Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, coloso() ? 15 : 12));
+        if (tipo == Tipo.MINERO && tickCount % 4 == 0) farol.seguir(this, l);
+        if (siegel() != null) PASIVAS.forEach(p -> p.tick(this, l));
     }
 
     @Override
     public void onRemoval(RemovalReason razon) { // al descargar el chunk se queda; la recoge al volver
         super.onRemoval(razon);
-        if (level() instanceof ServerLevel l && (razon.shouldDestroy() || razon == RemovalReason.CHANGED_DIMENSION)) alumbrar(l, null);
+        if (level() instanceof ServerLevel l && (razon.shouldDestroy() || razon == RemovalReason.CHANGED_DIMENSION)) farol.apagar(l);
     }
 
     @Override
@@ -418,7 +253,7 @@ public class Golem extends PathfinderMob {
         spawnAtLocation(level, getPickResult());
         ItemStack papel = papel();
         if (!papel.isEmpty()) spawnAtLocation(level, papel);
-        inventario.removeAllItems().forEach(s -> spawnAtLocation(level, s));
+        bolsa.soltar(level);
     }
 
     @Override
@@ -426,7 +261,7 @@ public class Golem extends PathfinderMob {
         super.addAdditionalSaveData(out);
         out.storeNullable("Dueno", UUIDUtil.CODEC, dueno);
         out.store("Tamano", Tamano.CODEC, tamano());
-        out.storeNullable("Luz", BlockPos.CODEC, luz);
+        farol.escribir(out);
         if (siegel() != null) {
             out.store("Siegel", Siegel.CODEC, siegel());
             out.store("Element", Element.CODEC, element());
@@ -434,13 +269,13 @@ public class Golem extends PathfinderMob {
             out.store("Frente", Direction.CODEC, frente);
             if (!marcas.isEmpty()) out.store("Rand", Rand.CODEC, marcas);
         }
-        ContainerHelper.saveAllItems(out, inventario.getItems());
+        bolsa.escribir(out);
     }
 
     @Override
     protected void readAdditionalSaveData(ValueInput in) {
         in.read("Tamano", Tamano.CODEC).ifPresent(this::setTamano); // antes que la vida: su maximo depende del tamano
-        luz = in.read("Luz", BlockPos.CODEC).orElse(null);
+        farol.leer(in);
         super.readAdditionalSaveData(in);
         dueno = in.read("Dueno", UUIDUtil.CODEC).orElse(null);
         entityData.set(SIEGEL, in.read("Siegel", Siegel.CODEC).map(Siegel::ordinal).orElse(-1));
@@ -448,8 +283,6 @@ public class Golem extends PathfinderMob {
         base = in.read("Base", BlockPos.CODEC).orElse(blockPosition());
         frente = in.read("Frente", Direction.CODEC).orElse(Direction.SOUTH);
         marcar(in.read("Rand", Rand.CODEC).orElse(List.of()));
-        inventario.clearContent();
-        ajustar();
-        ContainerHelper.loadAllItems(in, inventario.getItems());
+        bolsa.leer(in);
     }
 }

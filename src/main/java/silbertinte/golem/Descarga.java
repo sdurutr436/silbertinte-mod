@@ -17,11 +17,11 @@ final class Descarga implements Arbeit {
         Container c = Cofres.en(l, z.pos());
         if (c == null) return false;
         boolean sobra = false;
-        for (int i = 0; i < g.inventario.getContainerSize(); i++) {
-            ItemStack s = g.inventario.getItem(i);
-            if (s.isEmpty() || g.seQueda(s)) continue;
+        for (int i = 0; i < g.bolsa.cosas().getContainerSize(); i++) {
+            ItemStack s = g.bolsa.cosas().getItem(i);
+            if (s.isEmpty() || g.bolsa.conserva(s)) continue;
             ItemStack resto = HopperBlockEntity.addItem(null, c, s, null);
-            g.inventario.setItem(i, resto);
+            g.bolsa.cosas().setItem(i, resto);
             sobra |= !resto.isEmpty();
         }
         if (sobra) g.trabajo.apartar(z.pos());

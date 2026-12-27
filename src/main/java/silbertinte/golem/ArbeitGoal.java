@@ -73,7 +73,7 @@ final class ArbeitGoal extends Goal {
             boolean encadena = g.kraft().repite() && !segundo && a != Arbeiten.DEPOSITAR; // 11 ticks: lo justo para que un segundo golpe haga dano
             segundo = encadena;
             if (encadena) proxima = 0;
-            descanso = encadena ? 11 : g.descanso(pausa);
+            descanso = encadena ? 11 : Rendimiento.descanso(g, pausa);
             return;
         }
         if (viaje++ % 10 == 0) {
@@ -84,7 +84,7 @@ final class ArbeitGoal extends Goal {
         }
         if (g.getNavigation().isDone()) {
             parado++;
-            if (g.apartaHojas()) g.getMoveControl().setWantedPosition(p.getX() + .5, p.getY(), p.getZ() + .5, 1);
+            if (Hojarasca.aparta(g)) g.getMoveControl().setWantedPosition(p.getX() + .5, p.getY(), p.getZ() + .5, 1);
         }
         if (parado > 60 || viaje > 600) {
             apartar(ziel.clave());
@@ -95,8 +95,8 @@ final class ArbeitGoal extends Goal {
 
     private Arbeit.@Nullable Ziel elegir(ServerLevel l) {
         Arbeit a = Arbeiten.de(g.siegel());
-        Arbeit.Ziel z = g.lleno() ? null : a.suchen(g, l);
-        if (z == null && g.tieneCarga()) z = Arbeiten.DEPOSITAR.suchen(g, l);
+        Arbeit.Ziel z = g.bolsa.llena() ? null : a.suchen(g, l);
+        if (z == null && g.bolsa.tieneCarga()) z = Arbeiten.DEPOSITAR.suchen(g, l);
         if (z == null) z = Arbeiten.VOLVER.suchen(g, l);
         return z;
     }
