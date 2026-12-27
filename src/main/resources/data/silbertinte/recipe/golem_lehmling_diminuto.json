@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AMA"
+ ],
+ "key": {
+  "A": "minecraft:clay_ball",
+  "M": "minecraft:clay"
+ },
+ "result": {
+  "id": "silbertinte:golem_lehmling",
+  "components": {
+   "silbertinte:tamano": "diminuto"
+  }
+ }
+}

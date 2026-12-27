@@ -1,0 +1,122 @@
+{
+ "es": {
+  "block.silbertinte.silberstamm": "Tronco de plata",
+  "block.silbertinte.silberbretter": "Tablones de plata",
+  "block.silbertinte.himmelslaub": "Hojas celestes",
+  "block.silbertinte.cyanlaub": "Hojas cian",
+  "block.silbertinte.elektrolaub": "Hojas azul eléctrico",
+  "block.silbertinte.silbersetzling": "Plantón de plata",
+  "block.silbertinte.rieseneichensetzling": "Plantón de gran roble",
+  "block.silbertinte.blauerde": "Tierra azul",
+  "block.silbertinte.blaugras": "Hierba azul",
+  "biome.silbertinte.silberhain": "Arboleda de plata"
+ },
+ "en": {
+  "block.silbertinte.silberstamm": "Silver log",
+  "block.silbertinte.silberbretter": "Silver planks",
+  "block.silbertinte.himmelslaub": "Sky leaves",
+  "block.silbertinte.cyanlaub": "Cyan leaves",
+  "block.silbertinte.elektrolaub": "Electric blue leaves",
+  "block.silbertinte.silbersetzling": "Silver sapling",
+  "block.silbertinte.rieseneichensetzling": "Giant oak sapling",
+  "block.silbertinte.blauerde": "Blue soil",
+  "block.silbertinte.blaugras": "Blue grass",
+  "biome.silbertinte.silberhain": "Silver Grove"
+ },
+ "tags": {
+  "minecraft:block/mineable/axe": [
+   "silbertinte:silberstamm",
+   "silbertinte:silberbretter"
+  ],
+  "minecraft:block/mineable/hoe": [
+   "silbertinte:himmelslaub",
+   "silbertinte:cyanlaub",
+   "silbertinte:elektrolaub"
+  ],
+  "minecraft:block/mineable/shovel": [
+   "silbertinte:blauerde",
+   "silbertinte:blaugras"
+  ],
+  "minecraft:block/dirt": [
+   "silbertinte:blauerde"
+  ],
+  "minecraft:item/dirt": [
+   "silbertinte:blauerde"
+  ],
+  "minecraft:block/grass_blocks": [
+   "silbertinte:blaugras"
+  ],
+  "minecraft:block/turns_into_farmland": [
+   "silbertinte:blauerde",
+   "silbertinte:blaugras"
+  ],
+  "minecraft:block/turns_into_dirt_path": [
+   "silbertinte:blauerde",
+   "silbertinte:blaugras"
+  ],
+  "minecraft:block/cannot_replace_below_tree_trunk": [
+   "silbertinte:blauerde",
+   "silbertinte:blaugras"
+  ],
+  "minecraft:block/animals_spawnable_on": [
+   "silbertinte:blaugras"
+  ],
+  "minecraft:block/wolves_spawnable_on": [
+   "silbertinte:blaugras"
+  ],
+  "minecraft:block/foxes_spawnable_on": [
+   "silbertinte:blaugras"
+  ],
+  "minecraft:block/rabbits_spawnable_on": [
+   "silbertinte:blaugras"
+  ],
+  "minecraft:block/valid_spawn": [
+   "silbertinte:blaugras"
+  ],
+  "minecraft:worldgen/biome/is_overworld": [
+   "silbertinte:silberhain"
+  ],
+  "minecraft:worldgen/biome/is_forest": [
+   "silbertinte:silberhain"
+  ],
+  "silbertinte:worldgen/biome/has_structure/riesenbaum": [
+   "silbertinte:silberhain"
+  ],
+  "minecraft:block/logs": [
+   "silbertinte:silberstamm"
+  ],
+  "minecraft:block/logs_that_burn": [
+   "silbertinte:silberstamm"
+  ],
+  "minecraft:block/planks": [
+   "silbertinte:silberbretter"
+  ],
+  "minecraft:block/leaves": [
+   "silbertinte:himmelslaub",
+   "silbertinte:cyanlaub",
+   "silbertinte:elektrolaub"
+  ],
+  "minecraft:block/saplings": [
+   "silbertinte:silbersetzling",
+   "silbertinte:rieseneichensetzling"
+  ],
+  "minecraft:item/logs": [
+   "silbertinte:silberstamm"
+  ],
+  "minecraft:item/logs_that_burn": [
+   "silbertinte:silberstamm"
+  ],
+  "minecraft:item/planks": [
+   "silbertinte:silberbretter"
+  ],
+  "minecraft:item/leaves": [
+   "silbertinte:himmelslaub",
+   "silbertinte:cyanlaub",
+   "silbertinte:elektrolaub"
+  ],
+  "minecraft:item/saplings": [
+   "silbertinte:silbersetzling",
+   "silbertinte:rieseneichensetzling"
+  ]
+ }
+}

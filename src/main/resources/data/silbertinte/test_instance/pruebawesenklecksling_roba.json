@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:function",
+ "function": "silbertinte:pruebawesenklecksling_roba",
+ "environment": "minecraft:default",
+ "structure": "silbertinte:golem_llano",
+ "max_ticks": 60,
+ "sky_access": false
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " S ",
+  "KPK",
+  " L "
+ ],
+ "key": {
+  "S": "silbertinte:tinta_silber",
+  "K": "silbertinte:klecks",
+  "P": "minecraft:paper",
+  "L": "silbertinte:tinta_leere"
+ },
+ "result": {
+  "id": "silbertinte:leeres_blatt"
+ }
+}

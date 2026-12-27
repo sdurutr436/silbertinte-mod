@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "CCC",
+  "LHL"
+ ],
+ "result": {
+  "id": "silbertinte:hornillo",
+  "count": 1
+ },
+ "key": {
+  "C": "minecraft:copper_ingot",
+  "L": "minecraft:bricks",
+  "H": "minecraft:furnace"
+ }
+}

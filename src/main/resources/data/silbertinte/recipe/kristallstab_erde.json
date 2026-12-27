@@ -1,0 +1,23 @@
+{
+ "forge:condition": {
+  "type": "forge:item_exists",
+  "item": "silbertinte:splitter_erde"
+ },
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "  X",
+  " N ",
+  "S  "
+ ],
+ "key": {
+  "X": "silbertinte:splitter_erde",
+  "N": "minecraft:gold_ingot",
+  "S": "minecraft:stick"
+ },
+ "result": {
+  "id": "silbertinte:kristallstab",
+  "components": {
+   "silbertinte:element": "erde"
+  }
+ }
+}

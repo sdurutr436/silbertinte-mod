@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "silbertinte:block/cristal_de_agua_arriba_activo",
+  "side": "silbertinte:block/cristal_de_agua_lado_activo"
+ }
+}

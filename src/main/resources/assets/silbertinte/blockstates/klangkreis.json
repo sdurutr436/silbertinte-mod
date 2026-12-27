@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "silbertinte:block/klangkreis"
+  },
+  "facing=east": {
+   "model": "silbertinte:block/klangkreis",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "silbertinte:block/klangkreis",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "silbertinte:block/klangkreis",
+   "y": 270
+  }
+ }
+}

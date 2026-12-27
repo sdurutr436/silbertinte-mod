@@ -1,0 +1,46 @@
+{
+ "variants": {
+  "element=silber": {
+   "model": "silbertinte:block/spur_silber"
+  },
+  "element=feuer": {
+   "model": "silbertinte:block/spur_feuer"
+  },
+  "element=wasser": {
+   "model": "silbertinte:block/spur_wasser"
+  },
+  "element=erde": {
+   "model": "silbertinte:block/spur_erde"
+  },
+  "element=wind": {
+   "model": "silbertinte:block/spur_wind"
+  },
+  "element=licht": {
+   "model": "silbertinte:block/spur_licht"
+  },
+  "element=ordnung": {
+   "model": "silbertinte:block/spur_ordnung"
+  },
+  "element=zerfall": {
+   "model": "silbertinte:block/spur_zerfall"
+  },
+  "element=blitz": {
+   "model": "silbertinte:block/spur_blitz"
+  },
+  "element=frost": {
+   "model": "silbertinte:block/spur_frost"
+  },
+  "element=metall": {
+   "model": "silbertinte:block/spur_metall"
+  },
+  "element=leben": {
+   "model": "silbertinte:block/spur_leben"
+  },
+  "element=leere": {
+   "model": "silbertinte:block/spur_leere"
+  },
+  "element=zeit": {
+   "model": "silbertinte:block/spur_zeit"
+  }
+ }
+}

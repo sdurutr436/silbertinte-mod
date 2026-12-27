@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:function",
+ "function": "silbertinte:pruebawesenklecksling_en_tintero",
+ "environment": "minecraft:default",
+ "structure": "silbertinte:golem_llano",
+ "max_ticks": 100,
+ "sky_access": false
+}

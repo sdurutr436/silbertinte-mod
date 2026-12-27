@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:random_selector",
+ "default": "silbertinte:roble_cian",
+ "features": [
+  {
+   "chance": 0.15,
+   "feature": "silbertinte:roble_cian_grande"
+  }
+ ]
+}

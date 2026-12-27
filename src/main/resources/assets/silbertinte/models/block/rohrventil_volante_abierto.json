@@ -1,0 +1,92 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "rueda": "silbertinte:block/rohrventil_volante_abierto",
+  "eje": "silbertinte:block/rohr_nudo",
+  "particle": "silbertinte:block/rohrventil_volante_abierto"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    14,
+    4
+   ],
+   "to": [
+    12,
+    15,
+    12
+   ],
+   "faces": {
+    "up": {
+     "texture": "#rueda",
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ]
+    },
+    "down": {
+     "texture": "#rueda",
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    12,
+    7
+   ],
+   "to": [
+    9,
+    14,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#eje",
+     "uv": [
+      7,
+      2,
+      9,
+      4
+     ]
+    },
+    "south": {
+     "texture": "#eje",
+     "uv": [
+      7,
+      2,
+      9,
+      4
+     ]
+    },
+    "east": {
+     "texture": "#eje",
+     "uv": [
+      7,
+      2,
+      9,
+      4
+     ]
+    },
+    "west": {
+     "texture": "#eje",
+     "uv": [
+      7,
+      2,
+      9,
+      4
+     ]
+    }
+   }
+  }
+ ]
+}

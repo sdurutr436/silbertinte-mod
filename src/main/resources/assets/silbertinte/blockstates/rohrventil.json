@@ -1,0 +1,314 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "silbertinte:block/kupferrohr_brazo_north"
+   },
+   "when": {
+    "north": "true"
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/kupferrohr_brazo_south"
+   },
+   "when": {
+    "south": "true"
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/kupferrohr_brazo_east"
+   },
+   "when": {
+    "east": "true"
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/kupferrohr_brazo_west"
+   },
+   "when": {
+    "west": "true"
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/kupferrohr_brazo_up"
+   },
+   "when": {
+    "up": "true"
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/kupferrohr_brazo_down"
+   },
+   "when": {
+    "down": "true"
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/rohrventil_abierto"
+   },
+   "when": {
+    "abierto": "true",
+    "activado": "false"
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/rohrventil_cerrado"
+   },
+   "when": {
+    "OR": [
+     {
+      "abierto": "false"
+     },
+     {
+      "activado": "true"
+     }
+    ]
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/rohrventil_volante_abierto"
+   },
+   "when": {
+    "up": "false",
+    "abierto": "true",
+    "activado": "false"
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/rohrventil_volante_cerrado"
+   },
+   "when": {
+    "AND": [
+     {
+      "up": "false"
+     },
+     {
+      "OR": [
+       {
+        "abierto": "false"
+       },
+       {
+        "activado": "true"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/rohrventil_volante_abierto",
+    "x": 90
+   },
+   "when": {
+    "up": "true",
+    "north": "false",
+    "abierto": "true",
+    "activado": "false"
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/rohrventil_volante_cerrado",
+    "x": 90
+   },
+   "when": {
+    "AND": [
+     {
+      "up": "true",
+      "north": "false"
+     },
+     {
+      "OR": [
+       {
+        "abierto": "false"
+       },
+       {
+        "activado": "true"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/rohrventil_volante_abierto",
+    "x": 90,
+    "y": 180
+   },
+   "when": {
+    "up": "true",
+    "north": "true",
+    "south": "false",
+    "abierto": "true",
+    "activado": "false"
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/rohrventil_volante_cerrado",
+    "x": 90,
+    "y": 180
+   },
+   "when": {
+    "AND": [
+     {
+      "up": "true",
+      "north": "true",
+      "south": "false"
+     },
+     {
+      "OR": [
+       {
+        "abierto": "false"
+       },
+       {
+        "activado": "true"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/rohrventil_volante_abierto",
+    "x": 90,
+    "y": 270
+   },
+   "when": {
+    "up": "true",
+    "north": "true",
+    "south": "true",
+    "west": "false",
+    "abierto": "true",
+    "activado": "false"
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/rohrventil_volante_cerrado",
+    "x": 90,
+    "y": 270
+   },
+   "when": {
+    "AND": [
+     {
+      "up": "true",
+      "north": "true",
+      "south": "true",
+      "west": "false"
+     },
+     {
+      "OR": [
+       {
+        "abierto": "false"
+       },
+       {
+        "activado": "true"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/rohrventil_volante_abierto",
+    "x": 90,
+    "y": 90
+   },
+   "when": {
+    "up": "true",
+    "north": "true",
+    "south": "true",
+    "west": "true",
+    "east": "false",
+    "abierto": "true",
+    "activado": "false"
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/rohrventil_volante_cerrado",
+    "x": 90,
+    "y": 90
+   },
+   "when": {
+    "AND": [
+     {
+      "up": "true",
+      "north": "true",
+      "south": "true",
+      "west": "true",
+      "east": "false"
+     },
+     {
+      "OR": [
+       {
+        "abierto": "false"
+       },
+       {
+        "activado": "true"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/rohrventil_volante_abierto",
+    "x": 180
+   },
+   "when": {
+    "up": "true",
+    "north": "true",
+    "south": "true",
+    "west": "true",
+    "east": "true",
+    "down": "false",
+    "abierto": "true",
+    "activado": "false"
+   }
+  },
+  {
+   "apply": {
+    "model": "silbertinte:block/rohrventil_volante_cerrado",
+    "x": 180
+   },
+   "when": {
+    "AND": [
+     {
+      "up": "true",
+      "north": "true",
+      "south": "true",
+      "west": "true",
+      "east": "true",
+      "down": "false"
+     },
+     {
+      "OR": [
+       {
+        "abierto": "false"
+       },
+       {
+        "activado": "true"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

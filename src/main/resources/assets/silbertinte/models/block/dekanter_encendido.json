@@ -1,0 +1,174 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "brasas": "silbertinte:block/dekanter_brasas",
+  "llama": "silbertinte:block/dekanter_llama",
+  "ventana_viva": "silbertinte:block/dekanter_ventana_viva",
+  "particle": "silbertinte:block/dekanter_cobre"
+ },
+ "elements": [
+  {
+   "from": [
+    9,
+    3,
+    3.5
+   ],
+   "to": [
+    13.5,
+    3.75,
+    7
+   ],
+   "faces": {
+    "north": {
+     "texture": "#brasas",
+     "uv": [
+      0,
+      0,
+      4.5,
+      0.75
+     ]
+    },
+    "south": {
+     "texture": "#brasas",
+     "uv": [
+      0,
+      0,
+      4.5,
+      0.75
+     ]
+    },
+    "east": {
+     "texture": "#brasas",
+     "uv": [
+      0,
+      0,
+      3.5,
+      0.75
+     ]
+    },
+    "west": {
+     "texture": "#brasas",
+     "uv": [
+      0,
+      0,
+      3.5,
+      0.75
+     ]
+    },
+    "up": {
+     "texture": "#brasas",
+     "uv": [
+      0,
+      0,
+      4.5,
+      3.5
+     ]
+    },
+    "down": {
+     "texture": "#brasas",
+     "uv": [
+      0,
+      0,
+      4.5,
+      3.5
+     ]
+    }
+   },
+   "light_emission": 15
+  },
+  {
+   "from": [
+    9,
+    3.75,
+    5
+   ],
+   "to": [
+    13.5,
+    7,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#llama",
+     "uv": [
+      0,
+      0,
+      4.5,
+      3.25
+     ]
+    }
+   },
+   "light_emission": 15
+  },
+  {
+   "from": [
+    8.75,
+    10.5,
+    3.5
+   ],
+   "to": [
+    13.75,
+    15.5,
+    4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#ventana_viva",
+     "uv": [
+      0,
+      0,
+      5.0,
+      5.0
+     ]
+    },
+    "south": {
+     "texture": "#ventana_viva",
+     "uv": [
+      0,
+      0,
+      5.0,
+      5.0
+     ]
+    },
+    "east": {
+     "texture": "#ventana_viva",
+     "uv": [
+      0,
+      0,
+      0.5,
+      5.0
+     ]
+    },
+    "west": {
+     "texture": "#ventana_viva",
+     "uv": [
+      0,
+      0,
+      0.5,
+      5.0
+     ]
+    },
+    "up": {
+     "texture": "#ventana_viva",
+     "uv": [
+      0,
+      0,
+      5.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#ventana_viva",
+     "uv": [
+      0,
+      0,
+      5.0,
+      0.5
+     ]
+    }
+   },
+   "light_emission": 9
+  }
+ ]
+}

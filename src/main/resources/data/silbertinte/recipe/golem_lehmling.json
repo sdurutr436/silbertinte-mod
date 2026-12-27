@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "CAC",
+  "C C"
+ ],
+ "key": {
+  "A": "minecraft:clay",
+  "C": "minecraft:clay_ball"
+ },
+ "result": {
+  "id": "silbertinte:golem_lehmling"
+ }
+}

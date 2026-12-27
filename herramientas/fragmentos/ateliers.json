@@ -1,0 +1,188 @@
+{
+ "es": {},
+ "en": {},
+ "tags": {
+  "silbertinte:worldgen/structure/atelier": [
+   "silbertinte:atelier_klein",
+   "silbertinte:atelier_ruine",
+   "silbertinte:atelier_llano",
+   "silbertinte:atelier_taiga",
+   "silbertinte:atelier_faro",
+   "silbertinte:atelier_minarete",
+   "silbertinte:atelier_observatorio",
+   "silbertinte:atelier_hoch",
+   "silbertinte:atelier_klein_anexo",
+   "silbertinte:atelier_ruine_anexo",
+   "silbertinte:atelier_molino",
+   "silbertinte:atelier_taiga_anexo",
+   "silbertinte:atelier_minarete_anexo",
+   "silbertinte:atelier_faro_anexo",
+   "silbertinte:atelier_observatorio_anexo",
+   "silbertinte:atelier_hoch_anexo"
+  ],
+  "silbertinte:worldgen/biome/has_structure/atelier_klein": [
+   "minecraft:forest",
+   "minecraft:flower_forest",
+   "minecraft:birch_forest",
+   "minecraft:old_growth_birch_forest",
+   "minecraft:dark_forest",
+   "minecraft:dappled_forest",
+   "minecraft:cherry_grove",
+   "minecraft:meadow",
+   "minecraft:windswept_forest",
+   "minecraft:plains",
+   "minecraft:sunflower_plains",
+   "minecraft:windswept_hills",
+   "minecraft:windswept_gravelly_hills"
+  ],
+  "silbertinte:worldgen/biome/has_structure/atelier_llano": [
+   "minecraft:plains",
+   "minecraft:sunflower_plains",
+   "minecraft:windswept_hills",
+   "minecraft:windswept_gravelly_hills",
+   "minecraft:meadow",
+   "minecraft:flower_forest",
+   "minecraft:cherry_grove"
+  ],
+  "silbertinte:worldgen/biome/has_structure/atelier_hoch": [
+   "minecraft:forest",
+   "minecraft:flower_forest",
+   "minecraft:birch_forest",
+   "minecraft:old_growth_birch_forest",
+   "minecraft:dark_forest",
+   "minecraft:dappled_forest",
+   "minecraft:cherry_grove",
+   "minecraft:meadow",
+   "minecraft:windswept_forest",
+   "minecraft:plains",
+   "minecraft:sunflower_plains",
+   "minecraft:windswept_hills",
+   "minecraft:windswept_gravelly_hills"
+  ],
+  "silbertinte:worldgen/biome/has_structure/atelier_ruine": [
+   "minecraft:swamp",
+   "minecraft:mangrove_swamp",
+   "minecraft:jungle",
+   "minecraft:sparse_jungle",
+   "minecraft:bamboo_jungle",
+   "minecraft:dark_forest",
+   "minecraft:old_growth_birch_forest"
+  ],
+  "silbertinte:worldgen/biome/has_structure/atelier_faro": [
+   "minecraft:beach",
+   "minecraft:stony_shore",
+   "minecraft:snowy_beach"
+  ],
+  "silbertinte:worldgen/biome/has_structure/atelier_taiga": [
+   "minecraft:taiga",
+   "minecraft:old_growth_pine_taiga",
+   "minecraft:old_growth_spruce_taiga",
+   "minecraft:snowy_taiga",
+   "minecraft:snowy_plains",
+   "minecraft:ice_spikes",
+   "minecraft:snowy_slopes",
+   "minecraft:grove"
+  ],
+  "silbertinte:worldgen/biome/has_structure/atelier_observatorio": [
+   "minecraft:taiga",
+   "minecraft:old_growth_pine_taiga",
+   "minecraft:old_growth_spruce_taiga",
+   "minecraft:snowy_taiga",
+   "minecraft:snowy_plains",
+   "minecraft:ice_spikes",
+   "minecraft:snowy_slopes",
+   "minecraft:grove"
+  ],
+  "silbertinte:worldgen/biome/has_structure/atelier_minarete": [
+   "minecraft:desert",
+   "minecraft:savanna",
+   "minecraft:savanna_plateau",
+   "minecraft:windswept_savanna",
+   "minecraft:badlands",
+   "minecraft:eroded_badlands",
+   "minecraft:wooded_badlands"
+  ],
+  "silbertinte:worldgen/biome/has_structure/atelier_klein_anexo": [
+   "minecraft:forest",
+   "minecraft:flower_forest",
+   "minecraft:birch_forest",
+   "minecraft:old_growth_birch_forest",
+   "minecraft:dark_forest",
+   "minecraft:dappled_forest",
+   "minecraft:cherry_grove",
+   "minecraft:meadow",
+   "minecraft:windswept_forest",
+   "minecraft:plains",
+   "minecraft:sunflower_plains",
+   "minecraft:windswept_hills",
+   "minecraft:windswept_gravelly_hills"
+  ],
+  "silbertinte:worldgen/biome/has_structure/atelier_ruine_anexo": [
+   "minecraft:swamp",
+   "minecraft:mangrove_swamp",
+   "minecraft:jungle",
+   "minecraft:sparse_jungle",
+   "minecraft:bamboo_jungle",
+   "minecraft:dark_forest",
+   "minecraft:old_growth_birch_forest"
+  ],
+  "silbertinte:worldgen/biome/has_structure/atelier_molino": [
+   "minecraft:plains",
+   "minecraft:sunflower_plains",
+   "minecraft:windswept_hills",
+   "minecraft:windswept_gravelly_hills",
+   "minecraft:meadow",
+   "minecraft:flower_forest",
+   "minecraft:cherry_grove"
+  ],
+  "silbertinte:worldgen/biome/has_structure/atelier_taiga_anexo": [
+   "minecraft:taiga",
+   "minecraft:old_growth_pine_taiga",
+   "minecraft:old_growth_spruce_taiga",
+   "minecraft:snowy_taiga",
+   "minecraft:snowy_plains",
+   "minecraft:ice_spikes",
+   "minecraft:snowy_slopes",
+   "minecraft:grove"
+  ],
+  "silbertinte:worldgen/biome/has_structure/atelier_minarete_anexo": [
+   "minecraft:desert",
+   "minecraft:savanna",
+   "minecraft:savanna_plateau",
+   "minecraft:windswept_savanna",
+   "minecraft:badlands",
+   "minecraft:eroded_badlands",
+   "minecraft:wooded_badlands"
+  ],
+  "silbertinte:worldgen/biome/has_structure/atelier_faro_anexo": [
+   "minecraft:beach",
+   "minecraft:stony_shore",
+   "minecraft:snowy_beach"
+  ],
+  "silbertinte:worldgen/biome/has_structure/atelier_observatorio_anexo": [
+   "minecraft:taiga",
+   "minecraft:old_growth_pine_taiga",
+   "minecraft:old_growth_spruce_taiga",
+   "minecraft:snowy_taiga",
+   "minecraft:snowy_plains",
+   "minecraft:ice_spikes",
+   "minecraft:snowy_slopes",
+   "minecraft:grove"
+  ],
+  "silbertinte:worldgen/biome/has_structure/atelier_hoch_anexo": [
+   "minecraft:forest",
+   "minecraft:flower_forest",
+   "minecraft:birch_forest",
+   "minecraft:old_growth_birch_forest",
+   "minecraft:dark_forest",
+   "minecraft:dappled_forest",
+   "minecraft:cherry_grove",
+   "minecraft:meadow",
+   "minecraft:windswept_forest",
+   "minecraft:plains",
+   "minecraft:sunflower_plains",
+   "minecraft:windswept_hills",
+   "minecraft:windswept_gravelly_hills"
+  ]
+ }
+}

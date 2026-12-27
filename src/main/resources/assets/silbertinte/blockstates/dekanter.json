@@ -1,0 +1,304 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "half": "lower",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_abajo",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "north",
+    "lit": "false"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_apagado",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "north",
+    "lit": "true"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_encendido",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "north",
+    "nivel": "1"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_liquido_1",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "north",
+    "nivel": "2"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_liquido_2",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "north",
+    "nivel": "3"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_liquido_3",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "half": "upper",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_arriba",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_abajo",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "east",
+    "lit": "false"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_apagado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "east",
+    "lit": "true"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_encendido",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "east",
+    "nivel": "1"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_liquido_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "east",
+    "nivel": "2"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_liquido_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "east",
+    "nivel": "3"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_liquido_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "half": "upper",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_arriba",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_abajo",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "south",
+    "lit": "false"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_apagado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "south",
+    "lit": "true"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_encendido",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "south",
+    "nivel": "1"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_liquido_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "south",
+    "nivel": "2"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_liquido_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "south",
+    "nivel": "3"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_liquido_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "half": "upper",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_arriba",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_abajo",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "west",
+    "lit": "false"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_apagado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "west",
+    "lit": "true"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_encendido",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "west",
+    "nivel": "1"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_liquido_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "west",
+    "nivel": "2"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_liquido_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "half": "lower",
+    "facing": "west",
+    "nivel": "3"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_liquido_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "half": "upper",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "silbertinte:block/dekanter_arriba",
+    "y": 270
+   }
+  }
+ ]
+}

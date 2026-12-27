@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "activo=true": {
+   "model": "silbertinte:block/cristal_de_agua_activo"
+  },
+  "activo=false": {
+   "model": "silbertinte:block/cristal_de_agua_dormido"
+  }
+ }
+}

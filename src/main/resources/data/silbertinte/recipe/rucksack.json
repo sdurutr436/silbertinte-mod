@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "LSL",
+  "LCL",
+  "LWL"
+ ],
+ "key": {
+  "L": "minecraft:leather",
+  "S": "minecraft:string",
+  "C": "minecraft:chest",
+  "W": "#minecraft:wool"
+ },
+ "result": {
+  "id": "silbertinte:rucksack"
+ }
+}

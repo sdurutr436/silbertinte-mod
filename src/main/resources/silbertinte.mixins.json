@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "silbertinte.welt.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["OverworldBiomeBuilderMixin", "MultiNoiseBiomeSourceMixin", "ChunkGeneratorMixin", "BrewingStandMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

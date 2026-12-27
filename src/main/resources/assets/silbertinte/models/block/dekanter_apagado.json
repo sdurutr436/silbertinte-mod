@@ -1,0 +1,146 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "atlas": "silbertinte:block/dekanter_atlas",
+  "particle": "silbertinte:block/dekanter_cobre"
+ },
+ "elements": [
+  {
+   "from": [
+    9,
+    3,
+    3.5
+   ],
+   "to": [
+    13.5,
+    3.75,
+    7
+   ],
+   "faces": {
+    "north": {
+     "texture": "#atlas",
+     "uv": [
+      4.625,
+      2.875,
+      5.1875,
+      2.96875
+     ]
+    },
+    "south": {
+     "texture": "#atlas",
+     "uv": [
+      4.625,
+      2.875,
+      5.1875,
+      2.96875
+     ]
+    },
+    "east": {
+     "texture": "#atlas",
+     "uv": [
+      5.375,
+      2.875,
+      5.8125,
+      2.96875
+     ]
+    },
+    "west": {
+     "texture": "#atlas",
+     "uv": [
+      5.375,
+      2.875,
+      5.8125,
+      2.96875
+     ]
+    },
+    "up": {
+     "texture": "#atlas",
+     "uv": [
+      6.0,
+      2.875,
+      6.5625,
+      3.3125
+     ]
+    },
+    "down": {
+     "texture": "#atlas",
+     "uv": [
+      6.0,
+      2.875,
+      6.5625,
+      3.3125
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    8.75,
+    10.5,
+    3.5
+   ],
+   "to": [
+    13.75,
+    15.5,
+    4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#atlas",
+     "uv": [
+      6.75,
+      2.875,
+      7.375,
+      3.5
+     ]
+    },
+    "south": {
+     "texture": "#atlas",
+     "uv": [
+      6.75,
+      2.875,
+      7.375,
+      3.5
+     ]
+    },
+    "east": {
+     "texture": "#atlas",
+     "uv": [
+      7.5,
+      2.875,
+      7.5625,
+      3.5
+     ]
+    },
+    "west": {
+     "texture": "#atlas",
+     "uv": [
+      7.5,
+      2.875,
+      7.5625,
+      3.5
+     ]
+    },
+    "up": {
+     "texture": "#atlas",
+     "uv": [
+      7.75,
+      2.875,
+      8.375,
+      2.9375
+     ]
+    },
+    "down": {
+     "texture": "#atlas",
+     "uv": [
+      7.75,
+      2.875,
+      8.375,
+      2.9375
+     ]
+    }
+   }
+  }
+ ]
+}

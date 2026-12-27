@@ -1,0 +1,44 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "liquido": "silbertinte:block/pieza_liquido",
+  "particle": "silbertinte:block/pieza_liquido"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    3.5,
+    1.4
+   ],
+   "to": [
+    5.5,
+    4.75,
+    1.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#liquido",
+     "uv": [
+      10.5,
+      11.25,
+      12,
+      12.5
+     ],
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#liquido",
+     "uv": [
+      4,
+      1.4,
+      5.5,
+      1.8
+     ],
+     "tintindex": 0
+    }
+   }
+  }
+ ]
+}

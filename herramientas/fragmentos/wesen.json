@@ -1,0 +1,33 @@
+{
+ "es": {
+  "entity.silbertinte.loescher": "El Borrador",
+  "item.silbertinte.leeres_blatt": "Hoja en blanco",
+  "item.silbertinte.weissfeder": "Pluma blanca (no gasta tinta)",
+  "silbertinte.loescher.borra": "El Borrador ha borrado: %s",
+  "silbertinte.loescher.huellas": "Faltan huellas alrededor: hay %s de 4",
+  "silbertinte.loescher.paz": "En un mundo pacífico no acude nadie",
+  "silbertinte.loescher.ya": "Ya hay uno cerca",
+  "silbertinte.loescher.sitio": "Aquí no cabe: necesita tres bloques y medio de alto",
+  "entity.silbertinte.klecksling": "Borrón vivo",
+  "item.silbertinte.klecksling": "Borrón vivo en su tintero",
+  "silbertinte.klecksling.sabe": "Sabe copiar: %s",
+  "silbertinte.klecksling.lleno": "Está lleno. Tendrá hambre en %s s",
+  "silbertinte.klecksling.robo": "¡Un borrón vivo se ha comido tu papel!"
+ },
+ "en": {
+  "entity.silbertinte.loescher": "The Eraser",
+  "item.silbertinte.leeres_blatt": "Blank Sheet",
+  "item.silbertinte.weissfeder": "White Quill (uses no ink)",
+  "silbertinte.loescher.borra": "The Eraser erased: %s",
+  "silbertinte.loescher.huellas": "Traces are missing around it: %s of 4",
+  "silbertinte.loescher.paz": "Nobody answers in a peaceful world",
+  "silbertinte.loescher.ya": "There is already one nearby",
+  "silbertinte.loescher.sitio": "No room here: it needs three and a half blocks of height",
+  "entity.silbertinte.klecksling": "Living Blot",
+  "item.silbertinte.klecksling": "Living Blot in an Inkwell",
+  "silbertinte.klecksling.sabe": "Can copy: %s",
+  "silbertinte.klecksling.lleno": "It is full. Hungry again in %s s",
+  "silbertinte.klecksling.robo": "A living blot ate your paper!"
+ },
+ "tags": {}
+}

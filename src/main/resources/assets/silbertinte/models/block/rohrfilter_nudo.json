@@ -1,0 +1,152 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "marco": "silbertinte:block/rohrfilter_marco",
+  "mirilla": "silbertinte:block/rohrfilter_mirilla",
+  "particle": "silbertinte:block/rohrfilter_marco"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    4,
+    4
+   ],
+   "to": [
+    12,
+    12,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#marco",
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ]
+    },
+    "south": {
+     "texture": "#marco",
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ]
+    },
+    "east": {
+     "texture": "#marco",
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ]
+    },
+    "west": {
+     "texture": "#marco",
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ]
+    },
+    "up": {
+     "texture": "#marco",
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ]
+    },
+    "down": {
+     "texture": "#marco",
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    4.25,
+    4.25,
+    4.25
+   ],
+   "to": [
+    11.75,
+    11.75,
+    11.75
+   ],
+   "faces": {
+    "north": {
+     "texture": "#mirilla",
+     "uv": [
+      4.25,
+      4.25,
+      11.75,
+      11.75
+     ],
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#mirilla",
+     "uv": [
+      4.25,
+      4.25,
+      11.75,
+      11.75
+     ],
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#mirilla",
+     "uv": [
+      4.25,
+      4.25,
+      11.75,
+      11.75
+     ],
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#mirilla",
+     "uv": [
+      4.25,
+      4.25,
+      11.75,
+      11.75
+     ],
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#mirilla",
+     "uv": [
+      4.25,
+      4.25,
+      11.75,
+      11.75
+     ],
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#mirilla",
+     "uv": [
+      4.25,
+      4.25,
+      11.75,
+      11.75
+     ],
+     "tintindex": 0
+    }
+   }
+  }
+ ]
+}

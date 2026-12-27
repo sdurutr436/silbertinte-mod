@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "silbertinte:kupferrohr",
+  "minecraft:glass_pane",
+  "minecraft:amethyst_shard"
+ ],
+ "result": {
+  "id": "silbertinte:rohrfilter",
+  "count": 1
+ }
+}

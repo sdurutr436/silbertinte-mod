@@ -1,0 +1,61 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "h": "silbertinte:block/rohr_h",
+  "v": "silbertinte:block/rohr_v",
+  "particle": "silbertinte:block/rohr_h",
+  "nudo": "silbertinte:block/rohr_nudo"
+ },
+ "elements": [
+  {
+   "from": [
+    6,
+    14,
+    6
+   ],
+   "to": [
+    10,
+    16,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#v",
+     "uv": [
+      6,
+      0,
+      10,
+      2
+     ]
+    },
+    "south": {
+     "texture": "#v",
+     "uv": [
+      6,
+      0,
+      10,
+      2
+     ]
+    },
+    "east": {
+     "texture": "#v",
+     "uv": [
+      6,
+      0,
+      10,
+      2
+     ]
+    },
+    "west": {
+     "texture": "#v",
+     "uv": [
+      6,
+      0,
+      10,
+      2
+     ]
+    }
+   }
+  }
+ ]
+}

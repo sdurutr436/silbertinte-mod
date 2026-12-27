@@ -1,0 +1,507 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "agua": "1"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "agua": "2"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "agua": "3"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "agua": "4"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "agua": "5"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "agua": "6"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_6"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "agua": "7"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_7"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "agua": "8"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_8"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tinta": "1"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_tinta_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tinta": "2"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_tinta_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tinta": "3"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_tinta_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tinta": "4"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_tinta_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "agua": "1"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "agua": "2"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "agua": "3"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "agua": "4"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "agua": "5"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "agua": "6"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_6",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "agua": "7"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_7",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "agua": "8"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_8",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tinta": "1"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_tinta_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tinta": "2"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_tinta_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tinta": "3"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_tinta_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tinta": "4"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_tinta_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "agua": "1"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "agua": "2"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "agua": "3"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "agua": "4"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "agua": "5"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "agua": "6"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_6",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "agua": "7"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_7",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "agua": "8"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_8",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tinta": "1"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_tinta_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tinta": "2"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_tinta_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tinta": "3"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_tinta_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tinta": "4"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_tinta_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "agua": "1"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "agua": "2"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "agua": "3"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "agua": "4"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "agua": "5"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "agua": "6"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_6",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "agua": "7"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_7",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "agua": "8"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_agua_8",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tinta": "1"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_tinta_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tinta": "2"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_tinta_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tinta": "3"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_tinta_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tinta": "4"
+   },
+   "apply": {
+    "model": "silbertinte:block/alambique_tinta_4",
+    "y": 270
+   }
+  }
+ ]
+}

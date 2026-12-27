@@ -1,0 +1,12 @@
+{
+ "model": {
+  "type": "minecraft:model",
+  "model": "silbertinte:block/dekanter_entero",
+  "tints": [
+   {
+    "type": "minecraft:constant",
+    "value": -13728034
+   }
+  ]
+ }
+}

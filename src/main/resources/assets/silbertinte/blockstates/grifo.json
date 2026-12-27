@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,abierto=false": {
+   "model": "silbertinte:block/grifo_cerrado"
+  },
+  "facing=north,abierto=true": {
+   "model": "silbertinte:block/grifo_abierto"
+  },
+  "facing=east,abierto=false": {
+   "model": "silbertinte:block/grifo_cerrado",
+   "y": 90
+  },
+  "facing=east,abierto=true": {
+   "model": "silbertinte:block/grifo_abierto",
+   "y": 90
+  },
+  "facing=south,abierto=false": {
+   "model": "silbertinte:block/grifo_cerrado",
+   "y": 180
+  },
+  "facing=south,abierto=true": {
+   "model": "silbertinte:block/grifo_abierto",
+   "y": 180
+  },
+  "facing=west,abierto=false": {
+   "model": "silbertinte:block/grifo_cerrado",
+   "y": 270
+  },
+  "facing=west,abierto=true": {
+   "model": "silbertinte:block/grifo_abierto",
+   "y": 270
+  }
+ }
+}
