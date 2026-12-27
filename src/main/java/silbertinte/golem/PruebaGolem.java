@@ -186,7 +186,7 @@ public final class PruebaGolem { // se pisa en y = 4
         level.setBlock(raiz.above(12).east(6), Blocks.OAK_LEAVES.defaultBlockState(), 2);
         for (BlockPos p : List.of(pie, raiz, pie.above(10))) {
             h.assertTrue(level.getBlockState(p).is(BlockTags.LOGS), "sin tronco en " + p);
-            h.assertTrue(Arbeiten.arbol(level, p) == null, "un golem puede tirar el arbol gigante desde " + p);
+            h.assertTrue(Arbol.troncos(level, p) == null, "un golem puede tirar el arbol gigante desde " + p);
         }
         h.succeed();
     }
@@ -359,7 +359,7 @@ public final class PruebaGolem { // se pisa en y = 4
         h.assertTrue(copia.lleva(Tracht.RUCKSACK) && copia.lleva(Tracht.SCHAL) && copia.inventario.countItem(Items.COBBLESTONE) == 27 * 64, "se guarda vestido y cargado");
         h.setBlock(p(14, 12), Blocks.IRON_ORE);
         h.setBlock(p(14, 13), Blocks.IRON_ORE);
-        Arbeiten.GRABEN.handeln(g, h.getLevel(), Arbeit.Ziel.bloque(Arbeiten.GRABEN, g, h.absolutePos(p(14, 12))));
+        Arbeiten.de(Siegel.GRUBE).handeln(g, h.getLevel(), Arbeit.Ziel.bloque(Arbeiten.de(Siegel.GRUBE), g, h.absolutePos(p(14, 12))));
         h.assertBlockNotPresent(Blocks.IRON_ORE, p(14, 12));
         h.assertBlockNotPresent(Blocks.IRON_ORE, p(14, 13));
         j.setShiftKeyDown(true);
@@ -384,7 +384,7 @@ public final class PruebaGolem { // se pisa en y = 4
         for (int i = 0; i < 200; i++) {
             h.setBlock(campo.below(), Blocks.FARMLAND);
             h.setBlock(campo, ((net.minecraft.world.level.block.CropBlock) Blocks.WHEAT).getStateForAge(7));
-            Arbeiten.ERNTEN.handeln(g, h.getLevel(), Arbeit.Ziel.bloque(Arbeiten.ERNTEN, g, h.absolutePos(campo)));
+            Arbeiten.de(Siegel.ERNTE).handeln(g, h.getLevel(), Arbeit.Ziel.bloque(Arbeiten.de(Siegel.ERNTE), g, h.absolutePos(campo)));
             total += g.inventario.countItem(Items.WHEAT);
             g.inventario.clearContent();
         }

@@ -39,6 +39,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
@@ -312,6 +313,16 @@ public class Golem extends PathfinderMob {
         if (!resto.isEmpty()) spawnAtLocation((ServerLevel) level(), resto);
     }
 
+    void recoger(ItemEntity e) {
+        if (!e.isAlive() || e.hasPickUpDelay()) return;
+        ItemStack s = e.getItem();
+        ItemStack resto = inventario.addItem(s.copy());
+        if (resto.getCount() == s.getCount()) return;
+        take(e, s.getCount() - resto.getCount());
+        if (resto.isEmpty()) e.discard();
+        else e.setItem(resto);
+    }
+
     boolean enemigo(LivingEntity e) { // nunca jugadores, mascotas, aldeanos ni golems
         return e != this && e.isAlive() && e instanceof Enemy && !(e instanceof Creeper) && !(e instanceof NeutralMob)
             && !(e instanceof OwnableEntity o && o.getOwnerReference() != null);
@@ -343,7 +354,7 @@ public class Golem extends PathfinderMob {
         }
         if (tipo == Tipo.MINERO && tickCount % 4 == 0) alumbrar(l, siegel() == null || siegel() == Siegel.LATERNE ? null : BlockPos.containing(getEyePosition())); // la suya no le deja ver lo oscuro
         if (siegel() == null) return;
-        if (apartaHojas() && horizontalCollision && Arbeiten.puedeRomper(this, l))
+        if (apartaHojas() && horizontalCollision && Terreno.puedeRomper(this, l))
             for (BlockPos p : BlockPos.betweenClosed(getBoundingBox().inflate(.4, 0, .4))) {
                 BlockState s = l.getBlockState(p);
                 if (s.is(BlockTags.LEAVES) && !(s.getBlock() instanceof LeavesBlock && s.getValue(LeavesBlock.PERSISTENT)))

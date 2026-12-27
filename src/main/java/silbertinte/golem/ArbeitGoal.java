@@ -57,7 +57,7 @@ final class ArbeitGoal extends Goal {
             viaje = parado = 0;
             if (ziel == null) return;
         }
-        if (ziel.ente() != null && (!ziel.ente().isAlive() || ziel.ente().distanceToSqr(Vec3.atCenterOf(g.base())) > 4 * Arbeiten.radio(g) * Arbeiten.radio(g))) {
+        if (ziel.ente() != null && (!ziel.ente().isAlive() || ziel.ente().distanceToSqr(Vec3.atCenterOf(g.base())) > 4 * Rendimiento.radio(g) * Rendimiento.radio(g))) {
             ziel = null;
             return;
         }

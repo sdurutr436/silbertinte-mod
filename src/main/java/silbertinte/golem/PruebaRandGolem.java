@@ -103,12 +103,12 @@ public final class PruebaRandGolem {
         h.assertTrue(g.descanso(30) == 20, "descansa menos en la mina");
         h.setBlock(p(11, 12), Blocks.IRON_ORE);
         h.setBlock(p(11, 13), Blocks.IRON_ORE);
-        Arbeiten.GRABEN.handeln(g, h.getLevel(), Arbeit.Ziel.bloque(Arbeiten.GRABEN, g, h.absolutePos(p(11, 12))));
+        Arbeiten.de(Siegel.GRUBE).handeln(g, h.getLevel(), Arbeit.Ziel.bloque(Arbeiten.de(Siegel.GRUBE), g, h.absolutePos(p(11, 12))));
         h.assertTrue(h.getBlockState(p(11, 12)).isAir() && h.getBlockState(p(11, 13)).isAir(), "pica dos menas de un golpe, sin casco");
         g.discard();
         for (int z = 11; z <= 14; z++) h.setBlock(p(11, z), Blocks.IRON_ORE);
         Golem broca = golem(h, Tipo.BARRENERO, 9, 12, Siegel.GRUBE);
-        Arbeiten.GRABEN.handeln(broca, h.getLevel(), Arbeit.Ziel.bloque(Arbeiten.GRABEN, broca, h.absolutePos(p(11, 12))));
+        Arbeiten.de(Siegel.GRUBE).handeln(broca, h.getLevel(), Arbeit.Ziel.bloque(Arbeiten.de(Siegel.GRUBE), broca, h.absolutePos(p(11, 12))));
         h.assertTrue(h.getBlockState(p(11, 11)).isAir() && h.getBlockState(p(11, 13)).isAir() && h.getBlockState(p(11, 14)).is(Blocks.IRON_ORE), "el barrenero, tres");
         broca.discard();
         h.setBlock(p(11, 14), Blocks.AIR);
