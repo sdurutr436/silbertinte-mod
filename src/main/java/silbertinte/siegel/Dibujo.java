@@ -29,8 +29,8 @@ import silbertinte.Rand;
 import silbertinte.Registro;
 import silbertinte.Siegel;
 
-final class Dibujo {
-    static final int MAXIMO = 64; // el recorrido mas largo tiene 57
+public final class Dibujo {
+    public static final int MAXIMO = 64; // el recorrido mas largo tiene 57
 
     record Abrir(boolean izquierda, int conocidos, int marcas) {
         void escribir(FriendlyByteBuf b) { b.writeBoolean(izquierda); b.writeVarInt(conocidos); b.writeVarInt(marcas); }
@@ -86,9 +86,9 @@ final class Dibujo {
         return Arrays.stream(Rand.values()).filter(m -> (mascara & 1 << m.ordinal()) != 0).toList();
     }
 
-    static int quedan(ItemStack pila) { return pila.getMaxDamage() - pila.getDamageValue(); }
+    public static int quedan(ItemStack pila) { return pila.getMaxDamage() - pila.getDamageValue(); }
 
-    static @Nullable Element tinta(ItemStack pila) { // null si no lo es
+    public static @Nullable Element tinta(ItemStack pila) { // null si no lo es
         if (pila.isEmpty()) return null;
         for (Element e : Element.values())
             if (pila.is(Registro.objeto("tinta_" + e.getSerializedName()))) return e;
@@ -119,7 +119,7 @@ final class Dibujo {
 
     public static boolean esPluma(ItemStack s) { return s.is(Registro.objeto("feder")) || s.is(Registro.objeto("weissfeder")); }
 
-    static int ranuraPapel(Inventory inv) {
+    public static int ranuraPapel(Inventory inv) {
         for (int i = 0; i < inv.getContainerSize(); i++) if (inv.getItem(i).is(Items.PAPER)) return i;
         return -1;
     }

@@ -5,8 +5,8 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
-final class Trazos {
-    static Set<Integer> tramos(List<? extends List<Integer>> lineas) { // cada tramo es a*9+b, con a < b
+public final class Trazos {
+    public static Set<Integer> tramos(List<? extends List<Integer>> lineas) { // cada tramo es a*9+b, con a < b
         Set<Integer> r = new LinkedHashSet<>();
         for (List<Integer> l : lineas)
             for (int i = 1; i < l.size(); i++) {
