@@ -3,7 +3,7 @@ from figuras.choques import separar
 from figuras.despliegue import empaquetar
 from figuras.pintura import pintar
 from golems.barrenero import barrenero
-from golems.barro import barro, lehmling
+from golems.barro import barro
 from golems.esqueleto import TAMANOS
 from golems.minero import minero
 from golems.piedra import piedra
@@ -13,7 +13,7 @@ from golems.ropa import tracht
 
 # cada tipo, con su tamano de siempre
 TIPOS = {"lehmling": (barro, "pequeno"), "silberling": (plata, "pequeno"), "steinriese": (piedra, "coloso"), "eichenriese": (roble, "coloso"), "minero": (minero, "pequeno"), "barrenero": (barrenero, "ancho")}
-A_MANO = {"lehmling": lehmling, "silberling": silberling}
+A_MANO = {"silberling": silberling}
 
 
 def cuerpo(tipo, tam):

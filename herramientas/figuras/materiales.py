@@ -98,6 +98,12 @@ def barro(q):
     return .15 * np.sin(q.y * 1.25 + .5) + np.where(t == 0, -.85, np.where(t == 1, .5, 0))
 
 
+def cordon(q):  # soga de barro pegada
+    if q.plana: return liso(q)
+    s = np.floor((q.x if q.de_frente else q.z) + q.y) % 3
+    return np.where(s == 0, -1.1, np.where(s == 1, .5, .1))
+
+
 def piedra(q):
     f = q.f
     a = azar(q.n, 5) * .9 + .35
@@ -209,11 +215,11 @@ def musgo(q, tono):  # crece encima de la piedra
     q.piel[mus] = "musgo"
 
 
-POR_MATERIAL = {"barrena": barrena, "liana": liana, "capullo": capullo, "espora": espora, "tocon": tocon, "trenza": trenza,
-                **dict.fromkeys(("cuno", "hebilla", "clave", "marca", "chapa"), sellada), **dict.fromkeys(("coraza", "acero"), blindaje),
+POR_MATERIAL = {"barrena": barrena, "liana": liana, "capullo": capullo, "espora": espora, "tocon": tocon, "trenza": trenza, "cordon": cordon, "voluta": liso, "ojal": liso,
+                **dict.fromkeys(("cuno", "hebilla", "clave", "marca", "chapa"), sellada), **dict.fromkeys(("coraza", "acero", "lamina"), blindaje),
                 **dict.fromkeys(("hojon", "hojon2", "savia_hoja", "petalo", "pina"), hojon), **dict.fromkeys(("cuarzo", "punta"), cuarzo)}
 POR_RAMPA = {"seta": seta, "paja": paja, "pizarra": pizarra, "hierro": hierro, "cobre": cobre, "manta": manta, "lana": lana, "eiche": roble,
-             **dict.fromkeys(("barro", "engobe"), barro), **dict.fromkeys(("piedra", "piedra_clara"), piedra), **dict.fromkeys(("plata", "corteza"), rama),
+             **dict.fromkeys(("barro", "engobe", "cocido", "barniz"), barro), **dict.fromkeys(("piedra", "piedra_clara"), piedra), **dict.fromkeys(("plata", "corteza"), rama),
              **dict.fromkeys(("hoja_celeste", "hoja_roble", "hoja_honda", "musgo_roble"), follaje), **dict.fromkeys(("cuero", "solapa"), cuero)}
 
 

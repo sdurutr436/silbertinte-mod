@@ -42,3 +42,11 @@ def placa(E, x, y, z, mat, lado=None):
     k = lado or (4 if E.c.sello[0] == 3 else 5)
     E.t.caja(x - k / 2, y - k / 2, z, k, k, 2 if E.c.coloso else 1, mat)
     E.t.hija("sello", (x, y, z - .1))
+
+
+def torno(p, x, y, z, vueltas, mat):  # pieza redonda, de arriba abajo; cada vuelta: alto, ancho y fondo
+    for h, w, d in vueltas:
+        cj(p, x, y, z, w, h, d * .72, mat)
+        cj(p, x, y, z, w * .72, h, d, mat)
+        y += h
+    return y
