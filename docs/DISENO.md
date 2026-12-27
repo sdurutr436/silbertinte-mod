@@ -120,7 +120,7 @@ Los otros cuatro toman ideas de los Gormiti y tienen un modelo distinto en cada 
 - `minero` (cobre y acero; pueblos del Metal, la Lava y el Magma): armadura por piezas con la colada en las grietas, chimeneas que echan humo y una herramienta por puño. Vigía, con ojos de buey; cuchilla, con yelmo de hojas; fauces, con la boca en vertical en el pecho; clamor, con un horno por boca; rey de la forja, con cuernos de guadaña, broca y martillo.
 - `barrenero` (cobre y hierro; Prismagon y Skorpios): gorila flaco con barrenas por cabeza y brazos. Giran despacio al despertar y a fondo al picar. Arranca tres menas de un golpe.
 
-El detalle va en la forma y la silueta; la piel es lisa, de pocos tonos cercanos (`herramientas/golem_cuerpo.py` y `golem_plantas.py`).
+El detalle va en la forma y la silueta; la piel es lisa, de pocos tonos cercanos (`herramientas/golems/` y `herramientas/figuras/`).
 Ojos, juntas y sello brillan con el color del elemento, también de noche. El trazo sale de una sola hoja común, `siegel.png`.
 
 Clic con sello: lo instala. Agachado con la mano vacía: lo retira y el gólem se apaga.

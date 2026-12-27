@@ -1,6 +1,13 @@
 from base import *
 import numpy as np
-from golem_cuerpo import LADOS, RAMPA_DE, RAMPAS, Cuerpo, caras, empaquetar, lado, metodos, ondas, pintar, rejilla, separar
+from figuras.choques import separar
+from figuras.cuerpo import LADOS, Cuerpo, lado
+from figuras.despliegue import empaquetar
+from figuras.geometria import caras, rejilla
+from figuras.java import metodos
+from figuras.paleta import RAMPA_DE, RAMPAS
+from figuras.pintura import pintar
+from figuras.ruido import ondas
 
 RAMPAS.update({k: [tuple(bytes.fromhex(h)) for h in v.split()] for k, v in {
     "tinta": "8C8F9C B4B7C2 D2D4DC E8E9EE FAFAFC",

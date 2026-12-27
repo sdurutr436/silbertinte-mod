@@ -376,7 +376,8 @@ Hace falta Java 25. Los comandos, desde la raíz:
 |---|---|
 | `alchemie.py`, `cobre.py`, `rohre.py` | tinteros, piezas de cobre y tuberías |
 | `kristalle.py` | los siete cristales y su base de roca |
-| `golem.py`, `golem_cuerpo.py`, `golem_plantas.py` | cuerpos, pintura, objetos y recetas de los gólems |
+| `golem.py` | cuerpos, objetos y recetas de los gólems; un fichero por tipo en `golems/` |
+| `figuras/` | lo que comparten gólems y criaturas: cajas, materiales y pintura; no se ejecuta solo |
 | `siegel.py`, `kern.py`, `buch.py` | sellos, textos comunes y cuaderno |
 | `struktur.py` | estructuras de 3x3x3 |
 | `welt.py` | bloques del bioma, árboles y generación |

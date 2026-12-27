@@ -2,10 +2,12 @@
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
-import golem_plantas
 from base import *
-from golem_cuerpo import CUERPOS, RAMPAS, datos, metodos, num
-from golem_plantas import TAMANOS, TIPOS
+from figuras.java import metodos, num
+from figuras.paleta import RAMPAS
+from golems.catalogo import CUERPOS, TIPOS, hornear
+from golems.datos import datos
+from golems.esqueleto import TAMANOS
 
 GOLEM = ["ernte", "faeller", "wacht", "traeger", "hirte", "grube", "laterne"]
 TRAZOS = {"ernte": [6, 7, 8, 7, 4, 0, 4, 2], "faeller": [7, 4, 3, 1, 5, 4], "wacht": [0, 2, 5, 7, 3, 0],
@@ -63,7 +65,7 @@ def hoja_sellos():  # fila 0: 5x5; las otras dos, 7x7 y 13x13
 todos = {}
 nombres = [f"{t}_{g}" for t in TIPOS for g in TAMANOS] + ["tracht"]
 sys.modules["__main__"].__dict__.pop("__file__", None)  # sin esto, cada proceso hijo ejecutaria el guion entero
-with ProcessPoolExecutor(6) as obreros: pintados = list(obreros.map(golem_plantas.hornear, nombres))
+with ProcessPoolExecutor(6) as obreros: pintados = list(obreros.map(hornear, nombres))
 for nombre, (sitios, medida, piel, brillo) in zip(nombres, pintados):
     cuerpo = CUERPOS[nombre]()
     textura(f"entity/golem/{nombre}", piel)
