@@ -134,7 +134,7 @@ public final class Reisebuch {
         golems golem/steinriese golem_steinriese 3 golem/silberling
         golems golem/eichenriese golem_eichenriese 3 golem/silberling
         golems golem/minero golem_minero 3 golem/silberling
-        golems golem/barrenero golem_barrenero 5 golem/minero
+        golems golem/barrenero golem_barrenero 4 golem/minero
         golems tamanos golem_silberling 3 golem/silberling
         golems siegel/wacht siegelpapier 3 siegel/laterne
         golems siegel/grube siegelpapier 3 siegel/faeller

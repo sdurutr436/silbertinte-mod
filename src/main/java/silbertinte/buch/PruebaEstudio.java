@@ -49,6 +49,7 @@ public final class PruebaEstudio {
     @GameTest
     public static void arbol(GameTestHelper h) {
         List<String> sabidas = new ArrayList<>(Reisebuch.EINTRAEGE.stream().filter(e -> e.grado() == 0).map(Eintrag::id).toList());
+        for (Eintrag e : Reisebuch.EINTRAEGE) h.assertTrue(e.minimo() <= e.coste(), "precio de " + e.id());
         for (Eintrag e : Reisebuch.EINTRAEGE)
             for (String a : e.antes()) {
                 Eintrag previa = Reisebuch.EINTRAEGE.stream().filter(x -> x.id().equals(a)).findFirst().orElse(null);
