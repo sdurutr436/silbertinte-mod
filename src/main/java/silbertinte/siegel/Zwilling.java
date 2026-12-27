@@ -17,6 +17,8 @@ import org.jspecify.annotations.Nullable;
 import silbertinte.Element;
 import silbertinte.Entdeckung;
 import silbertinte.Rand;
+import silbertinte.siegel.efecto.Hechizo;
+import silbertinte.siegel.efecto.Impacto;
 
 public final class Zwilling {
     static final int VENTANA = 25;
@@ -41,7 +43,7 @@ public final class Zwilling {
             List<Rand> todas = Stream.concat(marcas.stream(), s.marcas.stream()).distinct().toList(); // las opuestas se anulan
             Rand.Kraft k = Rand.Kraft.de(todas.stream().filter(r -> !todas.contains(r.opuesto())).toList());
             fundir(level, quien, s.quien, punto, junto, k);
-            if (k.repite()) Zauber.despues(level, () -> fundir(level, quien, s.quien, punto, junto, k));
+            if (k.repite()) Repeticion.despues(level, () -> fundir(level, quien, s.quien, punto, junto, k));
             return true;
         }
         ESTELAS.add(new Estela(level, quien, a, b, e, marcas, ahora + VENTANA));
@@ -62,21 +64,21 @@ public final class Zwilling {
     private static void fundir(ServerLevel level, LivingEntity uno, LivingEntity otro, Vec3 punto, Element e, Rand.Kraft base) {
         var k = new Rand.Kraft(base.alcance(), base.radio(), base.duracion(), base.fuerza() * 1.5F, base.espera(), base.repite(), base.sanft(), base.still());
         Player c = uno instanceof Player p ? p : otro instanceof Player p ? p : null;
-        Zauber.Efecto ef = Zauber.tabla(level, e, k);
+        Hechizo h = new Hechizo(level, e, k);
         for (LivingEntity t : level.getEntitiesOfClass(LivingEntity.class, new AABB(punto, punto).inflate(RADIO * k.radio()), t ->
-                (ef.benefico() || t != uno && t != otro)
-                && (c != null ? Zauber.puedeAfectar(c, t, ef.benefico()) : t.isAlive() && ef.benefico() != t instanceof Enemy))) {
+                (h.benefico() || t != uno && t != otro)
+                && (c != null ? Bando.puedeAfectar(c, t, h.benefico()) : t.isAlive() && h.benefico() != t instanceof Enemy))) {
             t.damageCooldownTime = 0; // la primera flecha acaba de darle
-            ef.ser().accept(c, t);
+            h.ser(c, t);
         }
         // el vacio moveria a quien lanza
-        if (c != null && e != Element.LEERE) ef.bloque().accept(c, new Zauber.Impacto(BlockPos.containing(punto).below(), Direction.UP));
+        if (c != null && e != Element.LEERE) h.bloque(c, new Impacto(BlockPos.containing(punto).below(), Direction.UP));
         if (!k.still()) {
             for (int i = 0; i < 40; i++) {
                 double alto = 1 - 2 * (i + .5) / 40, r = Math.sqrt(1 - alto * alto), g = i * 2.4;
-                Zauber.polvo(level, i % 3 == 0 ? e.a : i % 3 == 1 ? e.b : e, punto.add(new Vec3(Math.cos(g) * r, alto, Math.sin(g) * r).scale(RADIO * k.radio() * .6)), 2);
+                Polvo.en(level, i % 3 == 0 ? e.a : i % 3 == 1 ? e.b : e, punto.add(new Vec3(Math.cos(g) * r, alto, Math.sin(g) * r).scale(RADIO * k.radio() * .6)), 2);
             }
-            level.playSound(null, BlockPos.containing(punto), ef.sonido(), SoundSource.PLAYERS, 1.5F, .8F);
+            level.playSound(null, BlockPos.containing(punto), h.sonido(), SoundSource.PLAYERS, 1.5F, .8F);
         }
         for (LivingEntity x : List.of(uno, otro))
             if (x instanceof Player p) {

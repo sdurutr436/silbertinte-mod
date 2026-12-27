@@ -46,7 +46,7 @@ final class SiegelPapier extends Item {
         Element e = pila.get(Registro.ELEMENTO.get());
         if (p == null || e == null || pila.get(Registro.SIEGEL.get()) != Siegel.SPUR) return InteractionResult.PASS;
         if (c.getLevel() instanceof ServerLevel level) {
-            if (!Zauber.ponerHuella(level, p, c.getClickedPos(), c.getClickedFace(), e, marcas(pila))) return InteractionResult.FAIL;
+            if (!Huella.poner(level, p, c.getClickedPos(), c.getClickedFace(), e, marcas(pila))) return InteractionResult.FAIL;
             pila.consume(1, p);
         }
         return InteractionResult.SUCCESS;

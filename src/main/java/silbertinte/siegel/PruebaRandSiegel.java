@@ -32,6 +32,8 @@ import silbertinte.Rand;
 import silbertinte.Registro;
 import silbertinte.Siegel;
 import silbertinte.Silbertinte;
+import silbertinte.siegel.efecto.Hechizo;
+import silbertinte.siegel.efecto.Impacto;
 
 @GameTestNamespace(Silbertinte.ID)
 public final class PruebaRandSiegel {
@@ -93,10 +95,10 @@ public final class PruebaRandSiegel {
         c.discard();
         BlockPos tierra = new BlockPos(1, 1, 1);
         h.setBlock(tierra, Blocks.DIRT);
-        var impacto = new Zauber.Impacto(h.absolutePos(tierra), Direction.UP);
-        Zauber.tabla(h.getLevel(), Element.METALL, Rand.Kraft.de(List.of(Rand.SANFT))).bloque().accept(mago(h), impacto);
+        var impacto = new Impacto(h.absolutePos(tierra), Direction.UP);
+        new Hechizo(h.getLevel(), Element.METALL, List.of(Rand.SANFT)).bloque(mago(h), impacto);
         h.assertBlockPresent(Blocks.DIRT, tierra);
-        Zauber.tabla(h.getLevel(), Element.METALL, Rand.Kraft.de(List.of(Rand.STILL))).bloque().accept(mago(h), impacto);
+        new Hechizo(h.getLevel(), Element.METALL, List.of(Rand.STILL)).bloque(mago(h), impacto);
         h.assertBlockPresent(Blocks.AIR, tierra);
         h.succeed();
     }
@@ -130,17 +132,17 @@ public final class PruebaRandSiegel {
         Zauber.lanzar(h.getLevel(), ido, Siegel.PFEIL, Element.SILBER, List.of(Rand.DOPPELT));
         ido.discard();
         Vec3 aqui = c.position(), alli = otro.position(); // el golpe empuja: vuelven a la linea
-        h.runAfterDelay(Zauber.REPITE - 2, () -> {
+        h.runAfterDelay(Repeticion.ESPERA - 2, () -> {
             c.setPos(aqui.x, aqui.y, aqui.z);
             c.setDeltaMovement(Vec3.ZERO);
             otro.setPos(alli.x, alli.y, alli.z);
             otro.setDeltaMovement(Vec3.ZERO);
         });
-        h.runAfterDelay(Zauber.REPITE + 5, () -> {
+        h.runAfterDelay(Repeticion.ESPERA + 5, () -> {
             h.assertTrue(cerca(c.getHealth(), 5.2F), "se repite: " + c.getHealth());
             h.assertTrue(cerca(otro.getHealth(), 7.6F), "sin lanzador no se repite: " + otro.getHealth());
         });
-        h.runAfterDelay(Zauber.REPITE * 3, () -> {
+        h.runAfterDelay(Repeticion.ESPERA * 3, () -> {
             h.assertTrue(cerca(c.getHealth(), 5.2F), "solo una vez: " + c.getHealth());
             h.succeed();
         });
@@ -152,7 +154,7 @@ public final class PruebaRandSiegel {
         Player p = mago(h);
         BlockPos suelo = h.absolutePos(new BlockPos(1, 0, 1));
         var marcas = List.of(Rand.DOPPELT, Rand.STARK);
-        h.assertTrue(Zauber.ponerHuella(h.getLevel(), p, suelo, Direction.UP, Element.SILBER, marcas), "se coloca");
+        h.assertTrue(Huella.poner(h.getLevel(), p, suelo, Direction.UP, Element.SILBER, marcas), "se coloca");
         var be = (SpurEntidad) h.getLevel().getBlockEntity(suelo.above());
         var copia = new SpurEntidad(be.getBlockPos(), be.getBlockState());
         var registros = h.getLevel().registryAccess();
@@ -160,7 +162,7 @@ public final class PruebaRandSiegel {
             net.minecraft.util.ProblemReporter.DISCARDING, registros, be.saveWithoutMetadata(registros)));
         h.assertTrue(copia.marcas.equals(marcas) && p.getUUID().equals(copia.duenio), "se guarda: " + copia.marcas);
         LivingEntity c = h.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(1, 1, 1));
-        h.runAfterDelay(Zauber.REPITE + 20, () -> {
+        h.runAfterDelay(Repeticion.ESPERA + 20, () -> {
             h.assertTrue(cerca(c.getHealth(), 1.6F), "salta con sus marcas y repite: " + c.getHealth()); // 4 * 1,75 * 0,6 por golpe
             h.assertBlockPresent(Blocks.AIR, new BlockPos(1, 1, 1));
             h.succeed();

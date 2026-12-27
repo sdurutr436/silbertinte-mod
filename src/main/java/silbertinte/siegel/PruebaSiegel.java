@@ -20,6 +20,10 @@ import silbertinte.Element;
 import silbertinte.Registro;
 import silbertinte.Siegel;
 import silbertinte.Silbertinte;
+import silbertinte.siegel.efecto.Hechizo;
+import silbertinte.siegel.efecto.Impacto;
+import silbertinte.siegel.efecto.Metall;
+import silbertinte.siegel.efecto.Salto;
 
 @GameTestNamespace(Silbertinte.ID)
 public final class PruebaSiegel {
@@ -101,15 +105,15 @@ public final class PruebaSiegel {
                 p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, cerdo.getBoundingBox().getCenter());
                 float antes = cerdo.getHealth();
                 Zwilling.olvidar();
-                Zauber.lanzar(h.getLevel(), p, s, e);
-                boolean daninio = !Zauber.tabla(h.getLevel(), e).benefico();
+                Zauber.lanzar(h.getLevel(), p, s, e, List.of());
+                boolean daninio = !new Hechizo(h.getLevel(), e, List.of()).benefico();
                 if (daninio && (s == Siegel.PFEIL || s == Siegel.BLUETE))
                     h.assertTrue(cerdo.getHealth() < antes || !cerdo.getActiveEffects().isEmpty(), e + " " + s + " no hace efecto");
                 h.assertTrue(p.getHealth() == p.getMaxHealth(), e + " " + s + " dania al lanzador");
                 cerdo.discard();
             }
-            Zauber.tabla(h.getLevel(), e).bloque().accept(jugador(h, 0.5, 1, 1.5),
-                new Zauber.Impacto(h.absolutePos(new BlockPos(1, 0, 1)), Direction.UP));
+            new Hechizo(h.getLevel(), e, List.of()).bloque(jugador(h, 0.5, 1, 1.5),
+                new Impacto(h.absolutePos(new BlockPos(1, 0, 1)), Direction.UP));
         }
         h.succeed();
     }
@@ -120,14 +124,14 @@ public final class PruebaSiegel {
         h.setBlock(0, 0, 0, Blocks.BEDROCK);
         h.setBlock(1, 0, 0, Blocks.OAK_PLANKS);
         h.setBlock(2, 0, 0, Blocks.DIRT);
-        h.assertTrue(!Zauber.blando(nivel, h.absolutePos(new BlockPos(0, 0, 0))), "la roca madre no se pica");
-        h.assertTrue(!Zauber.blando(nivel, h.absolutePos(new BlockPos(1, 0, 0))), "la obra no se pica");
-        h.assertTrue(Zauber.blando(nivel, h.absolutePos(new BlockPos(2, 0, 0))), "la tierra si");
+        h.assertTrue(!Metall.blando(nivel, h.absolutePos(new BlockPos(0, 0, 0))), "la roca madre no se pica");
+        h.assertTrue(!Metall.blando(nivel, h.absolutePos(new BlockPos(1, 0, 0))), "la obra no se pica");
+        h.assertTrue(Metall.blando(nivel, h.absolutePos(new BlockPos(2, 0, 0))), "la tierra si");
         for (int x = 0; x < 3; x++) for (int y = 0; y < 3; y++) h.setBlock(x, y, 2, Blocks.STONE);
         h.setBlock(1, 0, 1, Blocks.STONE);
         Player p = jugador(h, 1.5, 1, 1.5);
-        h.assertTrue(!Zauber.saltarA(nivel, p, h.absoluteVec(new Vec3(1.5, 1, 2.5))), "no se teletransporta dentro de un muro");
-        h.assertTrue(Zauber.saltarA(nivel, p, h.absoluteVec(new Vec3(1.5, 1, 1.2))), "a un hueco libre si");
+        h.assertTrue(!Salto.a(nivel, p, h.absoluteVec(new Vec3(1.5, 1, 2.5))), "no se teletransporta dentro de un muro");
+        h.assertTrue(Salto.a(nivel, p, h.absoluteVec(new Vec3(1.5, 1, 1.2))), "a un hueco libre si");
         h.succeed();
     }
 
@@ -153,10 +157,10 @@ public final class PruebaSiegel {
         h.setBlock(1, 0, 1, Blocks.STONE);
         Player p = jugador(h, 0.5, 1, 0.5);
         BlockPos suelo = h.absolutePos(new BlockPos(1, 0, 1));
-        h.assertTrue(Zauber.ponerHuella(h.getLevel(), p, suelo, Direction.UP, Element.FEUER), "se coloca");
+        h.assertTrue(Huella.poner(h.getLevel(), p, suelo, Direction.UP, Element.FEUER, List.of()), "se coloca");
         var be = (SpurEntidad) h.getLevel().getBlockEntity(suelo.above());
         h.assertTrue(be != null && p.getUUID().equals(be.duenio), "recuerda al duenio");
-        h.assertTrue(!Zauber.saltar(h.getLevel(), p.getUUID(), p, Element.FEUER), "no salta con su duenio");
+        h.assertTrue(!Huella.saltar(h.getLevel(), p.getUUID(), p, Element.FEUER, List.of()), "no salta con su duenio");
         LivingEntity cerdo = h.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(1, 1, 1));
         h.succeedWhen(() -> {
             h.assertTrue(cerdo.getHealth() < cerdo.getMaxHealth(), "la huella no salta");

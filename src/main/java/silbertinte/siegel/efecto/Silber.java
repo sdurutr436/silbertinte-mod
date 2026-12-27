@@ -1,0 +1,16 @@
+package silbertinte.siegel.efecto;
+
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import org.jspecify.annotations.Nullable;
+
+final class Silber implements Efecto {
+    @Override public void ser(Poder p, @Nullable Player c, LivingEntity t) { p.herir(c, t, 4); }
+
+    @Override public void propio(Poder p, Player c) { p.dar(c, MobEffects.RESISTANCE, 200, 0); }
+
+    @Override public SoundEvent sonido() { return SoundEvents.AMETHYST_BLOCK_CHIME; }
+}

@@ -52,8 +52,11 @@ public final class Siegelkunst {
                 if (ctx.getSender() != null) Dibujo.grabar(ctx.getSender(), m);
             }).add();
 
-        TickEvent.ServerTickEvent.Post.BUS.addListener(e -> Zauber.repetir());
-        ServerStoppedEvent.BUS.addListener(e -> Zauber.olvidar());
+        TickEvent.ServerTickEvent.Post.BUS.addListener(e -> Repeticion.tick());
+        ServerStoppedEvent.BUS.addListener(e -> {
+            Repeticion.olvidar();
+            Zwilling.olvidar();
+        });
 
         Registro.pruebas(PruebaSiegel.class);
         Registro.pruebas(PruebaInschrift.class);

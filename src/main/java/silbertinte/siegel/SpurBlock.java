@@ -56,7 +56,7 @@ final class SpurBlock extends Block implements EntityBlock {
     protected void entityInside(BlockState s, Level level, BlockPos pos, Entity e, InsideBlockEffectApplier efectos, boolean preciso) {
         if (level instanceof ServerLevel sl && e instanceof LivingEntity viva && viva.isAlive() && !viva.isSpectator()) {
             if (level.getBlockEntity(pos) instanceof SpurEntidad be
-                    && Zauber.saltar(sl, be.duenio, viva, s.getValue(ELEMENTO), be.marcas)) level.removeBlock(pos, false);
+                    && Huella.saltar(sl, be.duenio, viva, s.getValue(ELEMENTO), be.marcas)) level.removeBlock(pos, false);
         }
     }
 }
