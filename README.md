@@ -390,7 +390,7 @@ Hace falta Java 25. Los comandos, desde la raíz:
 
 **Probar jugando**: `herramientas/juego/abrir.sh jugar <mundo>` abre el juego en la segunda pantalla sin quitar el foco, y `abrir.sh robot` atiende a las órdenes de `jugar.sh`.
 
-**Etiquetas de git**: `golems-pecho-abierto` y `golems-humanoides` guardan modelos de gólem anteriores, cada una como una foto suelta del proyecto.
+**Etiquetas de git**: `golems-pecho-abierto` y `golems-humanoides` guardan modelos de gólem anteriores, cada una como una foto suelta del proyecto. Los modelos sueltos que ya no se usan están en [`_old`](_old/README.md).
 
 **Otros documentos**:
 

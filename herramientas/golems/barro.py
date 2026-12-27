@@ -6,7 +6,6 @@ from golems.acabado import acabar
 from golems.esqueleto import esqueleto
 from golems.partes import R, cj, placa
 from golems.rostro import ojos
-from golems.variante import ABIERTO
 
 
 def lehmling():
@@ -14,18 +13,14 @@ def lehmling():
     t = c.pieza("torso", (0, 12, 0))
     t.caja(-4, -.5, -4, 8, 2, 8, "engobe")
     t.caja(-6, 1, -6, 12, 9, 12, "barro")
-    if ABIERTO:
-        t.caja(-4.5, 1.75, -7, 9, 7, 14, "panza")
-        c.sello = (7, 7, 1)
-    else:
-        t.caja(-4.5, 1.75, 0, 9, 7, 7, "panza").caja(-5, 2.5, -7, 10, 6, 7, "barriga").caja(-4, 1.5, -6.75, 8, 8, 7, "barriga")
-        t.caja(-3.75, 3.5, -7.75, 4, 4, 1, "cuno")
-        for x, y in ((1, 2.75), (1.5, 4.75), (1, 6.75)): t.caja(x, y, -7.5, 3, 1, 1, "grapa")
+    t.caja(-4.5, 1.75, 0, 9, 7, 7, "panza").caja(-5, 2.5, -7, 10, 6, 7, "barriga").caja(-4, 1.5, -6.75, 8, 8, 7, "barriga")
+    t.caja(-3.75, 3.5, -7.75, 4, 4, 1, "cuno")
+    for x, y in ((1, 2.75), (1.5, 4.75), (1, 6.75)): t.caja(x, y, -7.5, 3, 1, 1, "grapa")
     t.caja(-7, 2.5, -4.5, 14, 6, 9, "costado")
     t.caja(-4.5, 9, -4.5, 9, 2, 9, "barro")
     t.caja(-3, 10.5, -3, 6, 2, 6, "barro")
     t.caja(-3, -3, -3, 6, 3, 6, "barro")
-    t.hija("sello", (0, 5.25, -7.1) if ABIERTO else (-1.75, 5.5, -7.85))
+    t.hija("sello", (-1.75, 5.5, -7.85))
     b = t.hija("cabeza", (0, -3, 0))
     b.caja(-4, -5, -4, 8, 2, 1, "barro").caja(-4, -5, 3, 8, 2, 1, "barro")
     b.caja(-4, -5, -3, 1, 2, 6, "barro").caja(3, -5, -3, 1, 2, 6, "barro")
@@ -78,7 +73,7 @@ def lehmling():
                   mella((4.5, -7.5, -4.5), 1.7, "barro"), mella((-4.5, -7.5, 3), 1.2, "barro"), mella((-4.2, 22.5, -4), 1.3)]
     c.acentos += [zona(q, 1.15, -1, forma=g, roto=0) for q, g in (((-9, 8.5, -2.5), (1, 1.4, 1)), ((-7, 9, -2.5), (1, 1.4, 1)), ((-10.5, 9.5, 0), (1, 1, 1.4)),
                                                                   ((7, 9, -2), (1, 1.4, 1)), ((-7, 2, -1), (1, 1.2, 1)), ((7, 2, -1), (1, 1.2, 1)))]
-    if not ABIERTO: c.acentos += [raya((2, 0, 0), (2.5, 2.5, 0), (2, 4, 0), (3.5, 5.5, 0), (2.5, 7, 0), (3, 10, 0), cara="frente", mats=("barriga",))]
+    c.acentos += [raya((2, 0, 0), (2.5, 2.5, 0), (2, 4, 0), (3.5, 5.5, 0), (2.5, 7, 0), (3, 10, 0), cara="frente", mats=("barriga",))]
     c.ropa = ((-1, -2, -1, 1), (0, -10.5, 6.5, .9), (0, -13.4, 0, 1.15))
     c.inerte = {"torso": (0, 10.8, 2, .10, 0, .06), "dentro": (0, 2.5, 0, 0, 0, 0), "tapa": (-1, 2.2, -.8, .13, 0, -.12),
                 "brazo_der": (0, 0, 0, -.25, 0, .10), "brazo_izq": (0, 0, 0, -.45, 0, -.05),

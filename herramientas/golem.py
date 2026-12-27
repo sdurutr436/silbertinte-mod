@@ -1,4 +1,4 @@
-"""Recursos de los golems. Con --pecho-abierto, barro y plata llevan el hueco antiguo."""
+"""Recursos de los golems."""
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image

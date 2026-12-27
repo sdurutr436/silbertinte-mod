@@ -3,7 +3,6 @@ from figuras.cuerpo import LADOS, Cuerpo, lado
 from golems.acabado import acabar
 from golems.esqueleto import esqueleto
 from golems.partes import R, cj, placa
-from golems.variante import ABIERTO
 
 
 def silberling():
@@ -11,21 +10,11 @@ def silberling():
     t = c.pieza("torso", (0, 10, 0), (.05, 0, 0))
     t.caja(-2, 8.5, -1.5, 4, 2, 3, "corteza")
     t.caja(-1, 5.5, .5, 2, 4, 2, "corteza")
-    if ABIERTO: t.caja(-2.5, -1, 1.5, 5, 7, 1, "hueco_plata")
     j = t.hija("costillar", (0, 0, 2), (.16, 0, 0))
     j.caja(-.5, -2, 2, 1, 9, 1, "corteza")
-    if ABIERTO:
-        c.sello = (5.6, 7, 1)
-        for k, (y, m) in enumerate(((-1, 3), (1, 4), (3, 4), (5, 3))):
-            for s in (-1, 1):
-                j.caja(lado(s, .5, m), y, 1.5, m, 1, 1, "plata")
-                j.caja(lado(s, m, 1), y, -2, 1, 1, 4, "plata")
-                if not (k == 3 and s > 0):
-                    j.caja(lado(s, m - 1.5, 2), y, -2.75, 2, 1, 1, "plata")
-    else:
-        j.caja(-4, -2, -2.25, 8, 5, 5, "trenza").caja(-3, 3, -2, 6, 3, 4, "trenza").caja(-2, 6, -1.5, 4, 2, 3, "trenza")
-        t.caja(-2.5, 7.5, -2, 5, 1, 4, "pezuna").caja(-2, 6, -3, 4, 4, 1, "hebilla")
-    t.hija("sello", (0, 2.5, -.5) if ABIERTO else (0, 8, -3.1))
+    j.caja(-4, -2, -2.25, 8, 5, 5, "trenza").caja(-3, 3, -2, 6, 3, 4, "trenza").caja(-2, 6, -1.5, 4, 2, 3, "trenza")
+    t.caja(-2.5, 7.5, -2, 5, 1, 4, "pezuna").caja(-2, 6, -3, 4, 4, 1, "hebilla")
+    t.hija("sello", (0, 8, -3.1))
     for s in (-1, 1):
         t.suelta(lado(s, 0, 5), -3, -.5, 5, 1, 2, "plata", (0, 0, -s * .22), (0, -2.5, .5))
     t.caja(-1, -5, -.25, 2, 4, 2, "corteza")

@@ -1,0 +1,15 @@
+# Modelos que ya no se usan
+
+Se guardan por si hacen falta. No entran en el jar ni se compilan: Gradle solo mira `src/`.
+
+| Carpeta | Qué hay | Lo sustituyó |
+|---|---|---|
+| `golems/1-primeros` | los cuatro gólems del principio, con una textura por trabajo | cuerpos propios por tipo |
+| `golems/2-pecho-abierto` | barro, plata, piedra y roble con el sello dentro del pecho | el pecho cerrado |
+| `golems/3-pecho-abierto-repintado` | barro y plata de tamaño pequeño, abiertos y con la pintura de ahora | el pecho cerrado |
+| `golems/4-humanoides` | piedra, roble y minero en cinco tamaños, antes de los guerreros | un modelo distinto por tamaño |
+| `alambique-de-un-bloque` | el primer alambique, vacío y lleno | el de dos bloques y las piezas de cobre |
+| `cristales-planos` | los siete cristales en aspa | los cristales en 3D |
+| `torres-antiguas` | las tres torres del principio (`.nbt`) | las dieciséis torres |
+
+Cada carpeta lleva el modelo, las texturas y el generador de entonces. Los generadores están para consultarlos: sueltos no arrancan. Las etiquetas `golems-pecho-abierto` y `golems-humanoides` guardan esas dos versiones del proyecto enteras.
