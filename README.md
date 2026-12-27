@@ -165,7 +165,7 @@ Se colocan apagados. Al usar en su pecho un papel con un sello de gólem se desp
 | Pequeño | 1x2x1 | 9 | 16 | x1 | x1 |
 | Ancho | 2x2x1 | 12 | 18 | x1,75 | x1,5 |
 | Grande | 2x2x2 | 15 | 20 | x3 | x2,2 |
-| Coloso | 3x3x3 | 18 | 24 | x5 | x3 |
+| Coloso | 3x3x3 (el de barro, 4 de alto) | 18 | 24 | x5 | x3 |
 
 Vida / daño de cada uno. En negrita, el tamaño que sale de su receta normal.
 
@@ -182,11 +182,11 @@ La velocidad es la de su tamaño normal; cambia poco con los demás.
 
 **Crecer**: en la mesa, el gólem con 2, 4, 6 u 8 de su material pasa al tamaño siguiente. El material es bloque de arcilla, tablones de plata, piedra, tronco de roble, pizarra profunda (también en roca) o lingote de cobre.
 
-**Aspecto**. Barro y plata son el mismo cuerpo a distinta escala; los otros cuatro tienen un modelo propio en cada tamaño.
+**Aspecto**. La plata es el mismo cuerpo a distinta escala; los demás tienen un modelo propio en cada tamaño.
 
 | Gólem | Diminuto | Pequeño | Ancho | Grande | Coloso |
 |---|---|---|---|---|---|
-| Barro | vasija que anda, con asas y tapa | = | = | = | = |
+| Barro | tarro de galletas | ánfora con asas | vasija japonesa con el borde en llamas | tinaja cretense con greca y asas | guerrero haniwa hueco, con luz en los agujeros |
 | Plata | espigado, con máscara, cuerna y capa de hojas | = | = | = | = |
 | Piedra | erizo de cristales | estalactita, con lanzas por brazos | demoledor, con maza de pinchos | acorazado, a cuatro patas | rey geoda |
 | Roble | seta | flor carnívora, con cepo y látigo | piña | cañón, con dos troncos al hombro | señor del roble |
@@ -197,6 +197,7 @@ El barrenero mantiene la idea en los cinco tamaños, con proporciones distintas 
 
 **Particularidades**:
 
+- El de barro tarda unos dos segundos en despertar: tiembla, se levanta, salta la tapa y asoma la tinta. Mientras, no trabaja. Tiene sonidos propios al arrastrarse, al andar y al encajar la tapa.
 - El minero pica dos menas por golpe con el sello de cantera, descansa menos en ese trabajo y alumbra mientras está despierto.
 - El barrenero pica tres menas por golpe. No alumbra ni descansa menos.
 - Los dos echan humo cuando están despiertos.
@@ -384,6 +385,7 @@ Hace falta Java 25. Los comandos, desde la raíz:
 | `kristalle.py` | los siete cristales y su base de roca |
 | `golem.py` | cuerpos, objetos y recetas de los gólems; un fichero por tipo en `golems/` |
 | `figuras/` | lo que comparten gólems y criaturas: cajas, materiales y pintura; no se ejecuta solo |
+| `sonidos.py` | mezcla los sonidos de los gólems de barro a partir de `sonidos/`; necesita `ffmpeg` |
 | `siegel.py`, `kern.py`, `buch.py` | sellos, textos comunes y cuaderno |
 | `struktur.py` | estructuras de 3x3x3 |
 | `welt.py` | bloques del bioma, árboles y generación |
@@ -391,11 +393,13 @@ Hace falta Java 25. Los comandos, desde la raíz:
 | `wesen.py` | criaturas |
 | `unir.py` | junta idiomas y etiquetas, revisa que no haya nombres en alemán y registra las pruebas |
 
-**Pruebas**: 143 GameTests en los ficheros `Prueba*.java`; al ejecutarlas salen 144 porque Minecraft suma una suya.
+**Pruebas**: 146 GameTests en los ficheros `Prueba*.java`; al ejecutarlas salen 147 porque Minecraft suma una suya.
 
 **Probar jugando**: `herramientas/juego/abrir.sh jugar <mundo>` abre el juego en la segunda pantalla sin quitar el foco, y `abrir.sh robot` atiende a las órdenes de `jugar.sh`.
 
 **Etiquetas de git**: `golems-pecho-abierto` y `golems-humanoides` guardan modelos de gólem anteriores, cada una como una foto suelta del proyecto. Los modelos sueltos que ya no se usan están en [`_old`](_old/README.md).
+
+**Sonidos de terceros**: los de barro salen de grabaciones de TinyWorlds y pauliuw (CC0) y de «Push Stone Boulder (Yo Frankie!)», de Blender Foundation ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)), modificadas. Enlaces y cambios en [creditos.txt](herramientas/sonidos/creditos.txt).
 
 **Otros documentos**:
 
