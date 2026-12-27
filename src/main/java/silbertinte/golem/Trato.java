@@ -10,12 +10,12 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
-import silbertinte.Element;
 import silbertinte.Entdeckung;
+import silbertinte.Estudio;
 import silbertinte.Registro;
 import silbertinte.Siegel;
 
-final class Trato { // lo que hace un jugador con la mano sobre un golem
+public final class Trato { // lo que hace un jugador con la mano sobre un golem
     static InteractionResult usar(Golem g, Player p, InteractionHand hand) {
         ItemStack mano = p.getItemInHand(hand);
         boolean instala = esSello(mano);
@@ -24,9 +24,9 @@ final class Trato { // lo que hace un jugador con la mano sobre un golem
         Tracht prenda = vacia && !retira ? puesta(g) : Tracht.de(mano);
         if (!instala && !retira && (prenda == null || !vacia && g.lleva(prenda))) return InteractionResult.PASS;
         if (g.level().isClientSide()) return InteractionResult.SUCCESS;
+        if (instala) return poner(g, p, mano) ? InteractionResult.SUCCESS_SERVER : InteractionResult.FAIL;
         if (ajeno(g, p)) return InteractionResult.FAIL;
         if (prenda != null) vestir(g, p, prenda, mano);
-        else if (instala) instalar(g, p, mano);
         else retirar(g, p);
         return InteractionResult.SUCCESS_SERVER;
     }
@@ -59,16 +59,19 @@ final class Trato { // lo que hace un jugador con la mano sobre un golem
         g.playSound(SoundEvents.ARMOR_EQUIP_LEATHER.value(), 1, g.coloso() ? .7F : 1.2F);
     }
 
-    private static void instalar(Golem g, Player p, ItemStack mano) {
+    public static boolean poner(Golem g, Player p, ItemStack papel) { // devuelve si lo llevara
+        if (ajeno(g, p) || !sabe(g, p)) return false;
         ItemStack viejo = g.papel();
         if (g.dueno() == null) g.setDueno(p);
-        Element e = mano.get(Registro.ELEMENTO.get());
-        g.instalar(mano.get(Registro.SIEGEL.get()), e, mano.getOrDefault(Registro.RAND.get(), List.of()));
-        mano.consume(1, p);
-        Entdeckung.descubrir(p, "golem/" + g.tipo.id());
-        Entdeckung.descubrir(p, "tamanos");
+        g.instalar(papel.get(Registro.SIEGEL.get()), papel.get(Registro.ELEMENTO.get()), papel.getOrDefault(Registro.RAND.get(), List.of()));
+        papel.consume(1, p);
         g.playSound(SoundEvents.ENCHANTMENT_TABLE_USE, 1, g.coloso() ? .6F : 1.2F);
         devolver(p, viejo);
+        return true;
+    }
+
+    private static boolean sabe(Golem g, Player p) { // uno crecido pide ademas la pagina de tamanos
+        return Estudio.puede(p, "golem/" + g.tipo.id()) && (g.tamano().compareTo(g.tipo.habitual) <= 0 || Estudio.puede(p, "tamanos"));
     }
 
     private static void retirar(Golem g, Player p) {

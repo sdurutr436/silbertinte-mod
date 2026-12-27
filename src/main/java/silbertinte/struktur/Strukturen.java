@@ -1,5 +1,8 @@
 package silbertinte.struktur;
 
+import silbertinte.buch.Reisebuch.Kategorie;
+import silbertinte.siegel.Kristallstab;
+import silbertinte.Estudio;
 import java.util.Arrays;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -24,7 +27,6 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.registries.RegistryObject;
 import org.jspecify.annotations.Nullable;
-import silbertinte.Entdeckung;
 import silbertinte.Registro;
 import silbertinte.rohre.Rohre;
 
@@ -123,8 +125,8 @@ public final class Strukturen {
 
     private static boolean alClicar(Player p, ItemStack mano, BlockPos pos) {
         if (p.isSpectator() || mano.isEmpty()) return false;
-        if (mano.is(Registro.objeto("kristallstab"))) return usarVara(p, pos);
-        if (mano.is(Registro.objeto("feder")) || mano.is(Registro.objeto("weissfeder")))
+        if (Kristallstab.recargable(mano)) return usarVara(p, pos);
+        if (mano.is(Registro.objeto("feder")) || mano.is(Registro.objeto("plumin")) || mano.is(Registro.objeto("weissfeder")))
             return despertarCon(p, pos, Registro.objeto("tintero"));
         return false;
     }
@@ -197,6 +199,7 @@ public final class Strukturen {
         if (level.isClientSide()) return true;
         if (!p.mayBuild() || !BlockPos.betweenClosedStream(pos.offset(-1, -1, -1), pos.offset(1, 1, 1)).allMatch(q -> level.mayInteract(p, q)))
             return true;
+        if (!Estudio.puede(p, "struktur/" + t.nombre())) return true;
         var inv = p.getInventory();
         int ranura = -1;
         for (int i = 0; i < inv.getContainerSize() && ranura < 0; i++)
@@ -214,7 +217,7 @@ public final class Strukturen {
             if (dano >= frasco.getMaxDamage()) inv.setItem(ranura, new ItemStack(tintero));
             else frasco.setDamageValue(dano);
         }
-        Entdeckung.descubrir(p, "struktur/" + t.nombre());
+        Estudio.practicar(p, t == Typ.MONDKOLBEN ? Kategorie.TINTAS : t == Typ.GLUTSCHLUND ? Kategorie.COBRE : Kategorie.CRISTALES, 20);
         return true;
     }
 
@@ -227,7 +230,7 @@ public final class Strukturen {
         boolean circulo = level.getBlockState(pos).is(Typ.KLANGKREIS.bloque.get());
         if (!cristal && !circulo) return false;
         if (level.isClientSide()) return cristal; // el cliente no sabe si hay origen: decide el servidor
-        if (!level.mayInteract(p, pos)) return true;
+        if (!level.mayInteract(p, pos) || cristal && !Estudio.puede(p, "leitkristall")) return true;
         var datos = p.getPersistentData();
         BlockPos origen = datos.read(ENLACE, BlockPos.CODEC).orElse(null);
         if (origen == null || !(level.getBlockEntity(origen) instanceof LeitkristallEntity fuente)) {
@@ -243,7 +246,7 @@ public final class Strukturen {
             clave = "borrado";
         } else if (LeitkristallEntity.enlazar(level, origen, pos)) {
             clave = "enlazado";
-            Entdeckung.descubrir(p, "leitkristall");
+            Estudio.practicar(p, Kategorie.CRISTALES, 4);
         } else clave = "imposible";
         p.sendOverlayMessage(Component.translatable("silbertinte.leitkristall." + clave));
         return true;

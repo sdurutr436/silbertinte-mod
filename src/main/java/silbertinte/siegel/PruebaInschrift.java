@@ -12,6 +12,8 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.gametest.GameTest;
 import net.minecraftforge.gametest.GameTestNamespace;
 import silbertinte.Inschrift;
+import silbertinte.Entdeckung;
+import silbertinte.Estudio;
 import silbertinte.Registro;
 import silbertinte.Silbertinte;
 
@@ -56,7 +58,12 @@ public final class PruebaInschrift {
         h.assertTrue(Dibujo.quedan(inv.getItem(5)) == 32, "con otra tinta no gasta");
         inv.setItem(5, tinta("silber", 8));
         grabar(h, p, alambique);
+        h.assertBlockPresent(COBRE, POS); // sin estudiarla
+        h.assertTrue(Dibujo.quedan(inv.getItem(5)) == 8, "lo que no se sabe no gasta");
+        Entdeckung.descubrir(p, alambique.entrada());
+        grabar(h, p, alambique);
         h.assertBlockPresent(Registro.bloque("alambique"), POS);
+        h.assertTrue(Estudio.practica(p).get("cobre") == alambique.coste / 2, "practica de cobre");
         h.assertTrue(inv.getItem(5).is(Registro.objeto("tintero")), "agotada, queda el tintero");
         h.getLevel().getServer().getPlayerList().remove(p);
         h.succeed();

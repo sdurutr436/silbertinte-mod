@@ -660,6 +660,11 @@
     },
     {
      "type": "minecraft:item",
+     "name": "silbertinte:lupa",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
      "name": "silbertinte:feder",
      "weight": 3
     },

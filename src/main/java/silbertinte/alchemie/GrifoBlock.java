@@ -1,5 +1,7 @@
 package silbertinte.alchemie;
 
+import silbertinte.buch.Reisebuch.Kategorie;
+import silbertinte.Estudio;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -121,7 +123,10 @@ public class GrifoBlock extends Block implements Anschluss {
             Dekanter.sonar(level, pos, n == Rohre.CUBO ? SoundEvents.BUCKET_FILL : SoundEvents.BOTTLE_FILL);
             Element e = Rohre.tinta(sale);
             if (e == Element.SILBER) Entdeckung.descubrir(player, "silbertinte");
-            if (e != null) Entdeckung.descubrir(player, "element/" + e.getSerializedName());
+            if (e != null) {
+                Entdeckung.descubrir(player, "element/" + e.getSerializedName());
+                Estudio.practicar(player, Kategorie.TINTAS, 2);
+            }
         }
     }
 

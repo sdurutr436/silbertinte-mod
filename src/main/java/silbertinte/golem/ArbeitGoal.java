@@ -1,5 +1,8 @@
 package silbertinte.golem;
 
+import net.minecraft.world.entity.player.Player;
+import silbertinte.buch.Reisebuch.Kategorie;
+import silbertinte.Estudio;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
@@ -70,6 +73,9 @@ final class ArbeitGoal extends Goal {
             Arbeit a = ziel.arbeit();
             int pausa = a.pausa();
             if (!ziel.arbeit().handeln(g, l, ziel)) ziel = null;
+            // el dueno aprende, pero poco a poco
+            if (a != Arbeiten.DEPOSITAR && g.dueno() != null && g.getRandom().nextInt(5) == 0 && l.getPlayerByUUID(g.dueno()) instanceof Player p2)
+                Estudio.practicar(p2, Kategorie.GOLEMS, 1);
             boolean encadena = g.kraft().repite() && !segundo && a != Arbeiten.DEPOSITAR; // 11 ticks: lo justo para que un segundo golpe haga dano
             segundo = encadena;
             if (encadena) proxima = 0;

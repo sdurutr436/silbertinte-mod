@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " CX",
+  " SC",
+  "S  "
+ ],
+ "key": {
+  "X": "silbertinte:kristall_ordnung",
+  "C": "minecraft:copper_ingot",
+  "S": "silbertinte:silberstamm"
+ },
+ "result": {
+  "id": "silbertinte:silberstab",
+  "components": {
+   "silbertinte:element": "ordnung"
+  }
+ }
+}

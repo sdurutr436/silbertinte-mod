@@ -175,7 +175,7 @@ public final class PruebaStruktur {
         Level level = h.getLevel();
         Strukturen.activar(level, h.absolutePos(CENTRO));
         var p = h.makeMockPlayer(GameType.SURVIVAL);
-        ItemStack vara = new ItemStack(Items.IRON_PICKAXE);
+        ItemStack vara = new ItemStack(Registro.objeto("kristallstab"));
         vara.set(Registro.ELEMENTO.get(), Element.FROST);
         p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, vara);
         BlockPos parte = h.absolutePos(new BlockPos(0, 0, 0));
@@ -183,9 +183,9 @@ public final class PruebaStruktur {
             net.minecraft.core.Direction.UP, parte, false);
         level.getBlockState(parte).useItemOn(p.getMainHandItem(), level, p, net.minecraft.world.InteractionHand.MAIN_HAND, golpe);
         var circulo = h.getBlockEntity(CENTRO, KlangkreisEntity.class);
-        h.assertTrue(circulo.getItem(0).is(Items.IRON_PICKAXE) && p.getMainHandItem().isEmpty(), "la varita queda en el circulo");
+        h.assertTrue(circulo.getItem(0).is(Registro.objeto("kristallstab")) && p.getMainHandItem().isEmpty(), "la varita queda en el circulo");
         level.getBlockState(parte).useWithoutItem(level, p, golpe);
-        h.assertTrue(circulo.isEmpty() && p.getInventory().contains(x -> x.is(Items.IRON_PICKAXE)), "se recupera");
+        h.assertTrue(circulo.isEmpty() && p.getInventory().contains(x -> x.is(Registro.objeto("kristallstab"))), "se recupera");
         circulo.setItem(0, vara.isEmpty() ? new ItemStack(Items.IRON_SHOVEL) : vara);
         limpiar(h);
         level.destroyBlock(parte, false);
@@ -207,13 +207,13 @@ public final class PruebaStruktur {
         var p = h.makeMockPlayer(GameType.SURVIVAL);
         h.assertTrue(Strukturen.usarVara(p, h.absolutePos(b)), "origen");
         h.assertTrue(Strukturen.usarVara(p, h.absolutePos(k)), "destino");
-        ItemStack vara = new ItemStack(Items.IRON_PICKAXE);
+        ItemStack vara = new ItemStack(Registro.objeto("kristallstab"));
         vara.set(Registro.ELEMENTO.get(), Element.FEUER);
         vara.setDamageValue(20);
         var circulo = h.getBlockEntity(k, KlangkreisEntity.class);
         h.assertTrue(circulo.canPlaceItem(0, vara), "admite la varita");
-        h.assertTrue(circulo.canPlaceItem(0, new ItemStack(Registro.objeto("kristallstab"))), "y la de la pestana de creativo");
-        h.assertFalse(circulo.canPlaceItem(0, new ItemStack(Items.IRON_PICKAXE)), "sin elemento no");
+        h.assertTrue(circulo.canPlaceItem(0, new ItemStack(Registro.objeto("silberstab"))), "y la vara de plata");
+        h.assertFalse(circulo.canPlaceItem(0, new ItemStack(Registro.objeto("kristallast"))), "la rama tosca no");
         circulo.setItem(0, vara);
         h.succeedWhen(() -> h.assertTrue(circulo.getItem(0).getDamageValue() <= 17, "recarga: " + circulo.getItem(0).getDamageValue()));
     }

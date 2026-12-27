@@ -1,5 +1,7 @@
 package silbertinte.siegel;
 
+import silbertinte.buch.Reisebuch.Kategorie;
+import silbertinte.Estudio;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -17,13 +19,16 @@ import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.EntityHitResult;
 import org.jspecify.annotations.Nullable;
 import silbertinte.Element;
 import silbertinte.Inschrift;
 import silbertinte.alchemie.Grabado;
+import silbertinte.golem.Golem;
+import silbertinte.golem.Trato;
 import silbertinte.Entdeckung;
 import silbertinte.Rand;
 import silbertinte.Registro;
@@ -31,6 +36,7 @@ import silbertinte.Siegel;
 
 public final class Dibujo {
     public static final int MAXIMO = 64; // el recorrido mas largo tiene 57
+    static final int USOS_CARBON = 2;
 
     record Abrir(boolean izquierda, int conocidos, int marcas) {
         void escribir(FriendlyByteBuf b) { b.writeBoolean(izquierda); b.writeVarInt(conocidos); b.writeVarInt(marcas); }
@@ -54,9 +60,9 @@ public final class Dibujo {
         }
     }
 
-    record Inscribir(BlockPos pos, boolean izquierda) {
-        void escribir(FriendlyByteBuf b) { b.writeBlockPos(pos); b.writeBoolean(izquierda); }
-        static Inscribir leer(FriendlyByteBuf b) { return new Inscribir(b.readBlockPos(), b.readBoolean()); }
+    record Inscribir(BlockPos pos, boolean izquierda, int sabidas) { // sabidas: un bit por Inschrift
+        void escribir(FriendlyByteBuf b) { b.writeBlockPos(pos); b.writeBoolean(izquierda); b.writeVarInt(sabidas); }
+        static Inscribir leer(FriendlyByteBuf b) { return new Inscribir(b.readBlockPos(), b.readBoolean(), b.readVarInt()); }
     }
 
     record Grabar(BlockPos pos, Trazo trazo) {
@@ -66,13 +72,19 @@ public final class Dibujo {
 
     static int conocidos(Player p) {
         int r = 0;
-        for (Siegel s : Siegel.values()) if (Entdeckung.conoce(p, s.entrada())) r |= 1 << s.ordinal();
+        for (Siegel s : Siegel.values()) if (Estudio.sabe(p, s.entrada())) r |= 1 << s.ordinal();
+        return r;
+    }
+
+    static int dibujables(Player p, ItemStack pluma) { // en el pecho de un golem se borraria
+        int r = conocidos(p);
+        for (Siegel s : Siegel.values()) if (s.golem && esCarbon(pluma)) r &= ~(1 << s.ordinal());
         return r;
     }
 
     static int marcasConocidas(Player p) { // en creativo, todas
         int r = 0;
-        for (Rand m : Rand.values()) if (p.hasInfiniteMaterials() || Entdeckung.conoce(p, m.entrada())) r |= 1 << m.ordinal();
+        for (Rand m : Rand.values()) if (Estudio.sabe(p, m.entrada())) r |= 1 << m.ordinal();
         return r;
     }
 
@@ -90,6 +102,7 @@ public final class Dibujo {
 
     public static @Nullable Element tinta(ItemStack pila) { // null si no lo es
         if (pila.isEmpty()) return null;
+        if (esCarbon(pila)) return Element.SILBER; // un trazo sin elemento
         for (Element e : Element.values())
             if (pila.is(Registro.objeto("tinta_" + e.getSerializedName()))) return e;
         return null;
@@ -112,24 +125,36 @@ public final class Dibujo {
         ItemStack pila = inv.getItem(ranura);
         if (!pila.isDamageableItem()) return;
         if (pila.getDamageValue() + 1 >= pila.getMaxDamage()) {
-            Item vacio = Registro.objeto("tintero");
-            inv.setItem(ranura, new ItemStack(vacio));
+            inv.setItem(ranura, esCarbon(pila) ? ItemStack.EMPTY : new ItemStack(Registro.objeto("tintero")));
         } else pila.setDamageValue(pila.getDamageValue() + 1);
     }
 
-    public static boolean esPluma(ItemStack s) { return s.is(Registro.objeto("feder")) || s.is(Registro.objeto("weissfeder")); }
+    public static boolean esPluma(ItemStack s) { return s.is(Registro.objeto("feder")) || s.is(Registro.objeto("plumin")) || s.is(Registro.objeto("weissfeder")); }
+
+    public static boolean esCarbon(ItemStack s) { return s.is(Registro.objeto("carboncillo")); } // el carboncillo hace de pluma y tinta, solo en papel
+
+    public static int gasto(ItemStack pluma, int trazos) { // la pluma de cobre, la mitad; la blanca, nada
+        return pluma.is(Registro.objeto("weissfeder")) ? 0 : pluma.is(Registro.objeto("plumin")) ? (trazos + 1) / 2 : trazos;
+    }
 
     public static int ranuraPapel(Inventory inv) {
         for (int i = 0; i < inv.getContainerSize(); i++) if (inv.getItem(i).is(Items.PAPER)) return i;
         return -1;
     }
 
+    private static @Nullable Golem delante(ServerPlayer p) { // con el pergamino abierto no se puede girar la vista
+        return ProjectileUtil.getHitResultOnViewVector(p, e -> e instanceof Golem, p.entityInteractionRange()) instanceof EntityHitResult r ? (Golem) r.getEntity() : null;
+    }
+
     static void recibir(ServerPlayer p, Trazo m) {
         Inventory inv = p.getInventory();
         InteractionHand mano = m.izquierda() ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
-        if (p.isSpectator() || !esPluma(p.getItemInHand(mano))) return;
+        ItemStack pluma = p.getItemInHand(mano);
+        boolean carbon = esCarbon(pluma);
+        if (p.isSpectator() || !esPluma(pluma) && !carbon) return;
         if (m.ranura() < 0 || m.ranura() >= inv.getContainerSize()) return;
-        Element elemento = tinta(inv.getItem(m.ranura()));
+        ItemStack frasco = inv.getItem(m.ranura());
+        Element elemento = carbon ? frasco == pluma ? Element.SILBER : null : esCarbon(frasco) ? null : tinta(frasco);
         if (elemento == null) {
             p.sendOverlayMessage(Component.translatable("silbertinte.siegel.sin_tinta"));
             return;
@@ -140,24 +165,30 @@ public final class Dibujo {
             return;
         }
         List<Rand> marcas = marcas(m.marcas()); // no se fia del cliente
-        if ((m.marcas() & ~marcasConocidas(p)) != 0 || !Rand.valido(marcas)) {
+        if ((m.marcas() & ~marcasConocidas(p)) != 0 || !Rand.valido(marcas) || carbon && !marcas.isEmpty()) {
             p.sendOverlayMessage(Component.translatable("silbertinte.siegel.marcas_mal"));
             return;
         }
-        boolean sinFin = p.hasInfiniteMaterials() || p.getItemInHand(mano).is(Registro.objeto("weissfeder"));
-        if (!sinFin && quedan(inv.getItem(m.ranura())) < 1 + marcas.size()) {
+        int gasto = p.hasInfiniteMaterials() ? 0 : gasto(pluma, 1 + marcas.size());
+        if (quedan(frasco) < gasto) {
             p.sendOverlayMessage(Component.translatable("silbertinte.siegel.poca_tinta"));
             return;
         }
         Siegel sello = Siegel.deTrazo(m.puntos());
-        boolean conocido = sello != null && Entdeckung.conoce(p, sello.entrada());
+        boolean conocido = sello != null && (dibujables(p, pluma) & 1 << sello.ordinal()) != 0;
         ItemStack sale = resultado(sello, elemento, conocido, marcas);
-        if (!p.hasInfiniteMaterials()) {
-            inv.getItem(papel).shrink(1);
-            for (int i = 0; !sinFin && i <= marcas.size(); i++) gastarTinta(inv, m.ranura());
-        }
+        if (carbon && conocido) sale.setDamageValue(SiegelPapier.USOS - USOS_CARBON);
+        if (!p.hasInfiniteMaterials()) inv.getItem(papel).shrink(1);
+        for (int i = 0; i < gasto; i++) gastarTinta(inv, m.ranura());
         if (!conocido) Entdeckung.descubrir(p, "klecks");
-        inv.placeItemBackInInventory(sale, Prediction.SERVER_ONLY);
+        if (pluma.is(Registro.objeto("plumin"))) Entdeckung.descubrir(p, "plumin");
+        Estudio.practicar(p, Kategorie.SELLOS, (conocido ? 2 : 1) + marcas.size()); // de los borrones tambien se aprende
+        Golem golem = conocido && sello.golem ? delante(p) : null;
+        if (golem == null || !Trato.poner(golem, p, sale)) {
+            // si el golem lo rechaza, ya ha dicho por que
+            if (conocido && golem == null) p.sendOverlayMessage(Component.translatable("silbertinte.siegel.guardado", sale.getHoverName()));
+            inv.placeItemBackInInventory(sale, Prediction.SERVER_ONLY);
+        }
         ServerLevel nivel = p.level();
         nivel.playSound(null, p.blockPosition(), conocido ? SoundEvents.VILLAGER_WORK_CARTOGRAPHER : SoundEvents.SLIME_SQUISH_SMALL,
             SoundSource.PLAYERS, 1, 1);
@@ -172,26 +203,26 @@ public final class Dibujo {
         if (p.isSpectator() || !p.mayBuild() || !esPluma(pluma) || !p.isWithinBlockInteractionRange(pos, 1) || !nivel.mayInteract(p, pos)) return;
         BlockState estado = nivel.getBlockState(pos);
         if (ranura < 0 || ranura >= inv.getContainerSize() || Inschrift.para(estado).isEmpty()) return;
-        Element tinta = tinta(inv.getItem(ranura));
+        Element tinta = esCarbon(inv.getItem(ranura)) ? null : tinta(inv.getItem(ranura));
         if (tinta == null) {
             p.sendOverlayMessage(Component.translatable("silbertinte.siegel.sin_tinta"));
             return;
         }
-        boolean sinFin = p.hasInfiniteMaterials() || pluma.is(Registro.objeto("weissfeder"));
         Inschrift i = Inschrift.deTrazo(estado, m.trazo().puntos());
+        int gasto = p.hasInfiniteMaterials() ? 0 : gasto(pluma, i == null ? 1 : i.coste);
         if (i == null) { // borron: el bloque no cambia y la tinta se pierde
-            if (!sinFin) gastarTinta(inv, ranura);
+            for (int n = 0; n < gasto; n++) gastarTinta(inv, ranura);
             nivel.playSound(null, pos, SoundEvents.SLIME_SQUISH_SMALL, SoundSource.PLAYERS, 1, 1);
             p.sendOverlayMessage(Component.translatable("silbertinte.inscripcion.borron"));
-        } else if (tinta != i.tinta) p.sendOverlayMessage(Component.translatable("silbertinte.inscripcion.otra_tinta", i.nombre(), i.tinta.nombre()));
-        else if (!sinFin && quedan(inv.getItem(ranura)) < i.coste) p.sendOverlayMessage(Component.translatable("silbertinte.inscripcion.poca_tinta", i.coste));
+        } else if (!Estudio.puede(p, i.entrada())) return;
+        else if (tinta != i.tinta) p.sendOverlayMessage(Component.translatable("silbertinte.inscripcion.otra_tinta", i.nombre(), i.tinta.nombre()));
+        else if (quedan(inv.getItem(ranura)) < gasto) p.sendOverlayMessage(Component.translatable("silbertinte.inscripcion.poca_tinta", gasto));
         else if (!Grabado.hacer(nivel, pos, i, p)) p.sendOverlayMessage(Component.translatable("silbertinte.inscripcion.sin_hornillo"));
         else {
-            for (int n = 0; !sinFin && n < i.coste; n++) gastarTinta(inv, ranura);
+            for (int n = 0; n < gasto; n++) gastarTinta(inv, ranura);
             nivel.sendParticles(new DustParticleOptions(tinta.color, 1.2F), pos.getX() + .5, pos.getY() + .5, pos.getZ() + .5, 40, .4, .4, .4, 0);
             nivel.playSound(null, pos, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 1, 1.2F);
-            Entdeckung.descubrir(p, "inscripcion");
-            Entdeckung.descubrir(p, i.entrada());
+            Estudio.practicar(p, Kategorie.COBRE, i.coste / 2);
         }
     }
 

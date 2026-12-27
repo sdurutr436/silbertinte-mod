@@ -145,7 +145,70 @@ for nombre, hexa in ELEMENTOS.items():
     ], {"k": K, "4": t[4], "3": t[3], "2": t[2], "1": t[1], "g": (226, 186, 92), "m": (196, 208, 228), "w": (118, 128, 160)})
     textura(f"item/kristallstab_{nombre}", img)
     escribir(f"assets/{ID}/models/item/kristallstab_{nombre}.json", {"parent": "minecraft:item/handheld", "textures": {"layer0": f"{ID}:item/kristallstab_{nombre}"}})
-por_componente("kristallstab", "kristallstab_feuer")
+    textura(f"item/kristallast_{nombre}", dibujo([
+        "................",
+        "...........kk...",
+        "..........k32k..",
+        ".........kc321k.",
+        ".........kcc1k..",
+        "........kbkck...",
+        ".......kBbk.....",
+        ".......kbk......",
+        "......kBk.......",
+        ".....kbbk.......",
+        "....kBbk........",
+        "....kbk.........",
+        "...kBk..........",
+        "..kbbk..........",
+        "..kkk...........",
+        "................",
+    ], {"k": (58, 40, 26), "3": t[3], "2": t[2], "1": t[1], "b": (120, 86, 52), "B": (152, 112, 70), "c": (226, 220, 204)}))
+    textura(f"item/silberstab_{nombre}", dibujo([
+        "............k...",
+        "..........kk4k..",
+        ".........o4433k.",
+        "........oC4332k.",
+        "........oC3321ko",
+        "........oCC21CCo",
+        ".......kwoCCCoo.",
+        "......kWwkooo...",
+        ".....kWwk.......",
+        "....oCCo........",
+        "....kWwk........",
+        "...kWwk.........",
+        "..kWwk..........",
+        ".oCCo...........",
+        ".oCo............",
+        "..o.............",
+    ], {"k": K, "4": t[4], "3": t[3], "2": t[2], "1": t[1], "w": (168, 184, 204), "W": (224, 234, 244), "C": (212, 132, 78), "o": (96, 54, 34)}))
+    for n in ("kristallast", "silberstab"):
+        escribir(f"assets/{ID}/models/item/{n}_{nombre}.json", {"parent": "minecraft:item/handheld", "textures": {"layer0": f"{ID}:item/{n}_{nombre}"}})
+for n in ("kristallstab", "kristallast", "silberstab"):
+    por_componente(n, f"{n}_feuer")
+
+# Herramientas toscas y pluma de cobre
+textura("item/carboncillo", dibujo([
+    "................", "................", "...........kk...", "..........kcck..", ".........kcCck..", "........kcCck...",
+    ".......wwCck....", "......wWwwk.....", ".....wWwbk......", "....kbwBk.......", "...kbBbk........", "..kcbbk.........",
+    "..kcck..........", ".kdkk...........", ".dk.............", "................"],
+    {"k": (26, 24, 32), "c": (52, 50, 60), "C": (84, 82, 96), "w": (196, 176, 140), "W": (232, 216, 184), "b": (150, 128, 96), "B": (186, 162, 124), "d": (38, 36, 44)}))
+modelo_objeto("carboncillo", "minecraft:item/handheld")
+pluma = Image.open(RES / f"assets/{ID}/textures/item/feder.png").convert("RGBA")
+for y in range(16):
+    for x in range(16):
+        r_, g_, b_, a_ = pluma.getpixel((x, y))
+        if a_:
+            luz = (r_ + g_ + b_) / 765
+            punta = x < 6 and y > 9
+            pluma.putpixel((x, y), mezcla((70, 34, 20), (246, 178, 122), luz) + (a_,) if punta else mezcla((24, 34, 74), (176, 206, 246), luz) + (a_,))
+textura("item/plumin", pluma)
+modelo_objeto("plumin", "minecraft:item/handheld")
+textura("item/lupa", dibujo([
+    "................", "...ooooo........", "..oCCCCCo.......", ".oCaaaaaCo......", ".oCaWWaaCo......", ".oCaWaaaCo......", ".oCaaaaaCo......",
+    ".oCaaaawCo......", "..oCCCCCo.......", "...ooooCCo......", ".......okkk.....", "........kbbk....", ".........kbbk...", "..........kbbk..",
+    "...........kkk..", "................"],
+    {"o": (96, 54, 34), "C": (212, 132, 78), "a": (178, 220, 236, 130), "W": (255, 255, 255, 210), "w": (225, 245, 250, 170), "k": (58, 40, 26), "b": (138, 98, 60)}))
+modelo_objeto("lupa", "minecraft:item/handheld")
 
 # Huella
 variantes = {}
@@ -202,10 +265,35 @@ for e in PRIMARIOS:
         "key": {"X": f"{ID}:splitter_{e}", "N": "minecraft:gold_ingot", "S": "minecraft:stick"},
         "result": {"id": f"{ID}:kristallstab", "components": {f"{ID}:element": e}}})
 
+    escribir(f"data/{ID}/recipe/kristallast_{e}.json", {"type": "minecraft:crafting_shaped", "pattern": [" X", "SC"],
+        "key": {"X": f"{ID}:splitter_{e}", "C": "minecraft:string", "S": "minecraft:stick"},
+        "result": {"id": f"{ID}:kristallast", "components": {f"{ID}:element": e}}})
+    escribir(f"data/{ID}/recipe/silberstab_{e}.json", {"type": "minecraft:crafting_shaped", "pattern": [" CX", " SC", "S  "],
+        "key": {"X": f"{ID}:kristall_{e}", "C": "minecraft:copper_ingot", "S": f"{ID}:silberstamm"},
+        "result": {"id": f"{ID}:silberstab", "components": {f"{ID}:element": e}}})
+for n, patron, clave in (("lupa", [" C", "GC", "S "], {"C": "minecraft:copper_ingot", "G": "minecraft:glass_pane", "S": "minecraft:stick"}),
+                         ("plumin", [" F", "CA"], {"F": f"{ID}:feder", "C": "minecraft:copper_ingot", "A": "minecraft:amethyst_shard"})):
+    escribir(f"data/{ID}/recipe/{n}.json", {"type": "minecraft:crafting_shaped", "pattern": patron, "key": clave, "result": {"id": f"{ID}:{n}"}})
+escribir(f"data/{ID}/recipe/carboncillo.json", {"type": "minecraft:crafting_shapeless", "ingredients": [["minecraft:charcoal", "minecraft:coal"], "minecraft:stick"],
+    "result": {"id": f"{ID}:carboncillo"}})
+
 # Textos
 textos = {
+    "item.silbertinte.carboncillo": ("Carboncillo", "Charcoal Stick"),
+    "item.silbertinte.plumin": ("Pluma de cobre", "Copper-Nib Quill"),
+    "item.silbertinte.lupa": ("Lupa", "Magnifier"),
+    "item.silbertinte.kristallast": ("Rama con esquirla", "Shard Twig"),
+    "item.silbertinte.kristallast.de": ("Rama de %s", "%s Twig"),
+    "item.silbertinte.silberstab": ("Vara de plata", "Silver Staff"),
+    "item.silbertinte.silberstab.de": ("Vara de %s", "%s Staff"),
+    "silbertinte.siegel.varita_marcas": ("Esta varita solo admite %s marcas", "This wand only takes %s marks"),
+    "silbertinte.estudio.falta": ("%s: antes hay que estudiarlo en el cuaderno", "%s: study it in the notebook first"),
+    "silbertinte.estudio.nuevo": ("Ya puedes estudiar algo nuevo en el cuaderno", "You can study something new in the notebook"),
+    "silbertinte.estudio.repasa": ("Ya sabías todos los sellos: +%s apuntes", "You knew every sigil already: +%s notes"),
+    "silbertinte.lupa.nuevo": ("%s: +%s apuntes", "%s: +%s notes"),
+    "silbertinte.lupa.visto": ("%s: ya está en tus apuntes", "%s: already in your notes"),
     "item.silbertinte.feder": ("Pluma", "Quill"),
-    "item.silbertinte.feder.ayuda": ("Al aire dibuja sellos; sobre un bloque de cobre, lo inscribe", "In the air it draws sigils; on a copper block, it inscribes it"),
+    "item.silbertinte.feder.ayuda": ("Al aire dibuja sellos; ante un gólem, se lo pone; sobre un bloque de cobre, lo inscribe", "In the air it draws sigils; facing a golem, it puts it on; on a copper block, it inscribes it"),
     "item.silbertinte.siegelpapier": ("Papel de sello", "Sigil paper"),
     "item.silbertinte.siegelpapier.dibujado": ("Sello %s de %s", "%s sigil of %s"),
     "item.silbertinte.klecks": ("Papel emborronado", "Blotted Paper"),
@@ -215,6 +303,7 @@ textos = {
     "item.silbertinte.kristallstab.de": ("Varita de %s", "%s Wand"),
     "block.silbertinte.spur": ("Huella", "Trace"),
     "silbertinte.siegel.sin_tinta": ("No tienes ningún tintero con tinta", "You have no inked inkwell"),
+    "silbertinte.siegel.guardado": ("%s guardado en el inventario: cógelo en la mano para usarlo", "%s stored in your inventory: hold it to use it"),
     "silbertinte.siegel.sin_papel": ("Necesitas papel", "You need paper"),
     "silbertinte.siegel.sello_sabido": ("Ya conoces ese sello", "You already know that sigil"),
     "silbertinte.siegel.sin_hechizos": ("Aún no conoces ningún sello de hechizo", "You know no spell sigil yet"),

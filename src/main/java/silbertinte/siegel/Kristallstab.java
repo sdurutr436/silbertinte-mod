@@ -1,5 +1,7 @@
 package silbertinte.siegel;
 
+import silbertinte.buch.Reisebuch.Kategorie;
+import silbertinte.Estudio;
 import java.util.function.Consumer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -21,14 +23,24 @@ import silbertinte.Entdeckung;
 import silbertinte.Registro;
 import silbertinte.Siegel;
 
-final class Kristallstab extends Item {
-    static final int CARGA = 64;
+public final class Kristallstab extends Item {
+    static final int RAMA = 12, CARGA = 64, VARA = 160; // la rama no se recarga y se parte
+    private final int marcas; // -1 en la rama
 
-    Kristallstab(Properties p) { super(p); }
+    Kristallstab(Properties p, int marcas) {
+        super(p);
+        this.marcas = marcas;
+    }
+
+    public static boolean recargable(ItemStack s) { return s.getItem() instanceof Kristallstab k && k.marcas >= 0; }
+
+    private String id() { return marcas < 0 ? "kristallast" : marcas > 1 ? "silberstab" : "kristallstab"; }
+
+    static int tope(ItemStack pila) { return pila.getMaxDamage() - 1; } // uno de mas: vacia no se rompe
 
     static Element elemento(ItemStack pila) { return pila.getOrDefault(Registro.ELEMENTO.get(), Element.FEUER); }
 
-    static int carga(ItemStack pila) { return CARGA - pila.getDamageValue(); }
+    static int carga(ItemStack pila) { return tope(pila) - pila.getDamageValue(); }
 
     static int coste(Siegel s) {
         return switch (s) {
@@ -50,12 +62,12 @@ final class Kristallstab extends Item {
 
     static @Nullable Siegel elegido(Player p, ItemStack pila) {
         Siegel s = pila.get(Registro.SIEGEL.get());
-        return s != null && !s.golem && Entdeckung.conoce(p, s.entrada()) ? s : siguiente(Dibujo.conocidos(p), null);
+        return s != null && !s.golem && Estudio.sabe(p, s.entrada()) ? s : siguiente(Dibujo.conocidos(p), null);
     }
 
     @Override
     public Component getName(ItemStack pila) {
-        return Component.translatable("item.silbertinte.kristallstab.de", elemento(pila).nombre());
+        return Component.translatable("item.silbertinte." + id() + ".de", elemento(pila).nombre());
     }
 
     @Override
@@ -63,7 +75,8 @@ final class Kristallstab extends Item {
     public void appendHoverText(ItemStack pila, TooltipContext c, TooltipDisplay d, Consumer<Component> lineas, TooltipFlag f) {
         Siegel s = pila.get(Registro.SIEGEL.get());
         if (s != null) lineas.accept(s.nombre());
-        lineas.accept(Component.translatable("silbertinte.siegel.carga", carga(pila), CARGA));
+        lineas.accept(Component.translatable("silbertinte.siegel.carga", carga(pila), tope(pila)));
+        SiegelPapier.marcas(pila).forEach(r -> lineas.accept(r.nombre()));
     }
 
     private static boolean esRepetidor(Level level, net.minecraft.core.BlockPos pos) {
@@ -81,6 +94,9 @@ final class Kristallstab extends Item {
         if (esRepetidor(level, mira.getBlockPos())) return InteractionResult.PASS;
         if (!(level instanceof ServerLevel sl)) return InteractionResult.SUCCESS;
         ItemStack pila = p.getItemInHand(hand);
+        if (marcas >= 0 && !Estudio.puede(p, id())) return InteractionResult.FAIL;
+        if (p.isShiftKeyDown() && marcar(p, pila, p.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND)))
+            return InteractionResult.SUCCESS;
         if (p.isShiftKeyDown()) {
             Siegel s = siguiente(Dibujo.conocidos(p), pila.get(Registro.SIEGEL.get()));
             if (s == null) p.sendOverlayMessage(Component.translatable("silbertinte.siegel.sin_hechizos"));
@@ -109,7 +125,26 @@ final class Kristallstab extends Item {
         if (!Zauber.lanzar(level, p, s, elemento(pila), marcas)) return false;
         if (!p.hasInfiniteMaterials()) pila.setDamageValue(pila.getDamageValue() + coste(s));
         p.getCooldowns().addCooldown(pila, Math.round(15 * silbertinte.Rand.Kraft.de(marcas).espera()));
-        Entdeckung.descubrir(p, "kristallstab");
+        Estudio.practicar(p, Kategorie.CRISTALES, 1);
+        if (((Kristallstab) pila.getItem()).marcas < 0) {
+            Entdeckung.descubrir(p, "kristallast");
+            if (carga(pila) <= 0) { // la rama se parte
+                pila.shrink(1);
+                level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 1, 1);
+            }
+        }
+        return true;
+    }
+
+    private boolean marcar(Player p, ItemStack pila, ItemStack papel) {
+        var nuevas = SiegelPapier.marcas(papel);
+        if (nuevas.isEmpty() || !papel.is(Registro.objeto("siegelpapier"))) return false;
+        if (nuevas.size() > marcas) p.sendOverlayMessage(Component.translatable("silbertinte.siegel.varita_marcas", Math.max(0, marcas)));
+        else {
+            pila.set(Registro.RAND.get(), nuevas);
+            papel.consume(1, p);
+            p.level().playSound(null, p.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 1, 1.5F);
+        }
         return true;
     }
 }

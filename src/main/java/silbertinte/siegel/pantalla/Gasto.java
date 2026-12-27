@@ -13,9 +13,9 @@ public record Gasto(Zona hoja, Font font, Guias guias, Marcas marcas, Tintas tin
     public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float parcial) {
         Inschrift pide = guias.inscripcion();
         if (!papel && pide == null) return;
-        int trazos = pide != null ? pide.coste : 1 + marcas.puestas().size();
+        int trazos = tintas.gasto(pide != null ? pide.coste : 1 + marcas.puestas().size());
         boolean falta = !Minecraft.getInstance().player.hasInfiniteMaterials() && !tintas.alcanza(trazos)
-            || pide != null && tintas.elemento() != pide.tinta;
+            || pide != null && (tintas.elemento() != pide.tinta || !guias.elegida().sabida());
         g.text(font, Component.translatable("silbertinte.siegel.pantalla.tinta", cuanto(trazos, pide)), hoja.x() + 12, hoja.y() + 165,
             falta ? Pergamino.AVISO : Pergamino.TINTA, false);
     }

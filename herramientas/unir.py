@@ -28,7 +28,10 @@ n = 0
 for p in (RES / f"data/{ID}/test_instance").glob("*.json"):  # las que ya no existen
     p.unlink()
 for p in (RAIZ / "src/main/java").rglob("Prueba*.java"):
-    for args, metodo in re.findall(r"@GameTest(?:\(([^)]*)\))?\s+public static void (\w+)\(", p.read_text(encoding="utf-8")):
+    codigo = p.read_text(encoding="utf-8")
+    halladas = re.findall(r"@GameTest(?:\(([^)]*)\))?\s+public static void (\w+)\(", codigo)
+    assert len(halladas) == len(re.findall(r"^\s*@GameTest\b", codigo, re.M)), f"{p.name}: @GameTest ha de ir justo antes del metodo"
+    for args, metodo in halladas:
         a = dict(re.findall(r'(\w+)\s*=\s*"?([^",]+)"?', args or ""))
         nombre = p.stem.lower() + re.sub(r"([A-Z])", lambda m: "_" + m[1].lower(), metodo)
         escribir(f"data/{ID}/test_instance/{nombre}.json", {"type": "minecraft:function", "function": f"{ID}:{nombre}",

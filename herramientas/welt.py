@@ -307,7 +307,7 @@ if COMPLETO:
         {"rolls": 1, "entries": [obj(i("siegelseite"), 1, comp={i("rand"): [r]}) for r in RANDZEICHEN]},
         {"rolls": 1, "condition": {"type": "minecraft:random_chance", "chance": .6}, "entries": [obj(i("alltagsseite"), 1, comp={i("alltag"): a}) for a in ALLTAG]},
         {"rolls": 2, "entries": [obj(i(f"splitter_{e}"), 1, 1, 3) for e in PRIMARIOS]},
-        {"rolls": 1, "entries": [obj(i("tintero"), 4), obj(i("feder"), 3), obj(i("reisebuch"), 3)]}]
+        {"rolls": 1, "entries": [obj(i("tintero"), 4), obj(i("lupa"), 3), obj(i("feder"), 3), obj(i("reisebuch"), 3)]}]
 escribir(f"data/{ID}/loot_table/chests/atelier.json", {"type": "minecraft:chest", "pools": reservas})
 
 # Textos y etiquetas

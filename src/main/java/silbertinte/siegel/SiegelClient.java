@@ -10,6 +10,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
 import org.jspecify.annotations.Nullable;
 import silbertinte.Netz;
 import silbertinte.pantalla.Pieza;
@@ -33,7 +34,7 @@ final class SiegelClient extends Screen {
     private final Guias guias;
     private final Marcas marcas;
     private final Trazado trazado = new Trazado();
-    private final Tintas tintas = new Tintas();
+    private final Tintas tintas;
     private Rejilla rejilla;
     private List<Pieza> piezas = List.of(); // de abajo arriba
 
@@ -43,7 +44,7 @@ final class SiegelClient extends Screen {
     }
 
     static void abrir(Dibujo.Inscribir m) {
-        List<Guia> caben = Guia.deInscripciones(Minecraft.getInstance().level.getBlockState(m.pos()));
+        List<Guia> caben = Guia.deInscripciones(Minecraft.getInstance().level.getBlockState(m.pos()), m.sabidas());
         if (caben.isEmpty()) return;
         SiegelClient p = new SiegelClient(new Dibujo.Abrir(m.izquierda(), 0, 0), m.pos(), "silbertinte.inscripcion.titulo", caben);
         p.seguir(0);
@@ -56,6 +57,7 @@ final class SiegelClient extends Screen {
         this.bloque = bloque;
         this.guias = new Guias(guias);
         this.marcas = new Marcas(datos.marcas());
+        this.tintas = new Tintas(datos.izquierda() ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
     }
 
     private void seguir(int guia) {

@@ -13,7 +13,6 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
-import silbertinte.Entdeckung;
 import silbertinte.Registro;
 
 public class GolemItem extends Item {
@@ -54,10 +53,7 @@ public class GolemItem extends Item {
         g.setYHeadRot(giro);
         g.setYBodyRot(giro);
         if (!l.noCollision(g)) return InteractionResult.FAIL;
-        if (c.getPlayer() != null) {
-            g.setDueno(c.getPlayer());
-            Entdeckung.descubrir(c.getPlayer(), "golem/" + g.tipo.id());
-        }
+        if (c.getPlayer() != null) g.setDueno(c.getPlayer());
         l.addFreshEntity(g);
         l.playSound(null, p, SoundEvents.DECORATED_POT_PLACE, SoundSource.BLOCKS, 1, g.coloso() ? .5F : 1);
         c.getItemInHand().consume(1, c.getPlayer());

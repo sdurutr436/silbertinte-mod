@@ -1,5 +1,9 @@
 package silbertinte.alchemie;
 
+import silbertinte.buch.Reisebuch.Kategorie;
+import net.minecraftforge.event.brewing.PlayerBrewedPotionEvent;
+import silbertinte.Entdeckung;
+import silbertinte.Estudio;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -51,6 +55,11 @@ public final class Alchemie {
             Registro.objeto("splitter_" + e.getSerializedName(), Item::new);
 
         ItemTooltipEvent.BUS.addListener(Alchemie::ayuda);
+        PlayerBrewedPotionEvent.BUS.addListener(e -> {
+            boolean plata = e.getStack().is(Registro.objeto("tinta_silber"));
+            if (plata) Entdeckung.descubrir(e.getEntity(), "silbertinte");
+            if (plata || e.getStack().is(Registro.objeto("tinta_comun"))) Estudio.practicar(e.getEntity(), Kategorie.TINTAS, plata ? 3 : 1);
+        });
         Registro.pruebas(PruebaAlchemie.class);
         Registro.pruebas(PruebaCobre.class);
     }

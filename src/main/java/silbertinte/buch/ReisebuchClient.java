@@ -3,6 +3,7 @@ package silbertinte.buch;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -10,6 +11,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
+import silbertinte.Netz;
 import silbertinte.buch.Reisebuch.Eintrag;
 import silbertinte.buch.Reisebuch.Kategorie;
 import silbertinte.buch.pantalla.Colores;
@@ -20,25 +22,29 @@ import silbertinte.buch.pantalla.Indice;
 import silbertinte.buch.pantalla.Lectura;
 import silbertinte.buch.pantalla.Paginas;
 import silbertinte.buch.pantalla.Pestanas;
+import silbertinte.buch.pantalla.Precio;
+import silbertinte.buch.pantalla.Progreso;
 import silbertinte.buch.pantalla.Tapas;
 import silbertinte.pantalla.BotonGlifo;
 import silbertinte.pantalla.Pieza;
 import silbertinte.pantalla.Zona;
 
 final class ReisebuchClient extends Screen {
-    private final Set<String> conocidas;
+    private final Progreso progreso;
     private final Lectura lectura = new Lectura();
     private final Paginas paginas = new Paginas();
     private Zona libro;
+    private Button estudiar;
     private List<Pieza> piezas = List.of(); // de abajo arriba
 
-    private ReisebuchClient(List<String> descubiertas) {
+    private ReisebuchClient(Progreso progreso) {
         super(Component.translatable("item.silbertinte.reisebuch"));
-        conocidas = Set.copyOf(descubiertas);
+        this.progreso = progreso;
     }
 
-    static void abrir(List<String> descubiertas) {
-        Minecraft.getInstance().gui.setScreen(new ReisebuchClient(descubiertas));
+    static void abrir(Reisebuch.Libro m) {
+        Minecraft mc = Minecraft.getInstance();
+        mc.gui.setScreen(new ReisebuchClient(new Progreso(Set.copyOf(m.descubiertas()), m.practica(), mc.player.hasInfiniteMaterials())));
     }
 
     @Override
@@ -48,16 +54,19 @@ final class ReisebuchClient extends Screen {
     protected void init() {
         int ancho = Math.min(width - 2 * (Pestanas.LADO + Pestanas.HUECO), 400), alto = Math.min(height - 16, 240);
         libro = new Zona((width - ancho) / 2, (height - alto) / 2, ancho, alto);
+        estudiar = Button.builder(Component.empty(), b -> Netz.alServidor(new Reisebuch.Estudiar(lectura.entrada().id())))
+            .bounds(libro.medio() + 10, libro.abajo() - 36, libro.ancho() / 2 - 20, 16).build();
         lectura.caben(Indice.filas(libro));
         elegir(lectura.elegida());
         piezas = List.of(
             new Pestanas(libro, font, lectura, this::cambiar),
             new Tapas(libro),
-            new Indice(libro, font, lectura, conocidas, this::tocar),
-            new Contador(libro, font, conocidas),
+            new Indice(libro, font, lectura, progreso, this::tocar),
+            new Contador(libro, font, lectura, progreso),
             new Hoja(libro, font, paginas));
         piezas.forEach(this::addRenderableOnly);
         flechas();
+        addRenderableWidget(estudiar);
     }
 
     private void flechas() {
@@ -71,7 +80,11 @@ final class ReisebuchClient extends Screen {
     private void elegir(int n) {
         lectura.elegir(n);
         Eintrag e = lectura.entrada();
-        paginas.abrir(new Contenido(font, libro.ancho() / 2 - 20).de(e, conocidas.contains(e.id())), libro.alto() - 36);
+        paginas.abrir(new Contenido(font, libro.ancho() / 2 - 20, progreso).de(e), libro.alto() - 36);
+        estudiar.visible = progreso.estudiable(e);
+        if (!estudiar.visible) return;
+        estudiar.active = progreso.alcanza(e);
+        estudiar.setMessage(new Precio(progreso, e).rotulo());
     }
 
     private void tocar(int n) {

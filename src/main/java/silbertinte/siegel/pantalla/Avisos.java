@@ -15,7 +15,7 @@ public record Avisos(Zona hoja, Font font, Guias guias, Trazado trazado, Tintas 
         if (sinTinta) escribir(g, Component.translatable("silbertinte.siegel.sin_tinta"), 181, Pergamino.AVISO);
         Component nombre = guias.nombreDe(trazado.todas());
         if (papel && !sinTinta && faltaPapel()) escribir(g, Component.translatable("silbertinte.siegel.sin_papel"), 165, Pergamino.AVISO);
-        else if (nombre != null) escribir(g, nombre.copy().withColor(0x4A3420), 165, Pergamino.TINTA);
+        else if (nombre != null) escribir(g, nombre.copy().withColor(0x4A3420), papel ? 165 : 149, Pergamino.TINTA);
     }
 
     private static boolean faltaPapel() {

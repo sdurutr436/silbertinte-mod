@@ -59,6 +59,39 @@ public final class PruebaSiegel {
         h.succeed();
     }
 
+    @SuppressWarnings("removal")
+    @GameTest
+    public static void anteUnGolem(GameTestHelper h) {
+        var p = h.makeMockServerPlayerInLevel();
+        try {
+            p.setGameMode(GameType.CREATIVE);
+            for (int i = 0; i < 9; i++) p.getInventory().setItem(i, new ItemStack(Items.STONE));
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Registro.objeto("feder")));
+            p.getInventory().setItem(1, new ItemStack(Registro.objeto("tinta_wind")));
+            Vec3 v = h.absoluteVec(new Vec3(1.5, 1, .5));
+            p.snapTo(v.x, v.y, v.z, 0, 0);
+            var trazo = new Dibujo.Trazo(Siegel.TRAEGER.trazo, 1, false, 0);
+            Dibujo.recibir(p, trazo);
+            h.assertTrue(p.getInventory().getItem(9).get(Registro.SIEGEL.get()) == Siegel.TRAEGER, "sin golem, a la mochila");
+            p.getInventory().setItem(9, ItemStack.EMPTY);
+            var g = silbertinte.golem.Golems.entidad(silbertinte.golem.Tipo.LEHMLING).create(h.getLevel(), net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+            g.snapTo(v.x, v.y, v.z + 2, 180, 0);
+            h.getLevel().addFreshEntity(g);
+            Dibujo.recibir(p, trazo);
+            h.assertTrue(g.siegel() == Siegel.TRAEGER && g.element() == Element.WIND, "ante el golem, se le pone");
+            h.assertTrue(p.getInventory().getItem(9).isEmpty(), "y no sobra papel");
+            Player otro = h.makeMockPlayer(GameType.SURVIVAL);
+            otro.setUUID(java.util.UUID.randomUUID());
+            g.apagar();
+            g.setDueno(otro);
+            Dibujo.recibir(p, trazo);
+            h.assertTrue(g.siegel() == null && !p.getInventory().getItem(9).isEmpty(), "el de otra persona no lo acepta y el papel no se pierde");
+        } finally {
+            h.getLevel().getServer().getPlayerList().remove(p);
+        }
+        h.succeed();
+    }
+
     @GameTest
     public static void mensajeLargo(GameTestHelper h) {
         var b = new FriendlyByteBuf(Unpooled.buffer());
