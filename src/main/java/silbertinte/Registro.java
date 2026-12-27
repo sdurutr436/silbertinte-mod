@@ -13,6 +13,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
@@ -48,6 +49,7 @@ public final class Registro {
     public static final DeferredRegister<MapCodec<? extends StructurePlacement>> COLOCACIONES = DeferredRegister.create(Registries.STRUCTURE_PLACEMENT, Silbertinte.ID);
     public static final DeferredRegister<MapCodec<? extends PlacementModifier>> FILTROS = DeferredRegister.create(Registries.PLACEMENT_MODIFIER_TYPE, Silbertinte.ID);
     public static final DeferredRegister<RecipeSerializer<?>> RECETAS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, Silbertinte.ID);
+    public static final DeferredRegister<SoundEvent> SONIDOS = DeferredRegister.create(Registries.SOUND_EVENT, Silbertinte.ID);
     private static final DeferredRegister<DataComponentType<?>> COMPONENTES = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, Silbertinte.ID);
     private static final DeferredRegister<CreativeModeTab> PESTANAS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Silbertinte.ID);
 
@@ -128,6 +130,7 @@ public final class Registro {
         FILTROS.register(bus);
         COMPONENTES.register(bus);
         RECETAS.register(bus);
+        SONIDOS.register(bus);
         PESTANAS.register(bus);
     }
 

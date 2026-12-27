@@ -1,0 +1,22 @@
+{
+ "golem.barro.arrastre": {
+  "subtitle": "subtitles.silbertinte.golem.barro.arrastre",
+  "sounds": [
+   "silbertinte:golem/barro_arrastre"
+  ]
+ },
+ "golem.barro.tapa": {
+  "subtitle": "subtitles.silbertinte.golem.barro.tapa",
+  "sounds": [
+   "silbertinte:golem/barro_tapa"
+  ]
+ },
+ "golem.barro.paso": {
+  "subtitle": "subtitles.silbertinte.golem.barro.paso",
+  "sounds": [
+   "silbertinte:golem/barro_paso1",
+   "silbertinte:golem/barro_paso2",
+   "silbertinte:golem/barro_paso3"
+  ]
+ }
+}

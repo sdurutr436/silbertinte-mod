@@ -1,0 +1,10 @@
+Sonidos de los gólems de barro, mezclados y afinados con herramientas/sonidos.py.
+
+- roca.flac: "Push Stone Boulder (Yo Frankie!)", Blender Foundation, CC BY 3.0
+  https://opengameart.org/content/push-stone-boulder-yo-frankie
+  https://creativecommons.org/licenses/by/3.0/
+  Cambios: a mono, más grave y mezclado con movido.mp3 en barro_arrastre.ogg.
+- movido.mp3: "Stone, rock or wood moved sound", pauliuw, CC0
+  https://opengameart.org/content/stone-rock-or-wood-moved-sound
+- gravel.ogg, mud02.ogg, stone01.ogg: "Different steps on wood, stone, leaves, gravel and mud", TinyWorlds, CC0
+  https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud
