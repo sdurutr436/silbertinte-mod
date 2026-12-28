@@ -10,7 +10,10 @@ final class Gestos { // al azar y con pausas, mientras espera
     private final Golem golem;
     private int actual = NINGUNO, ultimo = NINGUNO, ticks, pausa;
 
-    Gestos(Golem golem) { this.golem = golem; }
+    Gestos(Golem golem) {
+        this.golem = golem;
+        preparar(); // al cargar varios, que no empiecen a la vez
+    }
 
     int actual() { return actual; }
 

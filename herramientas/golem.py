@@ -67,8 +67,7 @@ def halo():  # luz cuadrada que se apaga hacia fuera, a escalones
     for x in range(16):
         for y in range(16):
             lejos = max(abs(x - 7.5), abs(y - 7.5)) + min(abs(x - 7.5), abs(y - 7.5)) * .35
-            luz = int(max(0, 1 - lejos / 9) * 5 + .5) * 38
-            img.putpixel((x, y), (luz, luz, luz, 255 if luz else 0))
+            img.putpixel((x, y), (255, 255, 255, min(230, int(max(0, 1 - lejos / 9) * 6 + .5) * 60)))
     return img
 
 

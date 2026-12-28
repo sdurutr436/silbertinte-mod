@@ -16,7 +16,7 @@ import silbertinte.Siegel;
 final class GolemBrillo extends RenderLayer<GolemEstado, GolemModelo> { // ojos, juntas y sello
     private static final Identifier SELLOS = GolemRutas.textura("siegel"); // medidas de hoja_sellos() en golem.py
     private static final Identifier HALO = GolemRutas.textura("halo");
-    private static final float ANCHO = 112, ALTO = 48, CELDA = 16, EXTENDIDO = 2.6F;
+    private static final float ANCHO = 112, ALTO = 48, CELDA = 16, EXTENDIDO = 2.6F, DELANTE = .01F;
 
     GolemBrillo(RenderLayerParent<GolemEstado, GolemModelo> padre) { super(padre); }
 
@@ -44,13 +44,14 @@ final class GolemBrillo extends RenderLayer<GolemEstado, GolemModelo> { // ojos,
         float[] q = GolemModelle.sello(getParentModel().cuerpo);
         float r = q[0], celdas = q[1], v = q[2];
         float u = (s.siegel.ordinal() - Siegel.ERNTE.ordinal()) * CELDA;
-        cuadro(pose, nodos, SELLOS, r, u / ANCHO, v / ALTO, (u + celdas) / ANCHO, (v + celdas) / ALTO, color);
-        if (s.pliegue > 0) cuadro(pose, nodos, HALO, r * EXTENDIDO, 0, 0, 1, 1, color(s, s.pliegue)); // en reposo ilumina el pecho entero
+        if (s.pliegue > 0) cuadro(pose, nodos, 1, HALO, r * EXTENDIDO, 0, 0, 1, 1, ARGB.color(Math.round(255 * s.pliegue), color)); // en reposo ilumina el pecho entero
+        pose.translate(0, 0, -DELANTE); // si no, la luz lo tapa
+        cuadro(pose, nodos, 2, SELLOS, r, u / ANCHO, v / ALTO, (u + celdas) / ANCHO, (v + celdas) / ALTO, ARGB.linearLerp(s.pliegue * .8F, color, 0xFFFFFFFF));
         pose.popPose();
     }
 
-    private static void cuadro(PoseStack pose, SubmitNodeCollector nodos, Identifier textura, float r, float u0, float v0, float u1, float v1, int color) {
-        nodos.order(1).submitCustomGeometry(pose, RenderTypes.eyes(textura), (p, b) -> {
+    private static void cuadro(PoseStack pose, SubmitNodeCollector nodos, int orden, Identifier textura, float r, float u0, float v0, float u1, float v1, int color) {
+        nodos.order(orden).submitCustomGeometry(pose, RenderTypes.eyes(textura), (p, b) -> {
             punto(p, b, r, -r, u1, v0, color);
             punto(p, b, -r, -r, u0, v0, color);
             punto(p, b, -r, r, u0, v1, color);
