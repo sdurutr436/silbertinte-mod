@@ -128,3 +128,7 @@ Lodo, tinta y savia. Cada material por separado y los tres juntos.
 Masas del árbol de plata. Se empieza de cero: ovillos de ramas, montones de troncos, nudos y maraña, con la savia dentro.
 
 [![masas del árbol de plata](080-plata-masas.webp)](080-plata-masas.webp)
+
+Gotas y ovillos. El pequeño es una gota de savia con una hoja por pelo; debajo, cuatro variantes del ovillo.
+
+[![gotas y ovillos](081-plata-gotas.webp)](081-plata-gotas.webp)
