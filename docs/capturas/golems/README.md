@@ -158,3 +158,13 @@ Bocetos. Dos ideas por tamaño, recogido y despierto, y el tocón que se da la v
 [![de frente](086-plata-familia.webp)](086-plata-familia.webp)
 
 [![por detrás](087-plata-familia-dorso.webp)](087-plata-familia-dorso.webp)
+
+## Plata: de la semilla al árbol joven
+
+Bocetos. Cada tamaño es una fase del árbol, con menos savia y más madera que el anterior. El ancho va aparte: es un tocón y se queda así.
+
+[![fases](088-plata-fases.webp)](088-plata-fases.webp)
+
+Otra idea para el grande y para el coloso.
+
+[![variantes](089-plata-fases-b.webp)](089-plata-fases-b.webp)
