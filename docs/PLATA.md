@@ -128,7 +128,7 @@ Dos ideas por tamaño a partir del brote. La que se quedó fue la del ancho: un 
 
 ## 9. Las fases del árbol
 
-Faltaba algo que uniera los tamaños. Se tomó el crecimiento de un árbol, de la semilla al árbol joven ([Woodland Trust](https://woodlandtrust.org.uk/blog/2019/06/tree-lifecycle/), [UCAR](https://au1.ucar.edu/growth-of-a-tree)): en cada tamaño queda menos savia y se ve más madera. El tocón es la excepción y se queda como estaba.
+Faltaba algo que uniera los tamaños. Se tomó el crecimiento de un árbol, de la semilla al árbol joven ([fases según Woodland Trust](https://www.woodlandtrust.org.uk/blog/tree-lifecycle)): en cada tamaño queda menos savia y se ve más madera. El tocón es la excepción y se queda como estaba.
 
 | Tamaño | Fase | Savia |
 |---|---|---|
