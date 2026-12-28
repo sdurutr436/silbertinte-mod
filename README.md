@@ -197,7 +197,7 @@ El barrenero mantiene la idea en los cinco tamaños, con proporciones distintas 
 
 **Particularidades**:
 
-- El de barro tarda en despertar, y no trabaja mientras: de dos segundos el diminuto a cuatro y medio el coloso. Tiembla, se levanta, sale disparada la tapa y asoma la tinta. El ancho, el grande y el coloso descansan cerrados como un bloque: primero sacan los pies y luego separan los brazos. Tiene sonidos propios al arrastrarse, al andar, al encajar la tapa y al despertar la tinta.
+- El de barro tarda en despertar, y no trabaja mientras: de algo más de dos segundos el diminuto a tres y medio el coloso. Tiembla, se levanta, sale disparada la tapa y asoma la tinta. El ancho, el grande y el coloso descansan cerrados como un bloque: se levantan de un salto, sueltan cascotes y sacan los brazos de golpe. Tiene sonidos propios al arrastrarse, al andar, al encajar la tapa y al despertar la tinta.
 - El de barro que vigila pega girando la vasija entera con el brazo estirado, a la altura del enemigo.
 - El minero pica dos menas por golpe con el sello de cantera, descansa menos en ese trabajo y alumbra mientras está despierto.
 - El barrenero pica tres menas por golpe. No alumbra ni descansa menos.

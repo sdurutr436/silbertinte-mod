@@ -48,8 +48,9 @@ public final class PruebaDespertar {
         int antes = 0;
         for (Tamano t : Tamano.values()) {
             Tiempos c = Tiempos.de(t);
-            h.assertTrue(c.dura() >= antes && c.levanta() < c.pies() && c.pies() <= c.abre() && c.brazos() < c.abre(), "orden de " + t);
+            h.assertTrue(c.dura() >= antes && c.levanta() < c.pies() && c.brazos() < c.fuera() && c.fuera() <= c.abre(), "orden de " + t);
             h.assertTrue(c.porPartes() == (t.ordinal() >= Tamano.ANCHO.ordinal()), "por partes: " + t);
+            h.assertTrue(!c.porPartes() || c.pisa() < c.brazos(), "los brazos esperan a que caiga: " + t);
             antes = c.dura();
         }
         h.succeed();
