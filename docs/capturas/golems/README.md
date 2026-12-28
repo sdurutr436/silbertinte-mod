@@ -226,3 +226,17 @@ Oficios y esperas.
 Estados que faltaban por enseñar: combate, oficios, golpe recibido y levantarse.
 
 [![estados](101-plata-estados.webp)](101-plata-estados.webp)
+
+## Piedra: punto de partida
+
+En el juego: despiertos, tras 40 segundos sin nada que hacer, apagados y de noche.
+
+[![la piedra antes](103-piedra-antes.webp)](103-piedra-antes.webp)
+
+Vistas de fuera del juego: de frente, por detrás, con ropa y apagados.
+
+[![modelos](104-piedra-modelos.webp)](104-piedra-modelos.webp)
+
+El golpe hiere antes de que baje el brazo.
+
+[![golpe](105-piedra-golpe.webp)](105-piedra-golpe.webp)
