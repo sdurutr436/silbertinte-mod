@@ -70,3 +70,13 @@ Vistas de fuera del juego de los candidatos a sorpresa. Del 066 solo entró el b
 A, la crátera, sale el 90 % de las veces; B, el barril, y C, el cuerpo del grande a menor escala, el 5 % cada uno. Solo cambian el aspecto.
 
 [![los tres anchos](067-ancho-tres-modelos.webp)](067-ancho-tres-modelos.webp)
+
+## Plata: punto de partida
+
+Los cinco tamaños antes de rehacerlos: apagados, despiertos y con ropa.
+
+[![la plata antes](068-plata-antes.webp)](068-plata-antes.webp)
+
+Piezas separadas en el coloso: codo, mano, cuello y capa.
+
+[![fallos del coloso](069-plata-fallos.webp)](069-plata-fallos.webp)
