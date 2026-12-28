@@ -16,7 +16,7 @@ interface Animacion { // se suma a la postura de reposo
     default float brasa(GolemEstado s) { return s.brasa(); }
 
     static Animacion de(Tipo t, Tamano g) {
-        if (Tipo.brota(t, g)) return new AnimacionBrote();
+        if (Tipo.brota(t, g)) return new AnimacionBrote(Brotar.de(g));
         return switch (t) {
             case LEHMLING -> new AnimacionLehmling();
             case SILBERLING -> new AnimacionSilberling();

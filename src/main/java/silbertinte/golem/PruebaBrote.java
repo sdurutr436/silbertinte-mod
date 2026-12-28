@@ -9,30 +9,41 @@ import silbertinte.Siegel;
 import silbertinte.Silbertinte;
 
 @GameTestNamespace(Silbertinte.ID)
-public final class PruebaBrote { // el pequeno de plata
+public final class PruebaBrote { // los de plata que salen de una planta
     private static final BlockPos SITIO = new BlockPos(12, 4, 12);
     private static final int HOLGURA = 5;
 
-    private static Golem brote(GameTestHelper h, Siegel s) {
+    private static Golem brote(GameTestHelper h, Siegel s) { return brote(h, s, Tamano.PEQUENO); }
+
+    private static Golem brote(GameTestHelper h, Siegel s, Tamano t) {
         Golem g = h.spawn(Golems.entidad(Tipo.SILBERLING), SITIO);
+        g.setTamano(t);
         g.instalar(s, Element.ERDE);
         return g;
     }
 
     @GameTest(structure = "silbertinte:golem_llano")
-    public static void soloElPequeno(GameTestHelper h) {
+    public static void hastaElAncho(GameTestHelper h) {
         for (Tamano t : Tamano.values()) {
             Golem g = h.spawn(Golems.entidad(Tipo.SILBERLING), SITIO);
             g.setTamano(t);
-            h.assertTrue((g.caracter() == Caracter.BROTE) == (t == Tamano.PEQUENO), "brota: " + t);
+            h.assertTrue((g.caracter() == Caracter.BROTE) == (t.ordinal() <= Tamano.ANCHO.ordinal()), "brota: " + t);
             g.discard();
         }
         h.succeed();
     }
 
     @GameTest(structure = "silbertinte:golem_llano", maxTicks = 200)
-    public static void despiertaYSeRecoge(GameTestHelper h) {
-        Golem g = brote(h, Siegel.WACHT);
+    public static void despiertaYSeRecoge(GameTestHelper h) { despiertaYSeRecoge(h, Tamano.PEQUENO); }
+
+    @GameTest(structure = "silbertinte:golem_llano", maxTicks = 200)
+    public static void despiertaLaSemilla(GameTestHelper h) { despiertaYSeRecoge(h, Tamano.DIMINUTO); }
+
+    @GameTest(structure = "silbertinte:golem_llano", maxTicks = 200)
+    public static void despiertaElTocon(GameTestHelper h) { despiertaYSeRecoge(h, Tamano.ANCHO); }
+
+    private static void despiertaYSeRecoge(GameTestHelper h, Tamano t) {
+        Golem g = brote(h, Siegel.WACHT, t);
         h.assertTrue(g.estado() == Estado.DESPERTANDO && g.isImmobile(), "brota quieto: " + g.estado());
         h.runAfterDelay(g.caracter().dura(Estado.DESPERTANDO, g.tamano()) + HOLGURA, () -> {
             h.assertTrue(g.estado() == Estado.ESPERANDO && !g.isImmobile(), "ya es bola: " + g.estado());

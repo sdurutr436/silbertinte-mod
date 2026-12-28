@@ -159,7 +159,7 @@ Para despertar uno hay que haber estudiado su página. Si se dibuja un sello de 
 
 Se colocan apagados. Al usar en su pecho un papel con un sello de gólem se despiertan; agachado y con la mano vacía se les quita. Hay seis tipos y todos existen en cinco tamaños.
 
-Los de barro, si no hay nada que hacer, se asoman, se sacuden el polvo o se miran los puños. A los 30 segundos se cierran y descansan con el pecho encendido, y se levantan en cuanto hay trabajo o un enemigo. El de plata pequeño tiembla como un flan, se mira la hoja o la hace girar, y descansa hecho una planta con la hoja encendida.
+Los de barro, si no hay nada que hacer, se asoman, se sacuden el polvo o se miran los puños. A los 30 segundos se cierran y descansan con el pecho encendido, y se levantan en cuanto hay trabajo o un enemigo. Los de plata hasta el ancho tiemblan como un flan, se miran la hoja o la hacen girar, y descansan hechos una planta con la hoja encendida.
 
 | Tamaño | Bloques | Huecos | Busca a | Vida | Daño |
 |---|---|---|---|---|---|
@@ -189,7 +189,7 @@ La velocidad es la de su tamaño normal; cambia poco con los demás.
 | Gólem | Diminuto | Pequeño | Ancho | Grande | Coloso |
 |---|---|---|---|---|---|
 | Barro | tarro de galletas | ánfora con asas | crátera de asas anchas | tinaja redonda atada con sogas, de puños enormes | guerrero haniwa de hombros en punta, con una grieta de luz |
-| Plata | espigado, con máscara, cuerna y capa de hojas | brote: bola de savia con una hoja que lleva el sello | como el diminuto | = | = |
+| Plata | semilla que germina, con la cáscara en la cabeza | brote: bola de savia con una hoja que lleva el sello | bola de savia con un tocón por casco | espigado, con máscara, cuerna y capa de hojas | = |
 | Piedra | erizo de cristales | estalactita, con lanzas por brazos | demoledor, con maza de pinchos | acorazado, a cuatro patas | rey geoda |
 | Roble | seta | flor carnívora, con cepo y látigo | piña | cañón, con dos troncos al hombro | señor del roble |
 | Minero | vigía, con ojos de buey y broca | cuchilla, con pico y martillo | fauces, con la boca en el pecho | clamor, con un horno por boca | rey de la forja |

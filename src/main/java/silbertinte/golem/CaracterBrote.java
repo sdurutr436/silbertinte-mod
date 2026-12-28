@@ -6,13 +6,18 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 
 final class CaracterBrote implements Caracter {
-    private static final int DESPERTAR = 50, CUAJA = 20, LISTO = 38; // en ticks, a la par que Brotar
+    private record Tiempos(int despertar, int cuaja, int encaja, int listo, int recoger) {} // en ticks, a la par que Brotar
+
+    private static final int NUNCA = -1;
+    private static final Tiempos PLANTA = new Tiempos(50, 20, NUNCA, 38, 30), TOCON = new Tiempos(80, 26, 62, 70, 48);
+
+    private static Tiempos tiempos(Tamano t) { return t == Tamano.ANCHO ? TOCON : PLANTA; }
 
     @Override public int dura(Estado e, Tamano t) {
         return switch (e) {
-            case DESPERTANDO -> DESPERTAR;
-            case LEVANTANDOSE -> 22;
-            case REPOSANDO, APAGANDOSE -> 30;
+            case DESPERTANDO -> tiempos(t).despertar;
+            case LEVANTANDOSE -> tiempos(t).recoger * 3 / 4;
+            case REPOSANDO, APAGANDOSE -> tiempos(t).recoger;
             default -> 0;
         };
     }
@@ -44,25 +49,24 @@ final class CaracterBrote implements Caracter {
     }
 
     private static void despertar(Golem g, ServerLevel l, int tick) {
-        switch (tick) {
-            case 0 -> sonar(g, SoundEvents.HONEY_BLOCK_SLIDE, .8F, 1.2F);
-            case CUAJA -> {
-                sonar(g, SoundEvents.SLIME_SQUISH_SMALL, .9F, .8F);
-                sonar(g, SoundEvents.AZALEA_LEAVES_PLACE, .7F, 1.2F);
-            }
-            case LISTO -> {
-                sonar(g, SoundEvents.SLIME_JUMP_SMALL, .8F, 1.2F);
-                sonar(g, SoundEvents.AMETHYST_BLOCK_CHIME, 1, 1.4F);
-                destello(g, l);
-            }
-            default -> {}
+        Tiempos t = tiempos(g.tamano());
+        if (tick == 0) sonar(g, SoundEvents.HONEY_BLOCK_SLIDE, .8F, 1.2F);
+        if (tick == t.cuaja) {
+            sonar(g, SoundEvents.SLIME_SQUISH_SMALL, .9F, .8F);
+            sonar(g, SoundEvents.AZALEA_LEAVES_PLACE, .7F, 1.2F);
+        }
+        if (tick == t.encaja) sonar(g, SoundEvents.WOOD_PLACE, 1, .8F);
+        if (tick == t.listo) {
+            sonar(g, SoundEvents.SLIME_JUMP_SMALL, .8F, 1.2F);
+            sonar(g, SoundEvents.AMETHYST_BLOCK_CHIME, 1, 1.4F);
+            destello(g, l);
         }
     }
 
     private static void destello(Golem g, ServerLevel l) {
         if (g.isSilent()) return;
-        l.sendParticles(new DustParticleOptions(g.element().color, 1), g.getX(), g.getY() + .6, g.getZ(), 24, .5, .35, .5, .05);
+        l.sendParticles(new DustParticleOptions(g.element().color, 1), g.getX(), g.getY() + g.getBbHeight() * .3, g.getZ(), 24, g.getBbWidth() * .7, .35, g.getBbWidth() * .7, .05);
     }
 
-    private static void sonar(Golem g, SoundEvent s, float volumen, float tono) { g.playSound(s, volumen, tono); }
+    private static void sonar(Golem g, SoundEvent s, float volumen, float tono) { g.playSound(s, volumen, tono * (1.25F - .25F * g.tamano().ordinal())); }
 }

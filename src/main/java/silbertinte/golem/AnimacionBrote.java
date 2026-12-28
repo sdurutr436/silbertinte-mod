@@ -7,12 +7,16 @@ import silbertinte.Siegel;
 final class AnimacionBrote implements Animacion { // sin piernas: va a saltitos
     private static final float SALTO = 3, GIRO = .7F;
 
+    private final Brotar brotar;
+
+    AnimacionBrote(Brotar brotar) { this.brotar = brotar; }
+
     @Override public float cadencia() { return .8F; }
 
     @Override public void mover(GolemModelo m, GolemEstado s, Compas c) {
         float paso = c.paso(), t = c.t(), alto = Math.abs(Mth.sin(c.fase())) * paso, aire = Mth.sin(t * .08F);
         ModelPart hoja = m.pieza("hoja");
-        m.torso.y -= SALTO * alto;
+        m.torso.y -= SALTO * m.k * alto;
         estirar(m, (alto - .4F * paso) * .28F + aire * .02F);
         m.torso.xRot += .1F * paso;
         m.torso.yRot += Mth.clamp(s.yRot * Mth.DEG_TO_RAD, -GIRO, GIRO);
@@ -34,7 +38,7 @@ final class AnimacionBrote implements Animacion { // sin piernas: va a saltitos
 
     @Override public void despertar(GolemModelo m, GolemEstado s) {} // lo hace plegar(), al reves
 
-    @Override public void plegar(GolemModelo m, float cuanto) { Brotar.mover(m, 1 - cuanto); }
+    @Override public void plegar(GolemModelo m, float cuanto) { brotar.mover(m, 1 - cuanto); }
 
     @Override public float brasa(GolemEstado s) { return s.estado == Estado.DESPERTANDO ? 1 - s.pliegue : 1; } // recogido, la hoja sigue encendida
 

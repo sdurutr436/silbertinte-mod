@@ -77,6 +77,7 @@ final class GolemModelo extends EntityModel<GolemEstado> {
     void irAlSello(PoseStack pose) {
         root().translateAndRotate(pose);
         torso.translateAndRotate(pose);
+        if (brote && piezas.apply("tocon") != null) cabeza.translateAndRotate(pose); // la hoja sale del casco
         if (brote) pieza("hoja").translateAndRotate(pose);
         sello.translateAndRotate(pose);
     }
@@ -86,6 +87,7 @@ final class GolemModelo extends EntityModel<GolemEstado> {
         root().translateAndRotate(pose);
         torso.translateAndRotate(pose);
         if (enLaCabeza || brote) cabeza.translateAndRotate(pose); // el brote es todo cabeza
+        if (piezas.apply("bola") != null) pieza("bola").translateAndRotate(pose);
         if (enLaCabeza && piezas.apply("tapa") != null) pieza("tapa").translateAndRotate(pose);
     }
 

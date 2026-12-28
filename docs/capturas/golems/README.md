@@ -172,3 +172,17 @@ Otra idea para el grande y para el coloso.
 Manos para el grande y el coloso.
 
 [![manos](090-plata-manos.webp)](090-plata-manos.webp)
+
+## Plata diminuto y ancho: la semilla y el tocón
+
+En el juego. El diminuto es una semilla que germina y despierta en bola con la cáscara en la cabeza. El ancho es un tocón: la savia lo levanta, le da la vuelta y se lo pone de casco.
+
+[![semilla y tocón](091-semilla-y-tocon.webp)](091-semilla-y-tocon.webp)
+
+En marcha: despiertan, esperan y se recogen.
+
+[![en marcha](092-semilla-y-tocon-en-marcha.webp)](092-semilla-y-tocon-en-marcha.webp)
+
+Los tres juntos y con ropa.
+
+[![juntos y con ropa](093-semilla-brote-tocon.webp)](093-semilla-brote-tocon.webp)
