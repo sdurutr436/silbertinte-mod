@@ -110,7 +110,7 @@ Brazos cortos y piernas largas. Inertes y encorvados hasta recibir un sello de g
 
 Tamaño humano:
 
-- `lehmling` (arcilla): una vasija que anda. Panza de ánfora, asas por hombros y tapa ladeada por sombrero; dentro de la boca, dos ojos. Lleva una grieta cosida con lañas y, en la espalda, la mano de quien lo modeló. Se bambolea y la tapa le baila. Apagado se sienta con las piernas estiradas y cierra la tapa.
+- `lehmling` (arcilla): una vasija que anda. Panza de ánfora, asas por hombros y tapa ladeada por sombrero; dentro de la boca, dos ojos. Lleva una grieta cosida con lañas y, en la espalda, la mano de quien lo modeló. Se bambolea y la tapa le baila. Apagado se sienta con las piernas estiradas y cierra la tapa. Los demás tamaños son otras vasijas, siempre con la tapa por la que asoma la tinta: el diminuto, un tarro de galletas; el ancho, una vasija Jomon con el borde en llamas y miembros de figurilla dogu; el grande, una tinaja de Cnosos con sogas, asas, greca pintada y tejas por hombreras; el coloso, de cuatro bloques, un guerrero haniwa hueco, con yelmo por tapa y luz en los agujeros de brazos y piernas.
 - `silberling` (madera de plata): espigado. Costillas de vara alrededor del hueco del sello, máscara lisa con una ranura de luz, cuerna desigual, orejas y patas de ciervo, capa y faldón de hojas celestes. Zancada ligera; ladea la cabeza como quien escucha y embiste con la cuerna. Apagado cuelga como una marioneta.
 
 Los otros cuatro toman ideas de los Gormiti y tienen un modelo distinto en cada tamaño (de 1x1x1 a 3x3x3):
