@@ -2,10 +2,12 @@
 import math
 import numpy as np
 from figuras.acentos import mella, raya, zona
-from golems.acabado import acabar
+from figuras.ruido import azar
+from golems.acabado import plegar, vestir
 from golems.esqueleto import esqueleto
 from golems.partes import cj, placa, sub, torno
 from golems.vasijas.boca import brocal, tapa, tinta
+from golems.vasijas.pintura import gastado, goteo, huella, torneado
 
 GRECA = ("####..", "#..#..", "#..#..", "#..###")
 
@@ -29,7 +31,7 @@ def greca(y0, mat):
         u = np.floor(P[..., 0] if abs(f.n[2]) else P[..., 2]).astype(int)
         v = np.floor(P[..., 1] - y0).astype(int)
         for i, fila in enumerate(GRECA):
-            m = (v == i) & (np.array(list(fila))[u % 6] == "#")
+            m = (azar(u, v, 77) < .9) & (v == i) & (np.array(list(fila))[u % 6] == "#")
             piel[m] = "barniz"
         piel[(v == -2) | (v == len(GRECA) + 1)] = "barniz"
     return pon
@@ -41,7 +43,7 @@ def pitos():
     torno(t, 0, yt + 1, 0, ((2, 15, 14),), "barro")
     torno(t, 0, yt + 3, 0, ((8, 21, 19),), "greca")
     torno(t, 0, yt + 11, 0, ((4, 20, 18), (3, 16, 14), (3, 12, 11)), "barro")
-    for y, w, d in ((3, 21, 19), (11, 21, 19), (14.4, 20, 18)):
+    for y, w, d in ((3, 21, 19), (11, 21, 19)):
         cj(t, 0, yt + y - .5, 0, w + 1, 1, d * .72 + .6, "cordon")
         cj(t, 0, yt + y - .5, 0, w * .72 + .6, 1, d + 1, "cordon")
     for x, z, a in ((-7, -7, .75), (7, -7, -.75), (-7, 7, math.pi - .75), (7, 7, math.pi + .75), (0, 9.5, math.pi)): asa(t, x, yt + 11.5, z, a)
@@ -67,17 +69,19 @@ def pitos():
         torno(E.m[s], x, E.ym + 4, 0, ((4, 10, 10),), "greca")
         torno(E.m[s], x, E.ym + 8, 0, ((1, 7, 7),), "barro")
         torno(E.m[s], x, E.ym + 3.5, 0, ((1, 10.8, 10.8),), "cordon")
-        for i in (-1, 0, 1): cj(E.m[s], x + i * 3, E.ym + 8.5, -2, 2, 3, 4, "engobe")
-        cj(E.m[s], x - s * 3.6, E.ym + 8, 1.8, 2, 3, 2, "engobe")
+        for i in (-1, 0, 1): cj(E.m[s], x + i * 3, E.ym + 8.5, -2, 2, 3, 4, "barro")
+        cj(E.m[s], x - s * 3.6, E.ym + 8, 1.8, 2, 3, 2, "barro")
         asa(E.m[s], x + s * 3.8, E.ym - .5, 0, -s * math.pi / 2)
         lx = s * M.lx
         torno(E.p[s], lx, yb - 2, 0, ((3, 8, 8), (3, 9, 9)), "barro")
-        cj(E.p[s], lx, yb + 1.4, 0, 9.6, 1, 7, "cordon")
         torno(E.e[s], lx, 24 - M.lp / 2, 0, ((2, 7, 7),), "barro")
-        cj(E.e[s], lx, 22, -.6, 8, 2, 10, "engobe")
-    c.acentos += [greca(yt + 5.5, "greca"), greca(E.ym + 4, "greca"),
+        cj(E.e[s], lx, 22, -.6, 8, 2, 10, "barro")
+    for i in range(3): cj(t, 5.3 + .5 * (i % 2), yt + 12 + i * 2.1, -9.6 + (i > 1) * 1.4, 4, 1, 1, "grapa")
+    barro = ("barro", "greca", "teja")
+    c.acentos += [torneado(barro), goteo(yt + 1, ("barro",)), goteo(yt + 12, ("barro",), .5), goteo(E.ym + 8, ("barro",), .6), huella(4.5, yt + 12, ("barro",)), gastado(("engobe", "cordon"), .76),
+                  greca(yt + 5.5, "greca"), greca(E.ym + 4, "greca"),
                   raya((5, yt + 11, 0), (6, yt + 13, 0), (4.6, yt + 15, 0), (5.5, yt + 18, 0), cara="frente", mats=("barro",)),
                   mella((7, yt - 1, -8), 1.8, "barro"), zona((-10, yb - 4, 4), 6, -.4, "humo", ("barro",), (1, .8, 1.3)), zona((M.lx, 23, -4), 4, -.4)]
     c.sello = (5, 5, 0)
-    return acabar(E, (0, yl - 3, M.hz, 1.4), (0, yt + 3, 10.5, 1.45), (0, yt - .6, M.hz, 1.85),
-                  cabeza=.08, dentro=(0, 5.2, 0, 0, 0, 0), tapa=(-1, 4.6, -1, .08, 0, -.13))
+    vestir(E, (0, yl - 3, M.hz, 1.4), (0, yt + 3, 10.5, 1.45), (0, yt - .6, M.hz, 1.85))
+    return plegar(E, 7, 4, 2, 6, dentro=(0, 5.2, 0, 0, 0, 0), tapa=(0, 5.4, 0, 0, 0, 0))
