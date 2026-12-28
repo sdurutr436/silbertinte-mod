@@ -15,6 +15,8 @@ final class GolemEstado extends LivingEntityRenderState {
     @Nullable Variante variante; // solo el ancho de barro
     float accion; // de 0 a 1
     boolean zurda; // que puno toca
+    float guardia; // de 0 a 1, combatiendo
+    float levantado; // de 0 a 1, al salir del reposo
     float herido; // de 0 a 1, desde el ultimo golpe
     float muerte; // de 0 a 1, en los que se despiden a su manera
     List<Rastro.Mancha> rastro = List.of();
@@ -34,6 +36,8 @@ final class GolemEstado extends LivingEntityRenderState {
         accion = queda > 0 ? 1 - queda / g.caracter().accion() : 0;
         zurda = g.zurda();
         rastro = g.rastro.desde(g, parcial);
+        guardia = g.guardia.en(parcial, false);
+        levantado = estado == Estado.LEVANTANDOSE ? Math.min(1, ticks / Math.max(1, g.caracter().dura(estado, tamano))) : 0;
         herido = g.hurtTime > 0 && g.hurtDuration > 0 ? 1 - Math.max(0, g.hurtTime - parcial) / g.hurtDuration : 0;
         despedir(g);
         estado = g.estado();

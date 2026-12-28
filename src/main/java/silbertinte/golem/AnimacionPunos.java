@@ -8,6 +8,15 @@ import net.minecraft.util.Mth;
 final class AnimacionPunos { // toma impulso hacia atras y suelta el brazo, cada vez uno
     private static final float LLEGA = Caracter.LLEGA, SALE = LLEGA - .1F, VUELVE = LLEGA + .25F;
 
+    static void guardia(GolemModelo m, GolemEstado s) { // entre golpe y golpe: punos arriba y balanceo
+        float peso = s.guardia * (1 - Math.min(1, atras(s.accion) + suelta(s.accion))), vaiven = Mth.sin(s.ageInTicks * .35F);
+        m.brazos((-.6F + .08F * vaiven) * peso, (-.6F - .08F * vaiven) * peso);
+        m.antebrazoDer.xRot -= .7F * peso;
+        m.antebrazoIzq.xRot -= .7F * peso;
+        m.torso.xRot += .07F * peso;
+        m.torso.zRot += .04F * vaiven * peso;
+    }
+
     static void estirar(GolemModelo m, GolemEstado s) { // la bola: el brazo es de savia y se alarga
         float atras = atras(s.accion), suelta = suelta(s.accion);
         int lado = s.zurda ? 1 : -1;

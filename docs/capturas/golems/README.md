@@ -216,3 +216,7 @@ Grande y coloso con ropa.
 Oficios y esperas.
 
 [![oficios y esperas](100-plata-oficios-y-esperas.webp)](100-plata-oficios-y-esperas.webp)
+
+Estados que faltaban por enseñar: combate, oficios, golpe recibido y levantarse.
+
+[![estados](101-plata-estados.webp)](101-plata-estados.webp)

@@ -52,6 +52,21 @@ stateDiagram-v2
 | sacudirse | gira la vasija a tirones y suelta polvo |
 | mirarse los puños | sube un puño, lo mira, y luego el otro |
 
+## Estados de la plata
+
+| Estado | Bolas (hasta el ancho) | Grande y coloso |
+|---|---|---|
+| Apagado | planta en un charco oscuro | árbol en un charco oscuro |
+| Despertando | la savia sube y cuaja | el tronco se abre y se levanta sobre las raíces |
+| Levantándose | lo mismo, más corto, y se sacude como un flan | lo mismo, más corto, y sacude la copa |
+| Esperando | temblar, mirarse la hoja, girarla | sacudir la copa, estirarse al sol; el grande choca los puños y la bola del coloso saluda y se esconde |
+| Trabajando | un gesto por sello: segar, talar, picar, cuidar, cargar y alumbrar | los mismos |
+| Combatiendo | guardia alta y puñetazo que se estira | guardia alta, pivote y puñetazo |
+| Reposando | planta con la hoja encendida, mecida | árbol con la hoja encendida, mecido |
+| Apagándose | se recoge en su planta | se recoge en su árbol |
+
+Fuera de la máquina, en cualquier estado: andar, recibir un golpe y morir.
+
 ## Añadir otro material
 
 Una clase que implemente `Caracter` y su entrada en `Caracter.de`; los gestos se dibujan en la `Animacion` de ese tipo. Lo que no se define queda como en el común: enciende y apaga al momento, sin gestos ni reposo. La máquina no se toca.

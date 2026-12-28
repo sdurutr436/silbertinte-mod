@@ -31,6 +31,7 @@ final class AnimacionArbol implements Animacion { // anda con las raices; la cop
         hoja.xRot += .1F * paso + aire * .04F;
         hoja.zRot += Mth.sin(t * .055F) * .05F;
         m.pieza("bola").yScale *= 1 + aire * .02F; // la savia respira
+        AnimacionPunos.guardia(m, s);
         if (s.accion <= 0) return;
         if (s.siegel == Siegel.WACHT) AnimacionPunos.pivotar(m, s);
         else AnimacionTrabajos.mover(m, s);
@@ -49,6 +50,13 @@ final class AnimacionArbol implements Animacion { // anda con las raices; la cop
     @Override public void plegar(GolemModelo m, float cuanto) { brotar.mover(m, 1 - cuanto); }
 
     @Override public void morir(GolemModelo m, float x) { brotar.morir(m, x); }
+
+    @Override public void levantar(GolemModelo m, float x) { // sacude la copa para despejarse
+        float onda = Mth.sin(x * Mth.TWO_PI * 3) * Mth.sin(Mth.PI * x);
+        m.cabeza.yRot += .3F * onda;
+        m.torso.zRot += .05F * onda;
+        m.pieza("hoja").zRot -= .4F * onda;
+    }
 
     @Override public void herir(GolemModelo m, float x) { // un paso atras, y tiembla la copa
         float golpe = Mth.sin(Mth.PI * x);

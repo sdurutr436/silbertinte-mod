@@ -72,6 +72,7 @@ final class GolemModelo extends EntityModel<GolemEstado> {
         float fase = s.walkAnimationPos * ritmo * animacion.cadencia(), paso = Math.min(s.walkAnimationSpeed * 1.5F, 1);
         animacion.mover(this, s, new Compas(fase, paso, s.ageInTicks, Mth.sin(s.accion * Mth.PI)));
         if (s.estado == Estado.DESPERTANDO) animacion.despertar(this, s);
+        if (s.levantado > 0) animacion.levantar(this, s.levantado);
         if (s.herido > 0) animacion.herir(this, s.herido);
         if (s.gesto >= 0) animacion.gesto(this, s.gesto, s.hecho);
         animacion.plegar(this, s.pliegue);

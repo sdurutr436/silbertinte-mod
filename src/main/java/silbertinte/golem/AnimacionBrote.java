@@ -24,6 +24,7 @@ final class AnimacionBrote implements Animacion { // sin piernas: se desliza com
         m.brazos(-.2F * paso - .12F * onda, -.2F * paso + .12F * onda);
         hoja.xRot += .22F * paso + .16F * Mth.sin(c.fase() - 1) * paso + aire * .05F; // va con retraso
         hoja.zRot += Mth.sin(t * .055F) * .06F;
+        AnimacionPunos.guardia(m, s);
         if (c.golpe() <= 0) return;
         if (s.siegel == Siegel.WACHT) AnimacionPunos.estirar(m, s);
         else AnimacionTrabajos.mover(m, s);
@@ -41,6 +42,12 @@ final class AnimacionBrote implements Animacion { // sin piernas: se desliza com
     @Override public void plegar(GolemModelo m, float cuanto) { brotar.mover(m, 1 - cuanto); }
 
     @Override public void morir(GolemModelo m, float x) { brotar.morir(m, x); }
+
+    @Override public void levantar(GolemModelo m, float x) { // se sacude el sueno como un flan
+        float onda = Mth.sin(x * Mth.TWO_PI * 3) * Mth.sin(Mth.PI * x);
+        estirar(m, .2F * onda);
+        m.pieza("hoja").zRot += .6F * onda;
+    }
 
     @Override public void herir(GolemModelo m, float x) { // se hunde y rebota
         float onda = Mth.cos(x * Mth.TWO_PI * 1.5F) * (1 - x) * Math.min(1, x * 6);

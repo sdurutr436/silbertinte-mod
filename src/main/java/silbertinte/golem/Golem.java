@@ -49,6 +49,7 @@ public class Golem extends PathfinderMob {
     private static final EntityDataAccessor<Integer> VARIANTE = SynchedEntityData.defineId(Golem.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> ESTADO = SynchedEntityData.defineId(Golem.class, EntityDataSerializers.INT);
     private static final byte ACTUAR = 4, HUMO = 60;
+    private static final int EN_GUARDIA = 8; // ticks que tarda en ponerse
 
     private static final List<Pasiva> PASIVAS = List.of(new Hojarasca(), new Faro(), new Mejora(), new Motas());
 
@@ -57,7 +58,7 @@ public class Golem extends PathfinderMob {
     private final Farol farol = new Farol();
     final Maquina maquina = new Maquina(this);
     final Gestos gestos = new Gestos(this);
-    final Pliegue pliegue = new Pliegue();
+    final Pliegue pliegue = new Pliegue(), guardia = new Pliegue();
     final Rastro rastro = new Rastro();
     final Golpe golpe = new Golpe();
     ArbeitGoal trabajo; // registerGoals() corre antes que los campos
@@ -243,6 +244,7 @@ public class Golem extends PathfinderMob {
             maquina.contar();
             gestos.avanzar();
             pliegue.tick(estado().plegado, caracter().dura(estado(), tamano()));
+            guardia.tick(estado() == Estado.COMBATIENDO, EN_GUARDIA);
             rastro.tick(this);
             Motas.humo(this);
             return;
