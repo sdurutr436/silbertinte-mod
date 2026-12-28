@@ -44,9 +44,7 @@ def placa(E, x, y, z, mat, lado=None):
     E.t.hija("sello", (x, y, z - .1))
 
 
-def torno(p, x, y, z, vueltas, mat):  # pieza redonda, de arriba abajo; cada vuelta: alto, ancho y fondo
-    for h, w, d in vueltas:
-        cj(p, x, y, z, w, h, d * .72, mat)
-        cj(p, x, y, z, w * .72, h, d, mat)
-        y += h
-    return y
+def bola(p, x, y, z, w, h, d, mat, a=2):  # volumen grande con los cantos comidos: cada cara queda en un solo paño
+    cj(p, x, y, z, w - 2 * a, h, d - 2 * a, mat)
+    cj(p, x, y + a, z, w, h - 2 * a, d - 2 * a, mat)
+    cj(p, x, y + a, z, w - 2 * a, h - 2 * a, d, mat)

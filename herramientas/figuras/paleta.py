@@ -45,8 +45,8 @@ RAMPAS = {
     "lana": "AAB0BA BFC4CC D0D4DB E0E3E8 EDEFF2 F8F9FA FFFFFF"}
 RAMPAS = {k: [tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) for h in v.split()] for k, v in RAMPAS.items()}
 RAMPA_DE = {  # materiales que toman la rampa de otro
-    **dict.fromkeys(("panza", "costado", "barriga", "labio", "lamina", "teja", "greca"), "barro"), **dict.fromkeys(("mascara", "hebilla", "trenza"), "plata"),
-    **dict.fromkeys(("hueco_lehm", "hollin", "boca"), "hueco"), "cordon": "engobe", "voluta": "engobe", "ojal": "engobe", "cuno": "engobe", "fleco": "lana",
+    **dict.fromkeys(("panza", "costado", "barriga", "labio", "arcilla", "pecho", "panzon", "lomo", "punio", "faldon"), "barro"), **dict.fromkeys(("mascara", "hebilla", "trenza"), "plata"),
+    **dict.fromkeys(("hueco_lehm", "hollin", "boca"), "hueco"), "borde": "engobe", "correa": "solapa", "ojal": "engobe", "cuno": "engobe", "fleco": "lana",
     **dict.fromkeys(("clave", "placa", "pua", "calavera", "mandibula"), "piedra_clara"), "canto": "piedra", **dict.fromkeys(("canto2", "mena"), "pizarra"),
     **dict.fromkeys(("punta", "geoda"), "cuarzo"), "colada": "basalto", "barrena": "acero_azul",
     **dict.fromkeys(("grapa", "chapa", "fleje", "hogar", "reja", "careta", "acero", "filo"), "hierro"),

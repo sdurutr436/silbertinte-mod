@@ -9,6 +9,7 @@ Se guardan por si hacen falta. No entran en el jar ni se compilan: Gradle solo m
 | `golems/3-pecho-abierto-repintado` | barro y plata de tamaño pequeño, abiertos y con la pintura de ahora | el pecho cerrado |
 | `golems/4-humanoides` | piedra, roble y minero en cinco tamaños, antes de los guerreros | un modelo distinto por tamaño |
 | `golems/5-vasijas-a-escala` | barro ancho, grande y coloso, el mismo cuerpo a tres escalas | una vasija distinta por tamaño |
+| `golems/6-vasijas-de-museo` | barro ancho, grande y coloso copiados de vasijas Jomon, de Cnosos y haniwa | los que toman el cuerpo de Golett, Golurk y los Gormiti |
 | `alambique-de-un-bloque` | el primer alambique, vacío y lleno | el de dos bloques y las piezas de cobre |
 | `cristales-planos` | los siete cristales en aspa | los cristales en 3D |
 | `torres-antiguas` | las tres torres del principio (`.nbt`) | las dieciséis torres |
