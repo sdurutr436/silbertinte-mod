@@ -49,7 +49,7 @@ Las tres en el juego, montadas a la vez para elegir. Cada fila lleva a los lados
 
 ## Barro: tinta, esperas y reposo
 
-El ancho de siempre es la crátera (B). Las piezas sueltas van unidas con tinta: arriba, antes; debajo, después.
+El ancho de siempre es la crátera. Las piezas sueltas van unidas con tinta: arriba, antes; debajo, después.
 
 [![la tinta, antes y después](063-barro-tinta.webp)](063-barro-tinta.webp)
 
@@ -61,6 +61,12 @@ Los tres gestos de la espera.
 
 [![gestos de la espera](065-barro-esperas.webp)](065-barro-esperas.webp)
 
-Vistas de fuera del juego de los otros anchos, por si alguno se suma a las sorpresas.
+Vistas de fuera del juego de los candidatos a sorpresa. Del 066 solo entró el barril.
 
 [![candidatos](066-ancho-candidatos.webp)](066-ancho-candidatos.webp)
+
+## Barro ancho: tres modelos
+
+A, la crátera, sale el 90 % de las veces; B, el barril, y C, el cuerpo del grande a menor escala, el 5 % cada uno. Solo cambian el aspecto.
+
+[![los tres anchos](067-ancho-tres-modelos.webp)](067-ancho-tres-modelos.webp)

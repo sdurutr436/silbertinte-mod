@@ -11,8 +11,7 @@ final class GolemEstado extends LivingEntityRenderState {
     @Nullable Siegel siegel;
     Element element = Element.SILBER;
     Tamano tamano = Tamano.PEQUENO;
-    Tamano cuerpo = Tamano.PEQUENO; // el del modelo; casi siempre, el suyo
-    float escala = 1;
+    @Nullable Variante variante; // solo el ancho de barro
     float accion; // de 0 a 1
     Estado estado = Estado.APAGADO;
     float ticks; // en este estado
@@ -24,9 +23,7 @@ final class GolemEstado extends LivingEntityRenderState {
     void leer(Golem g, float parcial) {
         siegel = g.siegel();
         tamano = g.tamano();
-        boolean varia = Variante.tiene(g.tipo, tamano);
-        cuerpo = varia ? g.variante().cuerpo : tamano;
-        escala = varia ? g.variante().escala : 1;
+        variante = Variante.tiene(g.tipo, tamano) ? g.variante() : null;
         element = g.element();
         float queda = g.accion(parcial);
         accion = queda > 0 ? 1 - queda / Golem.DURA_ACCION : 0;

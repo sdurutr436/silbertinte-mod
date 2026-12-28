@@ -12,6 +12,7 @@ public final class GolemClient {
     public static void capas(EntityRenderersEvent.RegisterLayerDefinitions e) {
         e.registerLayerDefinition(GolemRutas.ROPA, GolemModelle::tracht);
         e.registerLayerDefinition(GolemRutas.TINTA, GolemModelle::tinta);
+        for (Variante v : Variante.values()) e.registerLayerDefinition(GolemRutas.capa(v), () -> GolemModelle.crear(v.modelo));
         for (Tipo t : Tipo.values())
             for (Tamano g : Tamano.values()) e.registerLayerDefinition(GolemRutas.capa(t, g), () -> GolemModelle.crear(GolemRutas.clave(t, g)));
     }

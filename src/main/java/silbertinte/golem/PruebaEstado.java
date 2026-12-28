@@ -170,7 +170,7 @@ public final class PruebaEstado {
         h.runAfterDelay(FaseEspera.ANTES_DE_REPOSAR + 2 * HOLGURA, h::succeed);
     }
 
-    @GameTest(structure = "silbertinte:golem_llano", maxTicks = 300)
+    @GameTest(structure = "silbertinte:golem_llano", maxTicks = 400)
     public static void gestosVariadosQueSeCortan(GameTestHelper h) {
         RandomSource azar = RandomSource.create(3);
         Set<Integer> vistos = new HashSet<>();

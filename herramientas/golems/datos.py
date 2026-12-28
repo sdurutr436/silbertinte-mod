@@ -8,7 +8,7 @@ def nudo(cadena, en): return f"new Hilo.Nudo(List.of({', '.join(f'\"{n}\"' for n
 def tendidos(todos):  # solo el barro va lleno de tinta
     s = ["", "    static List<Hilo> hilos(String cuerpo) {", "        return switch (cuerpo) {"]
     for n, (c, _, _) in todos.items():
-        if not n.startswith("lehmling"): continue
+        if not n.startswith(("lehmling", "clay")): continue
         s += [f'            case "{n}" -> List.of(', ",\n".join(f"                new Hilo({nudo(de, a)}, {nudo(hasta, b)}, {num(g)}, {num(largo)})" for de, a, hasta, b, g, largo in hilos(c)) + ");"]
     return s + ["            default -> List.of();", "        };", "    }"]
 

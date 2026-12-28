@@ -1,10 +1,11 @@
-"""Muestra C: jarra de barril chipriota, tumbada, con cinchas y circulos concentricos."""
+"""Ancho, por sorpresa: jarra de barril chipriota, tumbada, con cinchas y circulos concentricos."""
 import numpy as np
 from figuras.acentos import mella
 from golems.acabado import plegar, vestir
 from golems.esqueleto import esqueleto
 from golems.partes import bola, cj, placa
-from golems.vasijas.muestras.comun import articular, boca, dedos
+from golems.vasijas.boca import boca
+from golems.vasijas.brazos import articular, dedos
 from golems.vasijas.pintura import cuarteado, esmalte, huella, tizne
 
 
@@ -19,7 +20,7 @@ def circulos(cx, cy, r, mats):  # concentricos, pintados en oscuro
     return pon
 
 
-def tonel():
+def barril():
     E = esqueleto("lehmling", "ancho", .06, lp=9, lx=5.5, lg=7, th=14, tw=30, td=15, sx=18.5, bg=6, bl=8, bm=8)
     c, M, t, yt, yb = E.c, E.M, E.t, E.yt, E.yb
     articular(E, 15.5, yt + 6)

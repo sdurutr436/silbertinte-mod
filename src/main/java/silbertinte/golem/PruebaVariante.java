@@ -52,13 +52,13 @@ public final class PruebaVariante {
 
     @GameTest(structure = "silbertinte:golem_llano")
     public static void reparto(GameTestHelper h) {
-        int tiradas = 20000, sorpresas = Reparto.SORPRESAS.size();
+        int tiradas = 20000;
         RandomSource azar = RandomSource.create(7);
         Map<Variante, Integer> salen = new EnumMap<>(Variante.class);
         for (int i = 0; i < tiradas; i++) salen.merge(Reparto.sortear(azar), 1, Integer::sum);
         h.assertTrue(Math.abs(salen.get(Variante.HABITUAL) / (double) tiradas - .9) < .01, "nueve de cada diez: " + salen);
-        for (Variante v : Reparto.SORPRESAS)
-            h.assertTrue(Math.abs(salen.get(v) / (double) tiradas - .1 / sorpresas) < .01, "sorpresas a partes iguales: " + salen);
+        for (Variante v : new Variante[] {Variante.BARRIL, Variante.GOLETTINAJA})
+            h.assertTrue(Math.abs(salen.get(v) / (double) tiradas - .05) < .007, "una de cada veinte: " + salen);
         h.succeed();
     }
 

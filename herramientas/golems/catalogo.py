@@ -3,7 +3,7 @@ from figuras.choques import separar
 from figuras.despliegue import empaquetar
 from figuras.pintura import pintar
 from golems.barrenero import barrenero
-from golems.barro import barro
+from golems.barro import HABITUAL_ANCHO, SORPRESAS, barro
 from golems.esqueleto import TAMANOS
 from golems.minero import minero
 from golems.piedra import piedra
@@ -17,14 +17,23 @@ TIPOS = {"lehmling": (barro, "pequeno"), "silberling": (plata, "pequeno"), "stei
 A_MANO = {"silberling": silberling}
 
 
+def clave(tipo, tam): return HABITUAL_ANCHO if (tipo, tam) == ("lehmling", "ancho") else f"{tipo}_{tam}"
+
+
 def cuerpo(tipo, tam):
     f, suyo = TIPOS[tipo]
     c = A_MANO[tipo]() if tam == suyo and tipo in A_MANO else f(tam)
-    c.nombre = f"{tipo}_{tam}"
+    c.nombre = clave(tipo, tam)
     return separar(c)
 
 
-CUERPOS = {f"{t}_{g}": (lambda t=t, g=g: cuerpo(t, g)) for t in TIPOS for g in TAMANOS} | {"tracht": lambda: separar(tracht()), "tinta": tinta}
+def sorpresa(nombre):
+    c = SORPRESAS[nombre]()
+    c.nombre = nombre
+    return separar(c)
+
+
+CUERPOS = {clave(t, g): (lambda t=t, g=g: cuerpo(t, g)) for t in TIPOS for g in TAMANOS} | {n: (lambda n=n: sorpresa(n)) for n in SORPRESAS} | {"tracht": lambda: separar(tracht()), "tinta": tinta}
 
 
 def hornear(nombre):  # (sitios, medida, piel, brillo)
