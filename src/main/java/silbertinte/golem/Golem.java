@@ -1,6 +1,7 @@
 package silbertinte.golem;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -44,6 +45,8 @@ public class Golem extends PathfinderMob {
     private static final EntityDataAccessor<Integer> ELEMENT = SynchedEntityData.defineId(Golem.class, EntityDataSerializers.INT);
     // -1 = el habitual de su tipo
     private static final EntityDataAccessor<Integer> TAMANO = SynchedEntityData.defineId(Golem.class, EntityDataSerializers.INT);
+    // -1 = sin sortear
+    private static final EntityDataAccessor<Integer> VARIANTE = SynchedEntityData.defineId(Golem.class, EntityDataSerializers.INT);
     private static final byte ACTUAR = 4, DESPERTAR = 5;
     public static final int DURA_ACCION = 12;
 
@@ -84,6 +87,15 @@ public class Golem extends PathfinderMob {
         setHealth(getMaxHealth());
     }
 
+    public Variante variante() { return Objects.requireNonNullElse(sorteada(), Variante.HABITUAL); }
+
+    @Nullable Variante sorteada() {
+        int i = entityData.get(VARIANTE);
+        return i < 0 ? null : Variante.values()[i];
+    }
+
+    void setVariante(@Nullable Variante v) { entityData.set(VARIANTE, v == null ? -1 : v.ordinal()); }
+
     private EntityDimensions medidas() {
         float alto = tipo.alto(tamano());
         return EntityDimensions.scalable(tamano().ancho, alto).withEyeHeight(alto * .9F);
@@ -114,6 +126,7 @@ public class Golem extends PathfinderMob {
         b.define(SIEGEL, -1);
         b.define(ELEMENT, 0);
         b.define(TAMANO, -1);
+        b.define(VARIANTE, -1);
     }
 
     public @Nullable Siegel siegel() {
@@ -232,7 +245,7 @@ public class Golem extends PathfinderMob {
     @Override
     public ItemStack getPickResult() {
         GolemItem figura = (GolemItem) Registro.objeto("golem_" + tipo.id());
-        return figura.con(new ItemStack(figura), tamano());
+        return figura.con(new ItemStack(figura), tamano(), sorteada());
     }
 
     @Override protected Component getTypeName() { return GolemItem.nombre(super.getTypeName(), tamano()); }
@@ -276,6 +289,7 @@ public class Golem extends PathfinderMob {
         super.addAdditionalSaveData(out);
         out.storeNullable("Dueno", UUIDUtil.CODEC, dueno);
         out.store("Tamano", Tamano.CODEC, tamano());
+        out.storeNullable("Variante", Variante.CODEC, sorteada());
         farol.escribir(out);
         if (siegel() != null) {
             out.store("Siegel", Siegel.CODEC, siegel());
@@ -290,6 +304,7 @@ public class Golem extends PathfinderMob {
     @Override
     protected void readAdditionalSaveData(ValueInput in) {
         in.read("Tamano", Tamano.CODEC).ifPresent(this::setTamano); // antes que la vida: su maximo depende del tamano
+        setVariante(in.read("Variante", Variante.CODEC).orElse(null));
         farol.leer(in);
         super.readAdditionalSaveData(in);
         dueno = in.read("Dueno", UUIDUtil.CODEC).orElse(null);

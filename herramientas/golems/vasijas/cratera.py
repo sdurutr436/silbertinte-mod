@@ -1,9 +1,9 @@
-"""Muestra B: cratera griega. Hombros anchos, pie estrecho y punos hasta el suelo."""
-from figuras.acentos import mella
+"""Ancho: cratera griega. Hombros anchos, pie estrecho y punos hasta el suelo."""
+from figuras.acentos import mella, zona
 from golems.acabado import plegar, vestir
 from golems.esqueleto import esqueleto
 from golems.partes import bola, cj, placa
-from golems.vasijas.muestras.comun import articular, boca, dedos
+from golems.vasijas.boca import boca
 from golems.vasijas.pintura import cuarteado, esmalte, horizontal, huella, tizne
 
 
@@ -22,6 +22,15 @@ def banda(y0, y1, mats):
         m = (P[..., 1] > y0) & (P[..., 1] < y1)
         piel[m], tono[m] = "barniz", 2.4
     return pon
+
+
+def dedos(E, s, x, y, n, paso, w, h, d, mat="arcilla"):
+    for i in range(n): cj(E.m[s], x + (i - (n - 1) / 2) * paso, y, -1.5, w, h, d, mat)
+    E.c.acentos += [zona((x + (i - (n - 1) / 2) * paso, y + 1, -d / 2 - 1.5), 1.1, -1.2, forma=(1, 1.4, 1), roto=0) for i in range(n)]
+
+
+def articular(E, x, y):  # gira junto al cuerpo: al estirar el brazo no se despega
+    for s in E.a: E.a[s].pivote = (s * x, y, 0)
 
 
 def cratera():

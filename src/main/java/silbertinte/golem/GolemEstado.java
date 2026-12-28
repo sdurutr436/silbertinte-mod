@@ -11,7 +11,7 @@ final class GolemEstado extends LivingEntityRenderState {
     @Nullable Siegel siegel;
     Element element = Element.SILBER;
     Tamano tamano = Tamano.PEQUENO;
-    @Nullable Muestra muestra;
+    Variante variante = Variante.HABITUAL;
     float accion; // de 0 a 1
     float despertar; // en ticks
     final EnumSet<Tracht> ropa = EnumSet.noneOf(Tracht.class);
@@ -19,7 +19,7 @@ final class GolemEstado extends LivingEntityRenderState {
     void leer(Golem g, float parcial) {
         siegel = g.siegel();
         tamano = g.tamano();
-        muestra = Muestra.de(g);
+        variante = g.variante();
         element = g.element();
         float queda = g.accion(parcial);
         accion = queda > 0 ? 1 - queda / Golem.DURA_ACCION : 0;

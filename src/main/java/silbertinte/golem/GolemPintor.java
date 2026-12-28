@@ -13,12 +13,15 @@ import net.minecraft.world.phys.AABB;
 
 final class GolemPintor extends MobRenderer<Golem, GolemEstado, GolemModelo> {
     private final GolemModelo[] modelos; // uno por tamano
-    private final Map<Muestra, GolemModelo> muestras = new EnumMap<>(Muestra.class);
+    private final Map<Variante, GolemModelo> sorpresas = new EnumMap<>(Variante.class);
 
     GolemPintor(EntityRendererProvider.Context ctx, Tipo t) {
         super(ctx, modelo(ctx, t, t.habitual), .4F);
         modelos = Arrays.stream(Tamano.values()).map(g -> g == t.habitual ? model : modelo(ctx, t, g)).toArray(GolemModelo[]::new);
-        if (t == Tipo.LEHMLING) for (Muestra m : Muestra.values()) muestras.put(m, new GolemModelo(ctx.bakeLayer(m.capa()), t, Tamano.ANCHO, m.clave()));
+        if (t == Tipo.LEHMLING) {
+            for (Variante v : Reparto.SORPRESAS) sorpresas.put(v, new GolemModelo(ctx.bakeLayer(GolemRutas.capa(v)), t, Tamano.ANCHO, GolemRutas.clave(v)));
+            addLayer(new GolemTinta(this, ctx.bakeLayer(GolemRutas.TINTA)));
+        }
         addLayer(new GolemBrillo(this));
         addLayer(new GolemRopa(this, ctx.bakeLayer(GolemRutas.ROPA), t));
     }
@@ -27,7 +30,10 @@ final class GolemPintor extends MobRenderer<Golem, GolemEstado, GolemModelo> {
         return new GolemModelo(ctx.bakeLayer(GolemRutas.capa(t, g)), t, g, GolemRutas.clave(t, g));
     }
 
-    private GolemModelo modelo(GolemEstado s) { return s.muestra == null ? modelos[s.tamano.ordinal()] : muestras.get(s.muestra); }
+    private GolemModelo modelo(GolemEstado s) {
+        GolemModelo suyo = modelos[s.tamano.ordinal()];
+        return s.tamano == Tamano.ANCHO ? sorpresas.getOrDefault(s.variante, suyo) : suyo;
+    }
 
     @Override protected AABB getBoundingBoxForCulling(Golem g, float parcial) { // las ramas salen de la caja de colision
         return super.getBoundingBoxForCulling(g, parcial).inflate(.7);

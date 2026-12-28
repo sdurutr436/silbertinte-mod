@@ -53,6 +53,7 @@ final class GolemRopa extends RenderLayer<GolemEstado, GolemModelo> {
         GolemModelo m = getParentModel();
         boolean cabeza = r.hueco == EquipmentSlot.HEAD;
         float[] q = GolemModelle.ropa(m.cuerpo)[cabeza ? 0 : r == Tracht.RUCKSACK ? 1 : 2];
+        m.root().translateAndRotate(pose);
         m.torso.translateAndRotate(pose);
         if (cabeza) m.cabeza.translateAndRotate(pose);
         if (cabeza && tipo == Tipo.LEHMLING) m.pieza("tapa").translateAndRotate(pose);

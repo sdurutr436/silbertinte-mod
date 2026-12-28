@@ -17,6 +17,7 @@ final class GolemModelo extends EntityModel<GolemEstado> {
     final Tamano tamano;
     final String cuerpo;
     final Identifier piel, brillo;
+    final List<Hilo> hilos;
     final float k; // respecto al cuerpo habitual de su tipo
     final ModelPart torso, sello, cabeza, brazoDer, brazoIzq, antebrazoDer, antebrazoIzq, piernaDer, piernaIzq, espinillaDer, espinillaIzq;
     private final float ritmo;
@@ -29,6 +30,7 @@ final class GolemModelo extends EntityModel<GolemEstado> {
         this.cuerpo = cuerpo;
         piel = GolemRutas.textura(cuerpo);
         brillo = GolemRutas.textura(cuerpo + "_brillo");
+        hilos = GolemModelle.hilos(cuerpo);
         k = tipo.alto(tamano) / tipo.habitual.alto;
         ritmo = RITMO[tamano.ordinal()] / RITMO[tipo.habitual.ordinal()];
         animacion = Animacion.de(tipo);

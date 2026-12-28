@@ -37,6 +37,7 @@ final class GolemBrillo extends RenderLayer<GolemEstado, GolemModelo> { // ojos,
 
     private void sello(PoseStack pose, SubmitNodeCollector nodos, GolemEstado s, int color) {
         pose.pushPose();
+        getParentModel().root().translateAndRotate(pose);
         getParentModel().torso.translateAndRotate(pose);
         getParentModel().sello.translateAndRotate(pose);
         float[] q = GolemModelle.sello(getParentModel().cuerpo);

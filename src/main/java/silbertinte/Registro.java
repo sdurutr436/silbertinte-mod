@@ -37,6 +37,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import silbertinte.golem.GolemItem;
 import silbertinte.golem.Tamano;
+import silbertinte.golem.Variante;
 
 public final class Registro {
     public static final DeferredRegister<Block> BLOQUES = DeferredRegister.create(ForgeRegistries.BLOCKS, Silbertinte.ID);
@@ -68,6 +69,8 @@ public final class Registro {
 
     public static final RegistryObject<DataComponentType<Tamano>> TAMANO = COMPONENTES.register("tamano", // sin componente = el habitual de su tipo
         () -> DataComponentType.<Tamano>builder().persistent(Tamano.CODEC).build());
+    public static final RegistryObject<DataComponentType<Variante>> VARIANTE = COMPONENTES.register("variante", // sin componente = se sortea al colocarlo
+        () -> DataComponentType.<Variante>builder().persistent(Variante.CODEC).build());
 
     static {
         PESTANAS.register("silbertinte", () -> CreativeModeTab.builder()

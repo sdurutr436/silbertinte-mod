@@ -5,8 +5,8 @@ from PIL import Image
 from base import *
 from figuras.java import metodos, num
 from figuras.paleta import RAMPAS
-from golems.catalogo import CUERPOS, MUESTRAS, TIPOS, hornear
-from golems.datos import datos
+from golems.catalogo import CUERPOS, SORPRESAS, TIPOS, hornear
+from golems.datos import datos, tendidos
 from golems.esqueleto import TAMANOS
 
 GOLEM = ["ernte", "faeller", "wacht", "traeger", "hirte", "grube", "laterne"]
@@ -16,7 +16,7 @@ TRAZOS = {"ernte": [6, 7, 8, 7, 4, 0, 4, 2], "faeller": [7, 4, 3, 1, 5, 4], "wac
 
 def modelo_java(todos):
     s = ["package silbertinte.golem;", "",
-         "import java.util.Set;", "import java.util.function.Function;", "import java.util.function.ToDoubleFunction;",
+         "import java.util.List;", "import java.util.Set;", "import java.util.function.Function;", "import java.util.function.ToDoubleFunction;",
          "import net.minecraft.client.model.geom.ModelPart;",
          "import net.minecraft.client.model.geom.PartPose;",
          "import net.minecraft.client.model.geom.builders.CubeDeformation;",
@@ -44,7 +44,7 @@ def modelo_java(todos):
           "    private static void suma(ModelPart p, float peso, float x, float y, float z, float rx, float ry, float rz) {",
           "        p.x += x * peso;", "        p.y += y * peso;", "        p.z += z * peso;",
           "        p.xRot += rx * peso;", "        p.yRot += ry * peso;", "        p.zRot += rz * peso;", "    }"]
-    s += datos(todos) + metodos(todos)
+    s += datos(todos) + tendidos(todos) + metodos(todos)
     s.append("}")
     (RAIZ / "src/main/java/silbertinte/golem/GolemModelle.java").write_text("\n".join(s) + "\n", encoding="utf-8", newline="\n")
 
@@ -63,7 +63,7 @@ def hoja_sellos():  # fila 0: 5x5; las otras dos, 7x7 y 13x13
 
 
 todos = {}
-nombres = [f"{t}_{g}" for t in TIPOS for g in TAMANOS] + [*MUESTRAS, "tracht"]
+nombres = [f"{t}_{g}" for t in TIPOS for g in TAMANOS] + [*SORPRESAS, "tracht", "tinta"]
 sys.modules["__main__"].__dict__.pop("__file__", None)  # sin esto, cada proceso hijo ejecutaria el guion entero
 with ProcessPoolExecutor(6) as obreros: pintados = list(obreros.map(hornear, nombres))
 for nombre, (sitios, medida, piel, brillo) in zip(nombres, pintados):
