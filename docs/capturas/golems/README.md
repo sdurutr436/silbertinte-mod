@@ -28,3 +28,11 @@ El ancho toma el cuerpo de los Gormiti; el grande, el de Golett; el coloso, el d
 | [![ancho: antes y después](051-barro-ancho.webp)](051-barro-ancho.webp)<br>ancho: antes y después | [![grande: antes y después](052-barro-grande.webp)](052-barro-grande.webp)<br>grande: antes y después |
 | [![coloso: antes y después](053-barro-coloso.webp)](053-barro-coloso.webp)<br>coloso: antes y después | [![coloso: se levanta de un salto, abre los brazos y salta la tapa](054-barro-despertar-coloso.webp)](054-barro-despertar-coloso.webp)<br>coloso: se levanta de un salto, abre los brazos y salta la tapa |
 | [![golpes del coloso, el grande y el ancho](055-barro-golpe.webp)](055-barro-golpe.webp)<br>golpes del coloso, el grande y el ancho | [![al recibir daño y al romperse: los subtítulos dicen qué suena](056-barro-sonidos.webp)](056-barro-sonidos.webp)<br>al recibir daño y al romperse: los subtítulos dicen qué suena |
+
+## Barro ancho, otra vuelta
+
+Fuera del juego. Arriba, lo que falla con la ropa en el ancho de cuello alto y llamas; debajo, tres propuestas entre el pequeño y el grande, todavía sin elegir: trípode li de China, crátera griega y jarra de barril de Chipre.
+
+[![fallos de la ropa](057-ancho-fallos-ropa.webp)](057-ancho-fallos-ropa.webp)
+
+[![tres propuestas, con y sin ropa y apagadas](058-ancho-propuestas.webp)](058-ancho-propuestas.webp)
