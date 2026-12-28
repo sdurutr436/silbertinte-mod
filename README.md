@@ -159,6 +159,8 @@ Para despertar uno hay que haber estudiado su página. Si se dibuja un sello de 
 
 Se colocan apagados. Al usar en su pecho un papel con un sello de gólem se despiertan; agachado y con la mano vacía se les quita. Hay seis tipos y todos existen en cinco tamaños.
 
+Los de barro, si no hay nada que hacer, se asoman, se sacuden el polvo o se miran los puños. A los 30 segundos se cierran y descansan con el pecho encendido, y se levantan en cuanto hay trabajo o un enemigo.
+
 | Tamaño | Bloques | Huecos | Busca a | Vida | Daño |
 |---|---|---|---|---|---|
 | Diminuto | 1x1x1 | 5 | 10 | x0,5 | x0,6 |
@@ -405,6 +407,7 @@ Hace falta Java 25. Los comandos, desde la raíz:
 **Otros documentos**:
 
 - [docs/DISENO.md](docs/DISENO.md): diseño de cada sistema, con sus reglas y medidas.
+- [docs/ESTADOS.md](docs/ESTADOS.md): en qué puede estar un gólem y qué lo hace cambiar.
 - [docs/PROGRESION.md](docs/PROGRESION.md): cómo se aprende y lo que cuesta.
 - [docs/capturas](docs/capturas/README.md): lo que se ha visto en el juego, por temas.
 

@@ -46,3 +46,21 @@ Las tres en el juego, montadas a la vez para elegir. Cada fila lleva a los lados
 [![B, crátera](061-ancho-b-en-juego.webp)](061-ancho-b-en-juego.webp)
 
 [![C, barril](062-ancho-c-en-juego.webp)](062-ancho-c-en-juego.webp)
+
+## Barro: tinta, esperas y reposo
+
+El ancho de siempre es la crátera (B). Las piezas sueltas van unidas con tinta: arriba, antes; debajo, después.
+
+[![la tinta, antes y después](063-barro-tinta.webp)](063-barro-tinta.webp)
+
+En reposo se cierran como apagados, con el pecho encendido. De día y de noche, junto a uno apagado.
+
+[![en reposo, de día y de noche](064-barro-reposo.webp)](064-barro-reposo.webp)
+
+Los tres gestos de la espera.
+
+[![gestos de la espera](065-barro-esperas.webp)](065-barro-esperas.webp)
+
+Vistas de fuera del juego de los otros anchos, por si alguno se suma a las sorpresas.
+
+[![candidatos](066-ancho-candidatos.webp)](066-ancho-candidatos.webp)
