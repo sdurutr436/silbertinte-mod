@@ -5,7 +5,7 @@ from PIL import Image
 from base import *
 from figuras.java import metodos, num
 from figuras.paleta import RAMPAS
-from golems.catalogo import CUERPOS, SORPRESAS, TIPOS, hornear
+from golems.catalogo import CUERPOS, TIPOS, hornear
 from golems.datos import datos, tendidos
 from golems.esqueleto import TAMANOS
 
@@ -72,7 +72,7 @@ def halo():  # luz cuadrada que se apaga hacia fuera, a escalones
 
 
 todos = {}
-nombres = [f"{t}_{g}" for t in TIPOS for g in TAMANOS] + [*SORPRESAS, "tracht", "tinta"]
+nombres = [f"{t}_{g}" for t in TIPOS for g in TAMANOS] + ["tracht", "tinta"]
 sys.modules["__main__"].__dict__.pop("__file__", None)  # sin esto, cada proceso hijo ejecutaria el guion entero
 with ProcessPoolExecutor(6) as obreros: pintados = list(obreros.map(hornear, nombres))
 for nombre, (sitios, medida, piel, brillo) in zip(nombres, pintados):

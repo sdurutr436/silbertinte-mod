@@ -11,10 +11,6 @@ final class GolemRutas { // nombres de modelos y texturas
 
     static String clave(Tipo t, Tamano g) { return t.id() + "_" + g.getSerializedName(); }
 
-    static String clave(Variante v) { return clave(Tipo.LEHMLING, Tamano.ANCHO) + "_" + v.getSerializedName(); }
-
-    static ModelLayerLocation capa(Variante v) { return new ModelLayerLocation(Registro.id(clave(v)), "main"); }
-
     static Identifier textura(String nombre) { return Registro.id("textures/entity/golem/" + nombre + ".png"); }
 
     private GolemRutas() {}

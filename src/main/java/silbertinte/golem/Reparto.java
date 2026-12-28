@@ -6,7 +6,7 @@ import net.minecraft.util.random.WeightedList;
 
 final class Reparto { // con que frecuencia sale cada variante
     private static final int HABITUAL = 90, SORPRESA = 10; // de cada cien
-    static final List<Variante> SORPRESAS = List.of(Variante.LLAMA); // se reparten a partes iguales
+    static final List<Variante> SORPRESAS = List.of(Variante.TINAJA); // se reparten a partes iguales
 
     static final WeightedList<Variante> PESOS = pesar();
 

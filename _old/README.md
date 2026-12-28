@@ -11,6 +11,7 @@ Se guardan por si hacen falta. No entran en el jar ni se compilan: Gradle solo m
 | `golems/5-vasijas-a-escala` | barro ancho, grande y coloso, el mismo cuerpo a tres escalas | una vasija distinta por tamaño |
 | `golems/6-vasijas-de-museo` | barro ancho, grande y coloso copiados de vasijas Jomon, de Cnosos y haniwa | los que toman el cuerpo de Golett, Golurk y los Gormiti |
 | `golems/7-anchos-por-elegir` | trípode li (`li.py`, texturas `_a`) y jarra de barril chipriota (`tonel.py`, texturas `_c`), con lo que compartían | la crátera, que se quedó como barro ancho |
+| `golems/8-ancho-en-llamas` | barro ancho con el cuerpo de los Gormiti y llamas en la espalda | la crátera, y la tinaja del grande como sorpresa |
 | `alambique-de-un-bloque` | el primer alambique, vacío y lleno | el de dos bloques y las piezas de cobre |
 | `cristales-planos` | los siete cristales en aspa | los cristales en 3D |
 | `torres-antiguas` | las tres torres del principio (`.nbt`) | las dieciséis torres |

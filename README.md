@@ -188,7 +188,7 @@ La velocidad es la de su tamaño normal; cambia poco con los demás.
 
 | Gólem | Diminuto | Pequeño | Ancho | Grande | Coloso |
 |---|---|---|---|---|---|
-| Barro | tarro de galletas | ánfora con asas | guerrero de cuello alto, con llamas en la espalda | tinaja redonda atada con sogas, de puños enormes | guerrero haniwa de hombros en punta, con una grieta de luz |
+| Barro | tarro de galletas | ánfora con asas | crátera de asas anchas | tinaja redonda atada con sogas, de puños enormes | guerrero haniwa de hombros en punta, con una grieta de luz |
 | Plata | espigado, con máscara, cuerna y capa de hojas | = | = | = | = |
 | Piedra | erizo de cristales | estalactita, con lanzas por brazos | demoledor, con maza de pinchos | acorazado, a cuatro patas | rey geoda |
 | Roble | seta | flor carnívora, con cepo y látigo | piña | cañón, con dos troncos al hombro | señor del roble |

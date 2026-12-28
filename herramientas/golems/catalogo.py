@@ -3,7 +3,7 @@ from figuras.choques import separar
 from figuras.despliegue import empaquetar
 from figuras.pintura import pintar
 from golems.barrenero import barrenero
-from golems.barro import SORPRESAS, barro
+from golems.barro import barro
 from golems.esqueleto import TAMANOS
 from golems.minero import minero
 from golems.piedra import piedra
@@ -24,13 +24,7 @@ def cuerpo(tipo, tam):
     return separar(c)
 
 
-def sorpresa(nombre):
-    c = SORPRESAS[nombre]()
-    c.nombre = nombre
-    return separar(c)
-
-
-CUERPOS = {f"{t}_{g}": (lambda t=t, g=g: cuerpo(t, g)) for t in TIPOS for g in TAMANOS} | {n: (lambda n=n: sorpresa(n)) for n in SORPRESAS} | {"tracht": lambda: separar(tracht()), "tinta": tinta}
+CUERPOS = {f"{t}_{g}": (lambda t=t, g=g: cuerpo(t, g)) for t in TIPOS for g in TAMANOS} | {"tracht": lambda: separar(tracht()), "tinta": tinta}
 
 
 def hornear(nombre):  # (sitios, medida, piel, brillo)
