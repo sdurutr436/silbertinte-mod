@@ -31,8 +31,18 @@ El ancho toma el cuerpo de los Gormiti; el grande, el de Golett; el coloso, el d
 
 ## Barro ancho, otra vuelta
 
-Fuera del juego. Arriba, lo que falla con la ropa en el ancho de cuello alto y llamas; debajo, tres propuestas entre el pequeño y el grande, todavía sin elegir: trípode li de China, crátera griega y jarra de barril de Chipre.
+Vistas de fuera del juego. Arriba, lo que falla con la ropa en el ancho de cuello alto y llamas; debajo, tres propuestas entre el pequeño y el grande, todavía sin elegir: trípode li de China, crátera griega y jarra de barril de Chipre.
 
 [![fallos de la ropa](057-ancho-fallos-ropa.webp)](057-ancho-fallos-ropa.webp)
 
 [![tres propuestas, con y sin ropa y apagadas](058-ancho-propuestas.webp)](058-ancho-propuestas.webp)
+
+Las tres en el juego, montadas a la vez para elegir. Cada fila lleva a los lados el pequeño y el grande.
+
+[![las tres filas](059-ancho-filas-en-juego.webp)](059-ancho-filas-en-juego.webp)
+
+[![A, trípode li](060-ancho-a-en-juego.webp)](060-ancho-a-en-juego.webp)
+
+[![B, crátera](061-ancho-b-en-juego.webp)](061-ancho-b-en-juego.webp)
+
+[![C, barril](062-ancho-c-en-juego.webp)](062-ancho-c-en-juego.webp)
