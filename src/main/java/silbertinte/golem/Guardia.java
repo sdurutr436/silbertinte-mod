@@ -28,6 +28,8 @@ final class Guardia implements Arbeit {
 
     @Override public int pausa() { return 20; }
 
+    @Override public Causa causa() { return Causa.PELIGRO; }
+
     private static void barrer(Golem g, ServerLevel l) {
         double r = (g.coloso() ? 4 : 1.5) * g.kraft().radio(), empuje = g.coloso() ? g.kraft().fuerza() : 0;
         for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, g.getBoundingBox().inflate(r, 1, r), g::enemigo))

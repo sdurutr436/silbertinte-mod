@@ -34,6 +34,7 @@ public final class Golems {
         Registro.pruebas(PruebaDespertar.class);
         Registro.pruebas(PruebaVoz.class);
         Registro.pruebas(PruebaVariante.class);
+        Registro.pruebas(PruebaEstado.class);
     }
 
     public static EntityType<Golem> entidad(Tipo t) { return ENTIDADES.get(t).get(); }

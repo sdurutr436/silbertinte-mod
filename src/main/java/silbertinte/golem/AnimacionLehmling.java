@@ -27,6 +27,12 @@ final class AnimacionLehmling implements Animacion {
         else trabajar(m, tapa, golpe);
     }
 
+    @Override public void gesto(GolemModelo m, int gesto, float hecho) { AnimacionGestosBarro.mover(m, GestoBarro.values()[gesto], hecho); }
+
+    @Override public void reposar(GolemModelo m, GolemEstado s) { // respira: la tapa sube un pelo
+        m.pieza("tapa").y -= (.5F + .5F * Mth.sin(s.ageInTicks * .07F)) * .6F * m.k;
+    }
+
     private static void trabajar(GolemModelo m, ModelPart tapa, float golpe) {
         m.brazoDer.xRot -= 1.9F * golpe;
         tapa.y -= 1.4F * golpe * m.k;

@@ -14,6 +14,8 @@ interface Arbeit {
 
     default int pausa() { return 20; } // en ticks
 
+    default Causa causa() { return Causa.TRABAJO; }
+
     default boolean conserva(ItemStack s) { return false; } // lo que no lleva al cofre porque lo gasta
 
     // puesto = adonde ir; ente y bloques pueden ser null

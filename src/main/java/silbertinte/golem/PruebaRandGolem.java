@@ -77,6 +77,7 @@ public final class PruebaRandGolem {
     }
 
     private static int picadas(GameTestHelper h, Golem g) {
+        g.maquina.poner(Estado.ESPERANDO); // ya levantado
         BlockPos[] menas = {p(11, 12), p(9, 12), p(10, 14)};
         for (BlockPos q : menas) h.setBlock(q, Blocks.IRON_ORE);
         for (int i = 0; i < 60; i++) g.trabajo.tick();

@@ -13,7 +13,11 @@ final class GolemEstado extends LivingEntityRenderState {
     Tamano tamano = Tamano.PEQUENO;
     Variante variante = Variante.HABITUAL;
     float accion; // de 0 a 1
-    float despertar; // en ticks
+    Estado estado = Estado.APAGADO;
+    float ticks; // en este estado
+    float pliegue; // 1 = cerrado del todo
+    int gesto; // -1 = ninguno
+    float hecho; // cuanto lleva del gesto, de 0 a 1
     final EnumSet<Tracht> ropa = EnumSet.noneOf(Tracht.class);
 
     void leer(Golem g, float parcial) {
@@ -23,12 +27,18 @@ final class GolemEstado extends LivingEntityRenderState {
         element = g.element();
         float queda = g.accion(parcial);
         accion = queda > 0 ? 1 - queda / Golem.DURA_ACCION : 0;
-        despertar = g.despertar.tick(parcial);
+        estado = g.estado();
+        ticks = g.maquina.ticks() + parcial;
+        pliegue = g.pliegue.en(parcial, estado.plegado);
+        gesto = g.gestos.actual();
+        hecho = gesto < 0 ? 0 : g.gestos.hecho(parcial);
         ropa.clear();
         for (Tracht t : Tracht.values()) if (g.lleva(t)) ropa.add(t);
     }
 
-    float brasa() { return Math.min(1, despertar / Tiempos.de(tamano).abre()); } // la tinta se enciende poco a poco
+    float brasa() { return estado == Estado.DESPERTANDO ? Math.min(1, ticks / Tiempos.de(tamano).abre()) : 1 - pliegue; } // la tinta se enciende poco a poco
+
+    float pecho() { return estado == Estado.DESPERTANDO ? brasa() : 1; } // en reposo no se apaga
 
     float alza() { return accion < .55F ? Mth.sin(accion / .55F * Mth.HALF_PI) : 1 - (accion - .55F) / .45F; } // sube despacio y cae
 }

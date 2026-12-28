@@ -47,7 +47,8 @@ public class Golem extends PathfinderMob {
     private static final EntityDataAccessor<Integer> TAMANO = SynchedEntityData.defineId(Golem.class, EntityDataSerializers.INT);
     // -1 = sin sortear
     private static final EntityDataAccessor<Integer> VARIANTE = SynchedEntityData.defineId(Golem.class, EntityDataSerializers.INT);
-    private static final byte ACTUAR = 4, DESPERTAR = 5;
+    private static final EntityDataAccessor<Integer> ESTADO = SynchedEntityData.defineId(Golem.class, EntityDataSerializers.INT);
+    private static final byte ACTUAR = 4;
     public static final int DURA_ACCION = 12;
 
     private static final List<Pasiva> PASIVAS = List.of(new Hojarasca(), new Faro(), new Mejora(), new Motas());
@@ -55,7 +56,10 @@ public class Golem extends PathfinderMob {
     public final Tipo tipo;
     final Bolsa bolsa = new Bolsa(this);
     private final Farol farol = new Farol();
-    final Despertar despertar = new Despertar(this);
+    final Caracter caracter;
+    final Maquina maquina = new Maquina(this);
+    final Gestos gestos = new Gestos(this);
+    final Pliegue pliegue = new Pliegue();
     ArbeitGoal trabajo; // registerGoals() corre antes que los campos
     private @Nullable UUID dueno;
     private BlockPos base = BlockPos.ZERO;
@@ -67,6 +71,7 @@ public class Golem extends PathfinderMob {
     public Golem(EntityType<? extends Golem> type, Level level, Tipo tipo) {
         super(type, level);
         this.tipo = tipo;
+        caracter = Caracter.de(tipo);
         setPersistenceRequired();
         bolsa.ajustar();
     }
@@ -108,6 +113,7 @@ public class Golem extends PathfinderMob {
     public void onSyncedDataUpdated(EntityDataAccessor<?> dato) {
         super.onSyncedDataUpdated(dato);
         if (TAMANO.equals(dato)) refreshDimensions();
+        if (ESTADO.equals(dato) && level().isClientSide()) maquina.poner(Estado.values()[entityData.get(ESTADO)]);
     }
 
     @Override
@@ -116,7 +122,7 @@ public class Golem extends PathfinderMob {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, trabajo);
         goalSelector.addGoal(2, new LookAtPlayerGoal(this, Player.class, 6) {
-            @Override public boolean canUse() { return siegel() != null && super.canUse(); }
+            @Override public boolean canUse() { return siegel() != null && !estado().plegado && super.canUse(); }
         });
     }
 
@@ -127,12 +133,17 @@ public class Golem extends PathfinderMob {
         b.define(ELEMENT, 0);
         b.define(TAMANO, -1);
         b.define(VARIANTE, -1);
+        b.define(ESTADO, Estado.APAGADO.ordinal());
     }
 
     public @Nullable Siegel siegel() {
         int i = entityData.get(SIEGEL);
         return i >= 0 && i < Siegel.values().length ? Siegel.values()[i] : null;
     }
+
+    public Estado estado() { return maquina.estado(); }
+
+    void publicar(Estado e) { entityData.set(ESTADO, e.ordinal()); }
 
     public Element element() { return Element.de(entityData.get(ELEMENT)); }
 
@@ -158,10 +169,6 @@ public class Golem extends PathfinderMob {
     }
 
     public void instalar(Siegel s, Element e, List<Rand> nuevas) {
-        if (siegel() == null && Despertar.tiene(tipo)) {
-            despertar.empezar();
-            level().broadcastEntityEvent(this, DESPERTAR);
-        }
         trabajo.stop(); // olvida el objetivo anterior
         Mejora.quitar(this);
         entityData.set(SIEGEL, s.ordinal());
@@ -170,15 +177,15 @@ public class Golem extends PathfinderMob {
         frente = Direction.fromYRot(getYRot());
         marcar(nuevas);
         Mejora.poner(this);
+        maquina.avisar(Causa.ENCENDER);
     }
 
     public void apagar() {
         Mejora.quitar(this);
         entityData.set(SIEGEL, -1);
-        despertar.parar();
         marcar(List.of());
-        if (Despertar.tiene(tipo)) playSound(SonidosBarro.TAPA.get(), 1, tamano().tono() * .7F);
         getNavigation().stop();
+        maquina.avisar(Causa.APAGAR);
     }
 
     ItemStack papel() { // el sello que lleva, o nada
@@ -212,8 +219,7 @@ public class Golem extends PathfinderMob {
     @Override
     public void handleEntityEvent(byte id) {
         if (id == ACTUAR) accion = DURA_ACCION;
-        else if (id == DESPERTAR) despertar.empezar();
-        else super.handleEntityEvent(id);
+        else if (!gestos.recibir(id)) super.handleEntityEvent(id);
     }
 
     boolean enemigo(LivingEntity e) { // nunca jugadores, mascotas, aldeanos ni golems
@@ -227,11 +233,15 @@ public class Golem extends PathfinderMob {
     public void aiStep() {
         super.aiStep();
         if (accion > 0) accion--;
-        despertar.avanzar();
         if (!(level() instanceof ServerLevel l)) {
+            maquina.contar();
+            gestos.avanzar();
+            pliegue.tick(estado().plegado, caracter.dura(estado(), tamano()));
             Motas.humo(this);
             return;
         }
+        caracter.notar(this, l, estado(), maquina.ticks());
+        maquina.tick();
         if (tipo == Tipo.MINERO && tickCount % 4 == 0) farol.seguir(this, l);
         if (siegel() != null) PASIVAS.forEach(p -> p.tick(this, l));
     }
@@ -250,7 +260,19 @@ public class Golem extends PathfinderMob {
 
     @Override protected Component getTypeName() { return GolemItem.nombre(super.getTypeName(), tamano()); }
 
-    @Override protected boolean isImmobile() { return super.isImmobile() || siegel() == null || despertar.activo(); }
+    @Override protected boolean isImmobile() { return super.isImmobile() || estado().inmovil; }
+
+    @Override public boolean hurtServer(ServerLevel l, DamageSource origen, float dano) {
+        boolean duele = super.hurtServer(l, origen, dano);
+        if (duele) sobresaltar();
+        return duele;
+    }
+
+    private void sobresaltar() {
+        gestos.cortar();
+        trabajo.mirarYa();
+        maquina.avisar(Causa.GOLPE);
+    }
 
     @Override public boolean canTrample(ServerLevel level, BlockState state, BlockPos pos, double fallDistance) { return false; }
 
@@ -293,6 +315,7 @@ public class Golem extends PathfinderMob {
         farol.escribir(out);
         if (siegel() != null) {
             out.store("Siegel", Siegel.CODEC, siegel());
+            out.store("Estado", Estado.CODEC, estado());
             out.store("Element", Element.CODEC, element());
             out.store("Base", BlockPos.CODEC, base);
             out.store("Frente", Direction.CODEC, frente);
@@ -310,6 +333,8 @@ public class Golem extends PathfinderMob {
         dueno = in.read("Dueno", UUIDUtil.CODEC).orElse(null);
         entityData.set(SIEGEL, in.read("Siegel", Siegel.CODEC).map(Siegel::ordinal).orElse(-1));
         entityData.set(ELEMENT, in.read("Element", Element.CODEC).map(Element::ordinal).orElse(0));
+        maquina.poner(Estado.alCargar(siegel() != null, in.read("Estado", Estado.CODEC).orElse(Estado.ESPERANDO), caracter.reposa()));
+        publicar(estado());
         base = in.read("Base", BlockPos.CODEC).orElse(blockPosition());
         frente = in.read("Frente", Direction.CODEC).orElse(Direction.SOUTH);
         marcar(in.read("Rand", Rand.CODEC).orElse(List.of()));

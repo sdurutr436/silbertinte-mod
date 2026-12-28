@@ -54,13 +54,16 @@ final class GolemModelo extends EntityModel<GolemEstado> {
     public void setupAnim(GolemEstado s) {
         super.setupAnim(s);
         destapar(s);
-        if (s.siegel == null) {
+        if (s.pliegue >= 1) {
             apagar(p -> 1);
+            if (s.estado == Estado.REPOSANDO) animacion.reposar(this, s);
             return;
         }
         float fase = s.walkAnimationPos * ritmo * animacion.cadencia(), paso = Math.min(s.walkAnimationSpeed * 1.5F, 1);
         animacion.mover(this, s, new Compas(fase, paso, s.ageInTicks, Mth.sin(s.accion * Mth.PI)));
-        AnimacionDespertar.mover(this, s);
+        if (s.estado == Estado.DESPERTANDO) AnimacionDespertar.mover(this, s);
+        if (s.gesto >= 0) animacion.gesto(this, s.gesto, s.hecho);
+        if (s.pliegue > 0) apagar(p -> s.pliegue);
     }
 
     void apagar(ToDoubleFunction<String> peso) { GolemModelle.apagar(cuerpo, this::pieza, peso); }

@@ -7,7 +7,7 @@ final class AnimacionDespertar { // tiembla, revienta hacia arriba, saca los bra
 
     static void mover(GolemModelo m, GolemEstado s) {
         Tiempos cuando = Tiempos.de(s.tamano);
-        float t = s.despertar;
+        float t = s.ticks;
         if (t >= cuando.dura()) return;
         float pies = rebote(tramo(t, cuando.levanta(), cuando.pies())), brazos = rebote(tramo(t, cuando.brazos(), cuando.fuera()));
         float fuera = rebote(tramo(t, cuando.abre(), cuando.abre() + 6));

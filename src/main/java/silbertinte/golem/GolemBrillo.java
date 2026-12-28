@@ -15,24 +15,25 @@ import silbertinte.Siegel;
 
 final class GolemBrillo extends RenderLayer<GolemEstado, GolemModelo> { // ojos, juntas y sello
     private static final Identifier SELLOS = GolemRutas.textura("siegel"); // medidas de hoja_sellos() en golem.py
-    private static final float ANCHO = 112, ALTO = 48, CELDA = 16;
+    private static final Identifier HALO = GolemRutas.textura("halo");
+    private static final float ANCHO = 112, ALTO = 48, CELDA = 16, EXTENDIDO = 2.6F;
 
     GolemBrillo(RenderLayerParent<GolemEstado, GolemModelo> padre) { super(padre); }
 
     @Override
     public void submit(PoseStack pose, SubmitNodeCollector nodos, int luz, GolemEstado s, float yRot, float xRot) {
         if (s.siegel == null || !s.siegel.golem || s.isInvisible) return;
-        int color = color(s);
+        int color = color(s, s.brasa());
         // en Forge, eyes() usa la luz que recibe
         nodos.order(1).submitModel(getParentModel(), s, pose, RenderTypes.eyes(getParentModel().brillo), LightCoordsUtil.FULL_BRIGHT,
             OverlayTexture.NO_OVERLAY, color, null, s.outlineColor);
-        sello(pose, nodos, s, color);
+        sello(pose, nodos, s, color(s, s.pecho()));
     }
 
-    private static int color(GolemEstado s) { // late, y los oscuros se aclaran para que se lean
+    private static int color(GolemEstado s, float fuerza) { // late, y los oscuros se aclaran para que se lean
         int c = s.element.color, claro = Math.max(ARGB.red(c), Math.max(ARGB.green(c), ARGB.blue(c)));
         int vivo = ARGB.linearLerp(Math.max(0, (190 - claro) / 260F), ARGB.opaque(c), 0xFFFFFFFF);
-        return ARGB.linearLerp((.85F + .15F * Mth.sin(s.ageInTicks * .1F)) * s.brasa(), 0xFF000000, vivo);
+        return ARGB.linearLerp((.85F + .15F * Mth.sin(s.ageInTicks * .1F)) * fuerza, 0xFF000000, vivo);
     }
 
     private void sello(PoseStack pose, SubmitNodeCollector nodos, GolemEstado s, int color) {
@@ -43,17 +44,22 @@ final class GolemBrillo extends RenderLayer<GolemEstado, GolemModelo> { // ojos,
         float[] q = GolemModelle.sello(getParentModel().cuerpo);
         float r = q[0], celdas = q[1], v = q[2];
         float u = (s.siegel.ordinal() - Siegel.ERNTE.ordinal()) * CELDA;
-        nodos.order(1).submitCustomGeometry(pose, RenderTypes.eyes(SELLOS), (p, b) -> {
-            punto(p, b, r, -r, u + celdas, v, color);
-            punto(p, b, -r, -r, u, v, color);
-            punto(p, b, -r, r, u, v + celdas, color);
-            punto(p, b, r, r, u + celdas, v + celdas, color);
-        });
+        cuadro(pose, nodos, SELLOS, r, u / ANCHO, v / ALTO, (u + celdas) / ANCHO, (v + celdas) / ALTO, color);
+        if (s.pliegue > 0) cuadro(pose, nodos, HALO, r * EXTENDIDO, 0, 0, 1, 1, color(s, s.pliegue)); // en reposo ilumina el pecho entero
         pose.popPose();
     }
 
+    private static void cuadro(PoseStack pose, SubmitNodeCollector nodos, Identifier textura, float r, float u0, float v0, float u1, float v1, int color) {
+        nodos.order(1).submitCustomGeometry(pose, RenderTypes.eyes(textura), (p, b) -> {
+            punto(p, b, r, -r, u1, v0, color);
+            punto(p, b, -r, -r, u0, v0, color);
+            punto(p, b, -r, r, u0, v1, color);
+            punto(p, b, r, r, u1, v1, color);
+        });
+    }
+
     private static void punto(PoseStack.Pose p, VertexConsumer b, float x, float y, float u, float v, int color) {
-        b.addVertex(p, x, y, 0).setColor(color).setUv(u / ANCHO, v / ALTO).setOverlay(OverlayTexture.NO_OVERLAY)
+        b.addVertex(p, x, y, 0).setColor(color).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
             .setLight(LightCoordsUtil.FULL_BRIGHT).setNormal(p, 0, 0, -1);
     }
 }

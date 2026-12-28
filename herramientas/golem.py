@@ -62,6 +62,16 @@ def hoja_sellos():  # fila 0: 5x5; las otras dos, 7x7 y 13x13
     return img
 
 
+def halo():  # luz cuadrada que se apaga hacia fuera, a escalones
+    img = Image.new("RGBA", (16, 16))
+    for x in range(16):
+        for y in range(16):
+            lejos = max(abs(x - 7.5), abs(y - 7.5)) + min(abs(x - 7.5), abs(y - 7.5)) * .35
+            luz = int(max(0, 1 - lejos / 9) * 5 + .5) * 38
+            img.putpixel((x, y), (luz, luz, luz, 255 if luz else 0))
+    return img
+
+
 todos = {}
 nombres = [f"{t}_{g}" for t in TIPOS for g in TAMANOS] + [*SORPRESAS, "tracht", "tinta"]
 sys.modules["__main__"].__dict__.pop("__file__", None)  # sin esto, cada proceso hijo ejecutaria el guion entero
@@ -72,6 +82,7 @@ for nombre, (sitios, medida, piel, brillo) in zip(nombres, pintados):
     textura(f"entity/golem/{nombre}_brillo", brillo)
     todos[nombre] = (cuerpo, sitios, medida)
 textura("entity/golem/siegel", hoja_sellos())
+textura("entity/golem/halo", halo())
 modelo_java(todos)
 
 ICONOS = {  # o contorno, D sombra, B medio, C luz, k hueco, e ojos, L y l adorno, p placa

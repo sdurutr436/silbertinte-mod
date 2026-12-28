@@ -18,11 +18,13 @@ public final class PruebaDespertar {
         return g;
     }
 
+    private static boolean despertando(Golem g) { return g.estado() == Estado.DESPERTANDO; }
+
     @GameTest(structure = "silbertinte:golem_llano")
     public static void soloElDeBarro(GameTestHelper h) {
         for (Tipo t : Tipo.values()) {
             Golem g = despierto(h, t);
-            h.assertTrue(g.despertar.activo() == (t == Tipo.LEHMLING) && g.isImmobile() == g.despertar.activo(), "tarda en levantarse: " + t);
+            h.assertTrue(despertando(g) == (t == Tipo.LEHMLING) && g.isImmobile() == despertando(g), "tarda en levantarse: " + t);
             g.discard();
         }
         h.succeed();
@@ -32,13 +34,13 @@ public final class PruebaDespertar {
     public static void unaVezPorEncendido(GameTestHelper h) {
         Golem g = despierto(h, Tipo.LEHMLING);
         h.runAfterDelay(Tiempos.de(g.tamano()).dura() + 2, () -> {
-            h.assertTrue(!g.despertar.activo() && !g.isImmobile(), "ya se mueve");
+            h.assertTrue(!despertando(g) && !g.isImmobile(), "ya se mueve");
             g.instalar(Siegel.HIRTE, Element.WIND);
-            h.assertTrue(!g.despertar.activo(), "cambiar el sello no lo duerme");
+            h.assertTrue(!despertando(g), "cambiar el sello no lo duerme");
             g.apagar();
             h.assertTrue(g.isImmobile(), "apagado");
             g.instalar(Siegel.HIRTE, Element.WIND);
-            h.assertTrue(g.despertar.activo(), "al encenderlo otra vez, si");
+            h.assertTrue(despertando(g), "al encenderlo otra vez, si");
             h.succeed();
         });
     }

@@ -58,12 +58,18 @@ final class ArbeitGoal extends Goal {
             apartados.values().removeIf(t -> t <= ahora);
             ziel = elegir(l);
             viaje = parado = 0;
-            if (ziel == null) return;
+            if (ziel == null) {
+                g.maquina.avisar(Causa.SIN_TAREA);
+                return;
+            }
         }
+        atenderPeligro(l);
         if (ziel.ente() != null && (!ziel.ente().isAlive() || ziel.ente().distanceToSqr(Vec3.atCenterOf(g.base())) > 4 * Rendimiento.radio(g) * Rendimiento.radio(g))) {
             ziel = null;
             return;
         }
+        anunciar(ziel.arbeit().causa());
+        if (!g.estado().ocupado()) return; // aun se esta levantando
         BlockPos p = ziel.destino();
         double dx = p.getX() + .5 - g.getX(), dz = p.getZ() + .5 - g.getZ(), dy = p.getY() - g.getY();
         if (dx * dx + dz * dz <= ziel.alcance() * ziel.alcance() && dy > -4 && dy < 5) {
@@ -97,6 +103,22 @@ final class ArbeitGoal extends Goal {
             g.getNavigation().stop();
             ziel = null;
         }
+    }
+
+    void mirarYa() { proxima = 0; }
+
+    private void anunciar(Causa c) { // del combate se sale antes de volver al trabajo
+        if (g.estado() == Estado.COMBATIENDO && c != Causa.PELIGRO) g.maquina.avisar(Causa.SIN_TAREA);
+        g.maquina.avisar(c);
+    }
+
+    private void atenderPeligro(ServerLevel l) { // deja lo que este haciendo
+        Arbeit suyo = Arbeiten.de(g.siegel());
+        if (suyo.causa() != Causa.PELIGRO || ziel.arbeit().causa() == Causa.PELIGRO || g.tickCount % BUSQUEDA != 0) return;
+        Arbeit.Ziel enemigo = suyo.suchen(g, l);
+        if (enemigo == null) return;
+        ziel = enemigo;
+        viaje = parado = 0;
     }
 
     private Arbeit.@Nullable Ziel elegir(ServerLevel l) {

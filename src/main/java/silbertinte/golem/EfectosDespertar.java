@@ -33,6 +33,8 @@ final class EfectosDespertar { // lo que se oye y salta mientras se abre
         if (tick == t.cierra()) sonar(SonidosBarro.TAPA, 1, .85F);
     }
 
+    void polvo(ServerLevel l) { soltar(l, CASCOTE, .5, 4 + 8 / Math.max(1, golem.tamano().ordinal()), .08); }
+
     private void porPartes(ServerLevel l, int tick, Tiempos t) {
         if (tick == t.pisa()) {
             sonar(SonidosBarro.PASO, 1, .7F);
