@@ -18,6 +18,7 @@ final class Guardia implements Arbeit {
     @Override public boolean handeln(Golem g, ServerLevel l, Ziel z) {
         if (g.kraft().sanft()) return false;
         g.actuar();
+        g.sonarGolpe();
         if (z.ente() instanceof Loescher b) b.manchar(g.element());
         Zwilling.cruzar(l, g, g.getEyePosition(), z.ente().getBoundingBox().getCenter(), g.element(), g.marcas());
         if (g.coloso() || Rendimiento.breit(g)) barrer(g, l);

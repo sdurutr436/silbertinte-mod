@@ -14,3 +14,5 @@ Sonidos de los gólems de barro, mezclados y afinados con herramientas/sonidos.p
   https://opengameart.org/content/squish-sounds-effects
 - pop.ogg: "bubbles 'pop'", farfadet46, CC0
   https://opengameart.org/content/bubbles-pop
+- bfh1_*.ogg: "75 CC0 breaking / falling / hit sfx", rubberduck, CC0
+  https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx

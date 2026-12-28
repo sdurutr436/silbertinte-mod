@@ -31,5 +31,24 @@
   "sounds": [
    "silbertinte:golem/barro_tinta"
   ]
+ },
+ "golem.barro.golpe": {
+  "subtitle": "subtitles.silbertinte.golem.barro.golpe",
+  "sounds": [
+   "silbertinte:golem/barro_golpe"
+  ]
+ },
+ "golem.barro.herido": {
+  "subtitle": "subtitles.silbertinte.golem.barro.herido",
+  "sounds": [
+   "silbertinte:golem/barro_herido1",
+   "silbertinte:golem/barro_herido2"
+  ]
+ },
+ "golem.barro.roto": {
+  "subtitle": "subtitles.silbertinte.golem.barro.roto",
+  "sounds": [
+   "silbertinte:golem/barro_roto"
+  ]
  }
 }

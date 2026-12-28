@@ -11,7 +11,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -246,18 +245,21 @@ public class Golem extends PathfinderMob {
 
     @Override public boolean removeWhenFarAway(double dist) { return false; }
 
-    @Override protected SoundEvent getHurtSound(DamageSource s) {
-        return coloso() ? SoundEvents.IRON_GOLEM_HURT : SoundEvents.DECORATED_POT_HIT;
-    }
+    Voz voz() { return Voz.de(tipo, tamano()); }
 
-    @Override protected SoundEvent getDeathSound() {
-        return coloso() ? SoundEvents.IRON_GOLEM_DEATH : SoundEvents.DECORATED_POT_BREAK;
-    }
+    @Override protected SoundEvent getHurtSound(DamageSource s) { return voz().herido().get(); }
+
+    @Override protected SoundEvent getDeathSound() { return voz().roto().get(); }
+
+    @Override public float getVoicePitch() { return super.getVoicePitch() * (tipo == Tipo.LEHMLING ? tamano().tono() : 1); }
 
     @Override protected void playStepSound(BlockPos pos, BlockState s) {
-        if (tipo == Tipo.LEHMLING) playSound(SonidosBarro.PASO.get(), coloso() ? .8F : .35F, tamano().tono());
-        else if (coloso()) playSound(SoundEvents.IRON_GOLEM_STEP, .8F, .7F);
-        else super.playStepSound(pos, s);
+        if (voz().paso() == null) super.playStepSound(pos, s);
+        else playSound(voz().paso().get(), coloso() ? .8F : .35F, tipo == Tipo.LEHMLING ? tamano().tono() : .7F);
+    }
+
+    void sonarGolpe() {
+        if (voz().golpe() != null) playSound(voz().golpe().get(), coloso() ? 1 : .6F, getVoicePitch());
     }
 
     @Override

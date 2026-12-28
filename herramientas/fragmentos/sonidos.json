@@ -4,14 +4,20 @@
   "subtitles.silbertinte.golem.barro.tapa": "Tapa que encaja",
   "subtitles.silbertinte.golem.barro.paso": "Pasos de barro",
   "subtitles.silbertinte.golem.barro.magia": "Tinta que despierta",
-  "subtitles.silbertinte.golem.barro.tinta": "Tinta que brota"
+  "subtitles.silbertinte.golem.barro.tinta": "Tinta que brota",
+  "subtitles.silbertinte.golem.barro.golpe": "Puño de barro golpea",
+  "subtitles.silbertinte.golem.barro.herido": "Barro que se agrieta",
+  "subtitles.silbertinte.golem.barro.roto": "Vasija que se rompe"
  },
  "en": {
   "subtitles.silbertinte.golem.barro.arrastre": "Clay grinds",
   "subtitles.silbertinte.golem.barro.tapa": "Lid clatters",
   "subtitles.silbertinte.golem.barro.paso": "Clay footsteps",
   "subtitles.silbertinte.golem.barro.magia": "Ink awakens",
-  "subtitles.silbertinte.golem.barro.tinta": "Ink pops"
+  "subtitles.silbertinte.golem.barro.tinta": "Ink pops",
+  "subtitles.silbertinte.golem.barro.golpe": "Clay fist strikes",
+  "subtitles.silbertinte.golem.barro.herido": "Clay cracks",
+  "subtitles.silbertinte.golem.barro.roto": "Vessel breaks"
  },
  "tags": {}
 }

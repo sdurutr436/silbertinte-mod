@@ -13,12 +13,19 @@ SONIDOS = {  # nombre: (originales, filtro)
     "barro_paso3": (["mud02.ogg", "gravel.ogg"], f"[0]{MONO},asetrate=38000,aresample=44100,volume=18dB[a];[1]{MONO},atrim=0:0.25,afade=out:st=0.12:d=0.13,volume=6dB[b];[a][b]amix=2:duration=longest:normalize=0"),
     "barro_magia1": (["magical_1.ogg"], f"[0]{MONO},volume=7dB"),
     "barro_magia2": (["magical_4.ogg"], f"[0]{MONO},volume=10dB"),
-    "barro_tinta": (["squishpop.mp3", "pop.ogg"], f"[0]{MONO},asetrate=36000,aresample=44100,volume=1dB[a];[1]{MONO},atrim=0.1,asetpts=PTS-STARTPTS,asetrate=32000,aresample=44100,volume=11dB[b];[a][b]amix=2:duration=longest:normalize=0")}
+    "barro_tinta": (["squishpop.mp3", "pop.ogg"], f"[0]{MONO},asetrate=36000,aresample=44100,volume=1dB[a];[1]{MONO},atrim=0.1,asetpts=PTS-STARTPTS,asetrate=32000,aresample=44100,volume=11dB[b];[a][b]amix=2:duration=longest:normalize=0"),
+    "barro_golpe": (["bfh1_hit_01.ogg", "bfh1_rock_breaking_03.ogg"], f"[0]{MONO},asetrate=36000,aresample=44100,volume=4dB[a];[1]{MONO},asetrate=38000,aresample=44100,volume=2dB,adelay=30[b];[a][b]amix=2:duration=longest:normalize=0"),
+    "barro_herido1": (["bfh1_rock_breaking_03.ogg", "bfh1_glass_hit_01.ogg"], f"[0]{MONO},volume=3dB[a];[1]{MONO},asetrate=24000,aresample=44100,volume=-4dB[b];[a][b]amix=2:duration=longest:normalize=0"),
+    "barro_herido2": (["bfh1_rock_breaking_02.ogg", "bfh1_glass_hit_02.ogg"], f"[0]{MONO},atrim=0:0.5,afade=out:st=0.3:d=0.2,volume=3dB[a];[1]{MONO},asetrate=24000,aresample=44100,volume=-4dB[b];[a][b]amix=2:duration=longest:normalize=0"),
+    "barro_roto": (["bfh1_rock_breaking_01.ogg", "bfh1_glass_breaking_06.ogg", "bfh1_rock_falling_01.ogg"], f"[0]{MONO},volume=4dB[a];[1]{MONO},asetrate=26000,aresample=44100,volume=-3dB[b];[2]{MONO},volume=2dB,adelay=450[c];[a][b][c]amix=3:duration=longest:normalize=0")}
 EVENTOS = {"arrastre": (["arrastre"], "Barro que se arrastra", "Clay grinds"),
            "tapa": (["tapa"], "Tapa que encaja", "Lid clatters"),
            "paso": (["paso1", "paso2", "paso3"], "Pasos de barro", "Clay footsteps"),
            "magia": (["magia1", "magia2"], "Tinta que despierta", "Ink awakens"),
-           "tinta": (["tinta"], "Tinta que brota", "Ink pops")}
+           "tinta": (["tinta"], "Tinta que brota", "Ink pops"),
+           "golpe": (["golpe"], "Puño de barro golpea", "Clay fist strikes"),
+           "herido": (["herido1", "herido2"], "Barro que se agrieta", "Clay cracks"),
+           "roto": (["roto"], "Vasija que se rompe", "Vessel breaks")}
 
 A.mkdir(parents=True, exist_ok=True)
 for nombre, (de, filtro) in SONIDOS.items():
