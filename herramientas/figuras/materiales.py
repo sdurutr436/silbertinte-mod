@@ -174,6 +174,12 @@ def nervada(q):  # nervio en medio y venas a los lados
     return np.where(u < .8, 2.2, np.where((np.floor(q.y) + np.floor(u)) % 4 == 0, -.45, .25))
 
 
+def fronda(q):  # hojitas sueltas, de dos en dos pixeles
+    x, y, z = (np.floor(v) for v in (q.x, q.y, q.z))
+    sombra = (np.floor(x / 2) * 7 + np.floor(y / 2) * 5 + np.floor(z / 2) * 3) % 11 < 2
+    return np.where(sombra, -1.1, np.where((x + y * 2) % 7 == 0, .8, 0))
+
+
 def seta(q):
     return {"arriba": np.floor(q.x) % 2 * .8 - .3, "abajo": np.floor(q.z) % 2 * -.8}.get(q.f.nombre, q.liso(.9))
 
@@ -234,7 +240,7 @@ def musgo(q, tono):  # crece encima de la piedra
 POR_MATERIAL = {"barrena": barrena, "liana": liana, "capullo": capullo, "espora": espora, "tocon": tocon, "anillos": tocon, "trenza": trenza, "correa": correa, "borde": liso, "tallo": liso, "nervio": liso, **dict.fromkeys(("arcilla", "pecho", "panzon", "lomo", "punio", "faldon"), arcilla), "ojal": liso,
                 **dict.fromkeys(("cuno", "hebilla", "clave", "marca", "chapa"), sellada), **dict.fromkeys(("coraza", "acero"), blindaje),
                 **dict.fromkeys(("hojon", "hojon2", "savia_hoja", "petalo", "pina"), hojon), **dict.fromkeys(("cuarzo", "punta"), cuarzo)}
-POR_RAMPA = {"hoja_palida": nervada, **dict.fromkeys(("savia_gris", "savia_azul", "charco"), mojado), "seta": seta, "paja": paja, "pizarra": pizarra, "hierro": hierro, "cobre": cobre, "manta": manta, "lana": lana, "eiche": roble,
+POR_RAMPA = {"hoja_palida": nervada, "fronda": fronda, **dict.fromkeys(("savia_gris", "savia_azul", "charco"), mojado), "seta": seta, "paja": paja, "pizarra": pizarra, "hierro": hierro, "cobre": cobre, "manta": manta, "lana": lana, "eiche": roble,
              **dict.fromkeys(("barro", "engobe", "cocido", "barniz"), barro), **dict.fromkeys(("piedra", "piedra_clara"), piedra), **dict.fromkeys(("plata", "corteza"), rama),
              **dict.fromkeys(("hoja_celeste", "hoja_roble", "hoja_honda", "musgo_roble"), follaje), **dict.fromkeys(("cuero", "solapa"), cuero)}
 

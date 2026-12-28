@@ -18,6 +18,19 @@ record BrotarPlanta(float hojaX, float hojaY) implements Brotar { // la savia su
         hoja(m, x, cuaja);
     }
 
+    @Override public void morir(GolemModelo m, float x) {
+        mover(m, 1);
+        float cae = Savia.derretir(m, m.cabeza, x), mustia = Mth.smoothstep(tramo(x, .55F, .8F));
+        ModelPart hoja = m.pieza("hoja"), planta = m.pieza("planta");
+        planta.visible = true; // estaba debajo desde el principio
+        planta.zRot += .25F * mustia;
+        for (String h : new String[] {"hojita_der", "hojita_izq"}) Savia.inflar(m.pieza(h), cae);
+        hoja.x += hojaX * cae + 3 * mustia;
+        hoja.y += hojaY * cae + mustia;
+        hoja.zRot += .7F * mustia;
+        Savia.desvanecer(m, x);
+    }
+
     private static void planta(GolemModelo m, float x, float cuaja) {
         ModelPart savia = m.pieza("savia_tallo");
         m.pieza("planta").visible = cuaja < 1;

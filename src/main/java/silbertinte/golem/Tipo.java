@@ -20,7 +20,9 @@ public enum Tipo {
         this.dano = dano;
     }
 
-    static boolean brota(Tipo t, Tamano g) { return t == SILBERLING && g.ordinal() <= Tamano.ANCHO.ordinal(); } // bola de savia que sale de una planta
+    static boolean brota(Tipo t) { return t == SILBERLING; } // savia que sale de una planta
+
+    static boolean arrastra(Tipo t, Tamano g) { return brota(t) && g.ordinal() <= Tamano.ANCHO.ordinal(); } // sin patas
 
     public float alto(Tamano g) { return this == LEHMLING && g == Tamano.COLOSO ? 4 : g.alto; } // el haniwa saca un bloque a los demas
 

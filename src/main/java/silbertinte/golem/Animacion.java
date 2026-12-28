@@ -13,13 +13,16 @@ interface Animacion { // se suma a la postura de reposo
 
     default void plegar(GolemModelo m, float cuanto) { if (cuanto > 0) m.apagar(p -> cuanto); }
 
+    default void morir(GolemModelo m, float x) {} // de 0 a 1; si el material no se despide, cae como todos
+
+    default void herir(GolemModelo m, float x) {} // de 0 a 1, al recibir un golpe
+
     default float brasa(GolemEstado s) { return s.brasa(); }
 
     static Animacion de(Tipo t, Tamano g) {
-        if (Tipo.brota(t, g)) return new AnimacionBrote(Brotar.de(g));
         return switch (t) {
             case LEHMLING -> new AnimacionLehmling();
-            case SILBERLING -> new AnimacionSilberling();
+            case SILBERLING -> Tipo.arrastra(t, g) ? new AnimacionBrote(Brotar.de(g)) : new AnimacionArbol(Brotar.de(g));
             case STEINRIESE -> new AnimacionSteinriese();
             case EICHENRIESE -> new AnimacionEichenriese();
             case MINERO -> new AnimacionMinero();

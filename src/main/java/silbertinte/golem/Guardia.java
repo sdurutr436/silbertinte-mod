@@ -1,6 +1,7 @@
 package silbertinte.golem;
 
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.Vec3;
@@ -9,6 +10,8 @@ import silbertinte.siegel.Zwilling;
 import silbertinte.wesen.Loescher;
 
 final class Guardia implements Arbeit {
+    private static final double ESCAPA = 1.5;
+
     @Override public @Nullable Ziel suchen(Golem g, ServerLevel l) {
         if (g.kraft().sanft()) return null;
         LivingEntity e = Busqueda.ente(g, LivingEntity.class, g::enemigo);
@@ -18,17 +21,22 @@ final class Guardia implements Arbeit {
     @Override public boolean handeln(Golem g, ServerLevel l, Ziel z) {
         if (g.kraft().sanft()) return false;
         g.actuar();
-        g.sonarGolpe();
-        if (z.ente() instanceof Loescher b) b.manchar(g.element());
-        Zwilling.cruzar(l, g, g.getEyePosition(), z.ente().getBoundingBox().getCenter(), g.element(), g.marcas());
-        if (g.coloso() || Rendimiento.breit(g)) barrer(g, l);
-        else g.doHurtTarget(l, z.ente());
+        g.golpe.lanzar(g.caracter().impacto(), () -> pegar(g, l, z.ente()));
         return z.ente().isAlive();
     }
 
     @Override public int pausa() { return 20; }
 
     @Override public Causa causa() { return Causa.PELIGRO; }
+
+    private static void pegar(Golem g, ServerLevel l, Entity e) {
+        g.sonarGolpe();
+        if (!e.isAlive() || g.distanceTo(e) > g.tamano().alcance + g.getBbWidth() + ESCAPA) return; // se ha apartado
+        if (e instanceof Loescher b) b.manchar(g.element());
+        Zwilling.cruzar(l, g, g.getEyePosition(), e.getBoundingBox().getCenter(), g.element(), g.marcas());
+        if (g.coloso() || Rendimiento.breit(g)) barrer(g, l);
+        else g.doHurtTarget(l, e);
+    }
 
     private static void barrer(Golem g, ServerLevel l) {
         double r = (g.coloso() ? 4 : 1.5) * g.kraft().radio(), empuje = g.coloso() ? g.kraft().fuerza() : 0;

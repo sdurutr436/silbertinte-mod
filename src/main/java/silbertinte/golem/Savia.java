@@ -29,6 +29,26 @@ final class Savia { // lo que hace la savia al despertar, sea cual sea la planta
         m.brazoIzq.xRot -= arriba;
     }
 
+    static float derretir(GolemModelo m, float x) { // devuelve cuanto ha caido
+        float cae = Mth.smoothstep(tramo(x, .04F, .4F));
+        m.pieza("ojos").yScale = 1 - .8F * tramo(x, 0, .2F);
+        return cae;
+    }
+
+    static float derretir(GolemModelo m, ModelPart bola, float x) { // devuelve cuanto ha caido
+        float cae = Mth.smoothstep(tramo(x, .04F, .6F)), brazos = 1 - tramo(x, .1F, .4F);
+        bola.yScale = Mth.lerp(cae, 1, .04F);
+        bola.xScale = bola.zScale = 1 + .3F * Mth.sin(cae * 2.2F);
+        bola.visible = cae < 1;
+        m.pieza("ojos").yScale = 1 - .8F * tramo(x, 0, .25F);
+        inflar(m.brazoDer, brazos);
+        inflar(m.brazoIzq, brazos);
+        extender(m.pieza("charco"), 1.15F * tramo(x, .25F, .6F));
+        return cae;
+    }
+
+    static void desvanecer(GolemModelo m, float x) { inflar(m.torso, 1 - Mth.smoothstep(tramo(x, .8F, 1))); }
+
     static void inflar(ModelPart p, float tamano) {
         extender(p, tamano);
         p.yScale = tamano;

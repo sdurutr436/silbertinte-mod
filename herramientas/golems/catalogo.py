@@ -4,27 +4,23 @@ from figuras.despliegue import empaquetar
 from figuras.pintura import pintar
 from golems.barrenero import barrenero
 from golems.barro import HABITUAL_ANCHO, SORPRESAS, barro
-from golems.brote import brote
 from golems.esqueleto import TAMANOS
 from golems.minero import minero
 from golems.piedra import piedra
 from golems.plata import plata
 from golems.roble import roble
 from golems.ropa import tracht
-from golems.semilla import semilla
 from golems.tinta import tinta
-from golems.tocon import ancho
 
 # cada tipo, con su tamano de siempre
 TIPOS = {"lehmling": (barro, "pequeno"), "silberling": (plata, "pequeno"), "steinriese": (piedra, "coloso"), "eichenriese": (roble, "coloso"), "minero": (minero, "pequeno"), "barrenero": (barrenero, "ancho")}
-A_MANO = {("silberling", "diminuto"): semilla, ("silberling", "pequeno"): brote, ("silberling", "ancho"): ancho}  # los que no salen del esqueleto
 
 
 def clave(tipo, tam): return HABITUAL_ANCHO if (tipo, tam) == ("lehmling", "ancho") else f"{tipo}_{tam}"
 
 
 def cuerpo(tipo, tam):
-    c = A_MANO[tipo, tam]() if (tipo, tam) in A_MANO else TIPOS[tipo][0](tam)
+    c = TIPOS[tipo][0](tam)
     c.nombre = clave(tipo, tam)
     return separar(c)
 

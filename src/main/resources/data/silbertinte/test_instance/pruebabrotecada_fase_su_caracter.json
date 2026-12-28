@@ -1,6 +1,6 @@
 {
  "type": "minecraft:function",
- "function": "silbertinte:pruebabrotehasta_el_ancho",
+ "function": "silbertinte:pruebabrotecada_fase_su_caracter",
  "environment": "minecraft:default",
  "structure": "silbertinte:golem_llano",
  "max_ticks": 100,

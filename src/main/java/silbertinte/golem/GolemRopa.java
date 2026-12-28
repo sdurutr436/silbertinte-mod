@@ -34,7 +34,7 @@ final class GolemRopa extends RenderLayer<GolemEstado, GolemModelo> {
 
     @Override
     public void submit(PoseStack pose, SubmitNodeCollector nodos, int luz, GolemEstado s, float yRot, float xRot) {
-        if (s.isInvisible) return;
+        if (s.isInvisible || s.muerte > 0) return;
         for (Tracht r : s.ropa) {
             pose.pushPose();
             colocar(pose, r, s);

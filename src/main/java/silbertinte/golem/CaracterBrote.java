@@ -1,14 +1,15 @@
 package silbertinte.golem;
 
-import net.minecraft.core.particles.DustParticleOptions;
+import static silbertinte.golem.EfectosPlata.destello;
+import static silbertinte.golem.EfectosPlata.sonar;
+
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 
 final class CaracterBrote implements Caracter {
     private record Tiempos(int despertar, int cuaja, int encaja, int listo, int recoger) {} // en ticks, a la par que Brotar
 
-    private static final int NUNCA = -1;
+    private static final int NUNCA = -1, ACCION = 14, MUERTE = 90;
     private static final Tiempos PLANTA = new Tiempos(50, 20, NUNCA, 38, 30), TOCON = new Tiempos(80, 26, 62, 70, 48);
 
     private static Tiempos tiempos(Tamano t) { return t == Tamano.ANCHO ? TOCON : PLANTA; }
@@ -24,6 +25,12 @@ final class CaracterBrote implements Caracter {
 
     @Override public boolean reposa() { return true; }
 
+    @Override public int accion() { return ACCION; }
+
+    @Override public int impacto() { return Math.round(accion() * LLEGA); }
+
+    @Override public int muerte() { return MUERTE; }
+
     @Override public int gestos() { return GestoBrote.values().length; }
 
     @Override public int duraGesto(int gesto) { return GestoBrote.values()[gesto].dura; }
@@ -38,6 +45,12 @@ final class CaracterBrote implements Caracter {
             }
             default -> {}
         }
+    }
+
+    @Override public void morir(Golem g, ServerLevel l, int tick) { // se deshace, la planta toca suelo y se marchita
+        if (tick == 2) sonar(g, SoundEvents.HONEY_BLOCK_SLIDE, .9F, .7F);
+        if (tick == MUERTE * 3 / 5) sonar(g, g.tamano() == Tamano.ANCHO ? SoundEvents.WOOD_FALL : SoundEvents.AZALEA_LEAVES_FALL, .9F, .8F);
+        if (tick == MUERTE * 4 / 5) sonar(g, SoundEvents.AZALEA_LEAVES_BREAK, .7F, .8F);
     }
 
     @Override public void notarGesto(Golem g, ServerLevel l, int gesto, int tick) {
@@ -62,11 +75,4 @@ final class CaracterBrote implements Caracter {
             destello(g, l);
         }
     }
-
-    private static void destello(Golem g, ServerLevel l) {
-        if (g.isSilent()) return;
-        l.sendParticles(new DustParticleOptions(g.element().color, 1), g.getX(), g.getY() + g.getBbHeight() * .3, g.getZ(), 24, g.getBbWidth() * .7, .35, g.getBbWidth() * .7, .05);
-    }
-
-    private static void sonar(Golem g, SoundEvent s, float volumen, float tono) { g.playSound(s, volumen, tono * (1.25F - .25F * g.tamano().ordinal())); }
 }

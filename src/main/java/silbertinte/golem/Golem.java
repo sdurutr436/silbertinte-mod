@@ -48,8 +48,7 @@ public class Golem extends PathfinderMob {
     // -1 = sin sortear
     private static final EntityDataAccessor<Integer> VARIANTE = SynchedEntityData.defineId(Golem.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> ESTADO = SynchedEntityData.defineId(Golem.class, EntityDataSerializers.INT);
-    private static final byte ACTUAR = 4;
-    public static final int DURA_ACCION = 12;
+    private static final byte ACTUAR = 4, HUMO = 60;
 
     private static final List<Pasiva> PASIVAS = List.of(new Hojarasca(), new Faro(), new Mejora(), new Motas());
 
@@ -59,6 +58,8 @@ public class Golem extends PathfinderMob {
     final Maquina maquina = new Maquina(this);
     final Gestos gestos = new Gestos(this);
     final Pliegue pliegue = new Pliegue();
+    final Rastro rastro = new Rastro();
+    final Golpe golpe = new Golpe();
     ArbeitGoal trabajo; // registerGoals() corre antes que los campos
     private @Nullable UUID dueno;
     private BlockPos base = BlockPos.ZERO;
@@ -66,6 +67,7 @@ public class Golem extends PathfinderMob {
     private List<Rand> marcas = List.of();
     private Rand.Kraft kraft = Rand.Kraft.de(List.of());
     private int accion;
+    private boolean zurda;
 
     public Golem(EntityType<? extends Golem> type, Level level, Tipo tipo) {
         super(type, level);
@@ -210,16 +212,20 @@ public class Golem extends PathfinderMob {
     }
 
     void actuar() {
-        accion = DURA_ACCION;
+        accion = caracter().accion();
         level().broadcastEntityEvent(this, ACTUAR);
     }
+
+    boolean zurda() { return zurda; }
 
     public float accion(float parcial) { return accion > 0 ? accion - parcial : 0; }
 
     @Override
     public void handleEntityEvent(byte id) {
-        if (id == ACTUAR) accion = DURA_ACCION;
-        else if (!gestos.recibir(id)) super.handleEntityEvent(id);
+        if (id == ACTUAR) {
+            accion = caracter().accion();
+            zurda = !zurda;
+        } else if (!gestos.recibir(id)) super.handleEntityEvent(id);
     }
 
     boolean enemigo(LivingEntity e) { // nunca jugadores, mascotas, aldeanos ni golems
@@ -237,11 +243,13 @@ public class Golem extends PathfinderMob {
             maquina.contar();
             gestos.avanzar();
             pliegue.tick(estado().plegado, caracter().dura(estado(), tamano()));
+            rastro.tick(this);
             Motas.humo(this);
             return;
         }
         caracter().notar(this, l, estado(), maquina.ticks());
         maquina.tick();
+        if (isAlive()) golpe.tick();
         if (tipo == Tipo.MINERO && tickCount % 4 == 0) farol.seguir(this, l);
         if (siegel() != null) PASIVAS.forEach(p -> p.tick(this, l));
     }
@@ -272,6 +280,15 @@ public class Golem extends PathfinderMob {
         gestos.cortar();
         trabajo.mirarYa();
         maquina.avisar(Causa.GOLPE);
+    }
+
+    @Override protected void tickDeath() {
+        deathTime++;
+        if (!(level() instanceof ServerLevel l) || isRemoved()) return;
+        caracter().morir(this, l, deathTime);
+        if (deathTime < caracter().muerte()) return;
+        l.broadcastEntityEvent(this, HUMO);
+        remove(RemovalReason.KILLED);
     }
 
     @Override public boolean canTrample(ServerLevel level, BlockState state, BlockPos pos, double fallDistance) { return false; }

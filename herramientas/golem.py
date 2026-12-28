@@ -1,4 +1,5 @@
 """Recursos de los golems."""
+import math
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
@@ -62,6 +63,19 @@ def hoja_sellos():  # fila 0: 5x5; las otras dos, 7x7 y 13x13
     return img
 
 
+def rastro():  # mancha de tinta: redonda, con el borde roto y unas gotas sueltas
+    img = Image.new("RGBA", (16, 16))
+    for x in range(16):
+        for y in range(16):
+            lejos, vuelta = math.hypot(x - 7.5, y - 7.5), math.atan2(y - 7.5, x - 7.5)
+            borde = 5.6 + .9 * math.sin(vuelta * 3 + 1) + .6 * math.sin(vuelta * 7)
+            if lejos < borde: img.putpixel((x, y), (150, 150, 158, 235) if lejos > borde - 1.4 else (110, 110, 120, 235))
+    for x, y in ((1, 3), (14, 5), (3, 14), (13, 14)): img.putpixel((x, y), (150, 150, 158, 200))
+    img.putpixel((6, 5), (235, 235, 240, 235))
+    img.putpixel((7, 5), (235, 235, 240, 235))
+    return img
+
+
 def halo():  # luz cuadrada que se apaga hacia fuera, a escalones
     img = Image.new("RGBA", (16, 16))
     for x in range(16):
@@ -82,15 +96,16 @@ for nombre, (sitios, medida, piel, brillo) in zip(nombres, pintados):
     todos[nombre] = (cuerpo, sitios, medida)
 textura("entity/golem/siegel", hoja_sellos())
 textura("entity/golem/halo", halo())
+textura("entity/golem/rastro", rastro())
 modelo_java(todos)
 
 ICONOS = {  # o contorno, D sombra, B medio, C luz, k hueco, e ojos, L y l adorno, p placa
     "lehmling": ["......oooo......", "......oCBo......", "...oooCBBBooo...", "..oLLLLLLLLLlo..", "...okkekkekko...", "..oookekkekooo..",
                  ".oBooCBBBBDooDo.", ".oBo.oCBBDo.oDo.", ".oooCLLLLLlDooo.", ".oCCBBBBBBBBDDo.", "oCBoCBppBBBDoBDo", "oBBoBBppBBDDoBDo",
                  ".oo.oBBBBDDo.oo.", ".....oBooBo.....", ".....oBooBo.....", "....oCBooCBo...."],
-    "silberling": ["..........o..o..", "....o....oCooCo.", "...oCo....oCCo..", "....oCooooCoo...", "..oooCCCCBoooo..", "..oDDoCeBBoDDo..",
-                   "...oooCeBBooo...", "....ooCeBBolo...", "...oCoooBoLLlo..", "...oBCCBBCCLlo..", "...oBoCBBDoBo...", "...oDCCppCCDo...",
-                   "....ooLLLloo....", ".....oLlLlo.....", ".....oBooBo.....", ".....ookook....."],
+    "silberling": ["........oo......", ".......oLLo.....", "......oLLLLo....", "......oLppLo....", "......oLppLo....", ".......oLLo.....",
+                   "........olo.....", "....ooooLoooo...", "...oCCCBLBBBBo..", "..oCCBBBBBBBDDo.", "..oCBeeBBeeBDDo.", ".owBBeeBBeeBBwo.",
+                   ".owwBBBBBBBBwwo.", ".oowwBBBBBBwwoo.", "..ooDDDDDDDDoo..", "....oooooooo...."],
     "steinriese": [".....w..w..w....", "....owoowoow....", ".ooooCCCCCCooooo", "oCCBoBBBBBBoCCBo", "oCBBoeBDDeBoCBBo", "oBBDoBBDDBBoBBDo",
                    ".oooookBkBkooooo", ".oCBBooooooCBBo.", "oCBBoCBppBDoCBBo", "oBBDoBBppBDoBBDo", "oCCBooBBBDooCCBo", "oCBBDoooooooCBBo",
                    "ooooooCBoCBooooo", "...oCBBooCBBo...", "...oBBDooBBDo...", "...owwwoowwwo..."],
@@ -103,10 +118,10 @@ ICONOS = {  # o contorno, D sombra, B medio, C luz, k hueco, e ojos, L y l adorn
     "barrenero": [".......ol.......", "......oLlo......", "......olLo......", ".....oLlLlo.....", ".....olLlLo.....", ".oooowwwwwwoooo.",
                   "oCCCoheehehoCCCo", "oCBBohhhhhhoBBDo", "owBwooohhooowBwo", "oBBDoCBppBDoBBDo", "owwwoCBppBDowwwo", "oLlLoohhhhooLlLo",
                   "olLloCBooBDolLlo", ".oLlooooooooLlo.", "..olohhoohholo..", "...o.oooooo.o..."]}
-ADORNO = {"lehmling": "engobe", "silberling": "hoja_celeste", "steinriese": "musgo", "eichenriese": "hoja_roble", "minero": "coraza", "barrenero": "acero_azul"}
-CUERO = {"lehmling": "barro", "silberling": "plata", "steinriese": "piedra", "eichenriese": "roble", "minero": "pizarra", "barrenero": "coraza"}
+ADORNO = {"lehmling": "engobe", "silberling": "hoja_palida", "steinriese": "musgo", "eichenriese": "hoja_roble", "minero": "coraza", "barrenero": "acero_azul"}
+CUERO = {"lehmling": "barro", "silberling": "savia_gris", "steinriese": "piedra", "eichenriese": "roble", "minero": "pizarra", "barrenero": "coraza"}
 
-PLACA = {"lehmling": RAMPAS["engobe"][4], "silberling": RAMPAS["plata"][6], "steinriese": RAMPAS["piedra_clara"][6], "eichenriese": RAMPAS["madera"][4], "minero": RAMPAS["hierro"][5], "barrenero": RAMPAS["hierro"][5]}
+PLACA = {"lehmling": RAMPAS["engobe"][4], "silberling": RAMPAS["savia_gris"][1], "steinriese": RAMPAS["piedra_clara"][6], "eichenriese": RAMPAS["madera"][4], "minero": RAMPAS["hierro"][5], "barrenero": RAMPAS["hierro"][5]}
 
 
 def cinco(k):
@@ -117,7 +132,7 @@ def cinco(k):
 for tipo, filas in ICONOS.items():
     t, d = cinco(CUERO[tipo]), cinco(ADORNO[tipo])
     textura(f"item/golem_{tipo}", dibujo(filas, {"o": mezcla(t[0], (18, 16, 30), .62), "D": t[0], "B": t[2], "C": t[4], "k": RAMPAS["hueco"][3],
-                                                 "e": (150, 235, 255), "L": d[3], "l": d[1], "p": PLACA[tipo], "h": RAMPAS["hierro"][3], "w": RAMPAS[{"steinriese": "cuarzo", "eichenriese": "espina"}.get(tipo, "laton")][-2],
+                                                 "e": (150, 235, 255), "L": d[3], "l": d[1], "p": PLACA[tipo], "h": RAMPAS["hierro"][3], "w": RAMPAS[{"silberling": "savia_azul", "steinriese": "cuarzo", "eichenriese": "espina"}.get(tipo, "laton")][-2],
                                                  "m": RAMPAS["madera"][2], "r": RAMPAS["cuero"][2]}))
     modelo = lambda g: {"type": "minecraft:model", "model": f"{ID}:item/golem_{tipo}_{g}"}
     for g in TAMANOS:

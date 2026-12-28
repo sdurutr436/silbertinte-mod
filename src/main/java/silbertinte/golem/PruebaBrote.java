@@ -23,11 +23,13 @@ public final class PruebaBrote { // los de plata que salen de una planta
     }
 
     @GameTest(structure = "silbertinte:golem_llano")
-    public static void hastaElAncho(GameTestHelper h) {
+    public static void cadaFaseSuCaracter(GameTestHelper h) {
         for (Tamano t : Tamano.values()) {
             Golem g = h.spawn(Golems.entidad(Tipo.SILBERLING), SITIO);
             g.setTamano(t);
-            h.assertTrue((g.caracter() == Caracter.BROTE) == (t.ordinal() <= Tamano.ANCHO.ordinal()), "brota: " + t);
+            h.assertTrue((g.caracter() == Caracter.BROTE) == Tipo.arrastra(g.tipo, t), "sin patas: " + t);
+            h.assertTrue(g.caracter().reposa() && g.caracter().gestos() >= 3, "reposo y tres gestos: " + t);
+            for (int i = 0; i < g.caracter().gestos(); i++) h.assertTrue(g.caracter().duraGesto(i) > 0, "dura el gesto " + i);
             g.discard();
         }
         h.succeed();
@@ -41,6 +43,12 @@ public final class PruebaBrote { // los de plata que salen de una planta
 
     @GameTest(structure = "silbertinte:golem_llano", maxTicks = 200)
     public static void despiertaElTocon(GameTestHelper h) { despiertaYSeRecoge(h, Tamano.ANCHO); }
+
+    @GameTest(structure = "silbertinte:golem_llano", maxTicks = 300)
+    public static void despiertaElBrinzal(GameTestHelper h) { despiertaYSeRecoge(h, Tamano.GRANDE); }
+
+    @GameTest(structure = "silbertinte:golem_llano", maxTicks = 300)
+    public static void despiertaElArbol(GameTestHelper h) { despiertaYSeRecoge(h, Tamano.COLOSO); }
 
     private static void despiertaYSeRecoge(GameTestHelper h, Tamano t) {
         Golem g = brote(h, Siegel.WACHT, t);
@@ -70,10 +78,15 @@ public final class PruebaBrote { // los de plata que salen de una planta
         });
     }
 
-    @GameTest(structure = "silbertinte:golem_llano")
-    public static void tresGestos(GameTestHelper h) {
-        h.assertTrue(Caracter.BROTE.gestos() >= 3, "gestos de espera");
-        for (int i = 0; i < Caracter.BROTE.gestos(); i++) h.assertTrue(Caracter.BROTE.duraGesto(i) > 0, "dura el gesto " + i);
-        h.succeed();
+    @GameTest(structure = "silbertinte:golem_llano", maxTicks = 200)
+    public static void mueren(GameTestHelper h) { // despacio, y acaban por irse
+        Golem g = brote(h, Siegel.ERNTE);
+        g.maquina.poner(Estado.ESPERANDO);
+        g.hurtServer(h.getLevel(), h.getLevel().damageSources().generic(), 1000);
+        h.runAfterDelay(40, () -> h.assertTrue(!g.isRemoved() && g.isDeadOrDying(), "todavia se deshace"));
+        h.runAfterDelay(g.caracter().muerte() + HOLGURA, () -> {
+            h.assertTrue(g.isRemoved(), "ya no queda nada");
+            h.succeed();
+        });
     }
 }

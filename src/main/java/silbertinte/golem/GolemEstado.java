@@ -1,6 +1,7 @@
 package silbertinte.golem;
 
 import java.util.EnumSet;
+import java.util.List;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
@@ -13,6 +14,10 @@ final class GolemEstado extends LivingEntityRenderState {
     Tamano tamano = Tamano.PEQUENO;
     @Nullable Variante variante; // solo el ancho de barro
     float accion; // de 0 a 1
+    boolean zurda; // que puno toca
+    float herido; // de 0 a 1, desde el ultimo golpe
+    float muerte; // de 0 a 1, en los que se despiden a su manera
+    List<Rastro.Mancha> rastro = List.of();
     Estado estado = Estado.APAGADO;
     float ticks; // en este estado
     float pliegue; // 1 = cerrado del todo
@@ -26,7 +31,11 @@ final class GolemEstado extends LivingEntityRenderState {
         variante = Variante.tiene(g.tipo, tamano) ? g.variante() : null;
         element = g.element();
         float queda = g.accion(parcial);
-        accion = queda > 0 ? 1 - queda / Golem.DURA_ACCION : 0;
+        accion = queda > 0 ? 1 - queda / g.caracter().accion() : 0;
+        zurda = g.zurda();
+        rastro = g.rastro.desde(g, parcial);
+        herido = g.hurtTime > 0 && g.hurtDuration > 0 ? 1 - Math.max(0, g.hurtTime - parcial) / g.hurtDuration : 0;
+        despedir(g);
         estado = g.estado();
         ticks = g.maquina.ticks() + parcial;
         pliegue = g.pliegue.en(parcial, estado.plegado);
@@ -34,6 +43,14 @@ final class GolemEstado extends LivingEntityRenderState {
         hecho = gesto < 0 ? 0 : g.gestos.hecho(parcial);
         ropa.clear();
         for (Tracht t : Tracht.values()) if (g.lleva(t)) ropa.add(t);
+    }
+
+    private void despedir(Golem g) { // sin volcarse ni ponerse rojo
+        muerte = 0;
+        if (deathTime <= 0 || !Tipo.brota(g.tipo)) return;
+        muerte = Math.min(1, deathTime / g.caracter().muerte());
+        deathTime = 0;
+        hasRedOverlay = g.hurtTime > 0;
     }
 
     float brasa() { return estado == Estado.DESPERTANDO ? Math.min(1, ticks / Tiempos.de(tamano).abre()) : 1 - pliegue; } // la tinta se enciende poco a poco

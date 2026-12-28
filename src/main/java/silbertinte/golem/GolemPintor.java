@@ -43,6 +43,7 @@ final class GolemPintor extends MobRenderer<Golem, GolemEstado, GolemModelo> {
 
     @Override
     public void submit(GolemEstado s, PoseStack pose, SubmitNodeCollector nodos, CameraRenderState camara) {
+        GolemRastro.pintar(s, pose, nodos);
         model = modelo(s); // antes de dibujar: las capas usan getParentModel()
         super.submit(s, pose, nodos, camara);
     }

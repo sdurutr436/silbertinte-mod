@@ -27,7 +27,7 @@ final class GolemBrillo extends RenderLayer<GolemEstado, GolemModelo> { // ojos,
         // en Forge, eyes() usa la luz que recibe
         nodos.order(1).submitModel(getParentModel(), s, pose, RenderTypes.eyes(getParentModel().brillo), LightCoordsUtil.FULL_BRIGHT,
             OverlayTexture.NO_OVERLAY, color, null, s.outlineColor);
-        sello(pose, nodos, s, color(s, s.pecho()));
+        sello(pose, nodos, s, color(s, s.pecho() * Math.max(0, 1 - 2 * s.muerte)));
     }
 
     private static int color(GolemEstado s, float fuerza) { // late, y los oscuros se aclaran para que se lean

@@ -20,6 +20,17 @@ final class BrotarTocon implements Brotar { // la savia levanta el tocon, le da 
         AnimacionBrote.estirar(m, -GOLPE * Mth.sin(Mth.PI * tramo(x, ENCAJA, .9F)));
     }
 
+    @Override public void morir(GolemModelo m, float x) { // el casco baja con la bola y se queda en el suelo, boca abajo
+        mover(m, 1);
+        float cae = Savia.derretir(m, m.pieza("bola"), x), mustia = Mth.smoothstep(tramo(x, .55F, .8F));
+        ModelPart t = m.pieza("tocon"), h = m.pieza("hoja");
+        t.y += SUELO * cae;
+        t.zRot += .12F * Mth.sin(Mth.PI * 3 * cae) * (1 - cae);
+        h.y += SUELO * cae;
+        h.zRot += .9F * mustia;
+        Savia.desvanecer(m, x);
+    }
+
     private static float altura(float x) { // lo sube la savia, salta al girar y cae encajado
         float subido = Mth.lerp(Mth.smoothstep(tramo(x, .12F, .5F)), SUELO, ENCIMA), cae = tramo(x, .66F, ENCAJA);
         return Mth.lerp(cae * cae, subido, 0) - SALTO * Mth.sin(Mth.PI * tramo(x, .52F, .74F));
