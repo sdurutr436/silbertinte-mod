@@ -18,5 +18,18 @@
    "silbertinte:golem/barro_paso2",
    "silbertinte:golem/barro_paso3"
   ]
+ },
+ "golem.barro.magia": {
+  "subtitle": "subtitles.silbertinte.golem.barro.magia",
+  "sounds": [
+   "silbertinte:golem/barro_magia1",
+   "silbertinte:golem/barro_magia2"
+  ]
+ },
+ "golem.barro.tinta": {
+  "subtitle": "subtitles.silbertinte.golem.barro.tinta",
+  "sounds": [
+   "silbertinte:golem/barro_tinta"
+  ]
  }
 }

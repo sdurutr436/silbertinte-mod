@@ -5,7 +5,8 @@ import net.minecraftforge.registries.RegistryObject;
 import silbertinte.Registro;
 
 final class SonidosBarro { // los ficheros salen de herramientas/sonidos.py
-    static final RegistryObject<SoundEvent> ARRASTRE = sonido("arrastre"), TAPA = sonido("tapa"), PASO = sonido("paso");
+    static final RegistryObject<SoundEvent> ARRASTRE = sonido("arrastre"), TAPA = sonido("tapa"), PASO = sonido("paso"),
+        MAGIA = sonido("magia"), TINTA = sonido("tinta");
 
     static void init() {}
 

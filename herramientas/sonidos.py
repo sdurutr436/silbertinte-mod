@@ -10,10 +10,15 @@ SONIDOS = {  # nombre: (originales, filtro)
     "barro_tapa": (["stone01.ogg", "movido.mp3"], f"[0]{MONO},volume=8dB[a];[1]{MONO},asetrate=54000,aresample=44100,volume=-12dB[b];[a][b]amix=2:duration=longest:normalize=0"),
     "barro_paso1": (["mud02.ogg", "stone01.ogg"], f"[0]{MONO},volume=18dB[a];[1]{MONO},volume=2dB[b];[a][b]amix=2:duration=longest:normalize=0"),
     "barro_paso2": (["gravel.ogg"], f"[0]{MONO},atrim=0:0.32,afade=out:st=0.2:d=0.12,volume=11dB"),
-    "barro_paso3": (["mud02.ogg", "gravel.ogg"], f"[0]{MONO},asetrate=38000,aresample=44100,volume=18dB[a];[1]{MONO},atrim=0:0.25,afade=out:st=0.12:d=0.13,volume=6dB[b];[a][b]amix=2:duration=longest:normalize=0")}
+    "barro_paso3": (["mud02.ogg", "gravel.ogg"], f"[0]{MONO},asetrate=38000,aresample=44100,volume=18dB[a];[1]{MONO},atrim=0:0.25,afade=out:st=0.12:d=0.13,volume=6dB[b];[a][b]amix=2:duration=longest:normalize=0"),
+    "barro_magia1": (["magical_1.ogg"], f"[0]{MONO},volume=7dB"),
+    "barro_magia2": (["magical_4.ogg"], f"[0]{MONO},volume=10dB"),
+    "barro_tinta": (["squishpop.mp3", "pop.ogg"], f"[0]{MONO},asetrate=36000,aresample=44100,volume=1dB[a];[1]{MONO},atrim=0.1,asetpts=PTS-STARTPTS,asetrate=32000,aresample=44100,volume=11dB[b];[a][b]amix=2:duration=longest:normalize=0")}
 EVENTOS = {"arrastre": (["arrastre"], "Barro que se arrastra", "Clay grinds"),
            "tapa": (["tapa"], "Tapa que encaja", "Lid clatters"),
-           "paso": (["paso1", "paso2", "paso3"], "Pasos de barro", "Clay footsteps")}
+           "paso": (["paso1", "paso2", "paso3"], "Pasos de barro", "Clay footsteps"),
+           "magia": (["magia1", "magia2"], "Tinta que despierta", "Ink awakens"),
+           "tinta": (["tinta"], "Tinta que brota", "Ink pops")}
 
 A.mkdir(parents=True, exist_ok=True)
 for nombre, (de, filtro) in SONIDOS.items():
