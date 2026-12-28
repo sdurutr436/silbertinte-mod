@@ -124,3 +124,7 @@ Guardianes. El monigote del casco grande, el ancho lunar, cuatro grandes y cuatr
 Lodo, tinta y savia. Cada material por separado y los tres juntos.
 
 [![lodo, tinta y savia](079-plata-fluidos.webp)](079-plata-fluidos.webp)
+
+Masas del árbol de plata. Se empieza de cero: ovillos de ramas, montones de troncos, nudos y maraña, con la savia dentro.
+
+[![masas del árbol de plata](080-plata-masas.webp)](080-plata-masas.webp)
