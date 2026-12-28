@@ -46,7 +46,7 @@ final class Despertar { // lo que tarda uno de barro en levantarse y destaparse
         if (golem.isSilent()) return;
         double y = golem.getY() + golem.getBbHeight(), ancho = golem.getBbWidth() * .15;
         int n = 6 + 5 * golem.tamano().ordinal();
-        l.sendParticles(ParticleTypes.SQUID_INK, golem.getX(), y, golem.getZ(), n, ancho, .1, ancho, .06);
+        l.sendParticles(ParticleTypes.SQUID_INK, golem.getX(), y, golem.getZ(), n / 5, ancho * 1.6, .1, ancho * 1.6, .06);
         l.sendParticles(new DustParticleOptions(golem.element().color, 1.2F), golem.getX(), y + .2, golem.getZ(), n, ancho * 1.6, .25, ancho * 1.6, .02);
     }
 }
