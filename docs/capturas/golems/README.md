@@ -73,6 +73,8 @@ A, la crátera, sale el 90 % de las veces; B, el barril, y C, el cuerpo del gran
 
 ## Plata: punto de partida
 
+La historia completa del diseño está en [PLATA.md](../../PLATA.md).
+
 Los cinco tamaños antes de rehacerlos: apagados, despiertos y con ropa.
 
 [![la plata antes](068-plata-antes.webp)](068-plata-antes.webp)
@@ -132,6 +134,10 @@ Masas del árbol de plata. Se empieza de cero: ovillos de ramas, montones de tro
 Gotas y ovillos. El pequeño es una gota de savia con una hoja por pelo; debajo, cuatro variantes del ovillo.
 
 [![gotas y ovillos](081-plata-gotas.webp)](081-plata-gotas.webp)
+
+Dibujo a mano del pequeño, despierto, recogido y al despertar.
+
+[![dibujo del pequeño](102-plata-dibujo-del-pequeno.webp)](102-plata-dibujo-del-pequeno.webp)
 
 Brote de savia, para el pequeño. Despierto es una bola de savia con una hoja; recogido, una planta sobre un charco. Al despertar la savia sube, cuaja y las dos hojas de los lados pasan a ser los brazos.
 
