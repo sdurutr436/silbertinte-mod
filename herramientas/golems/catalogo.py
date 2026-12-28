@@ -10,10 +10,14 @@ from golems.piedra import piedra
 from golems.plata import plata, silberling
 from golems.roble import roble
 from golems.ropa import tracht
+from golems.vasijas.muestras.cratera import cratera
+from golems.vasijas.muestras.li import li
+from golems.vasijas.muestras.tonel import tonel
 
 # cada tipo, con su tamano de siempre
 TIPOS = {"lehmling": (barro, "pequeno"), "silberling": (plata, "pequeno"), "steinriese": (piedra, "coloso"), "eichenriese": (roble, "coloso"), "minero": (minero, "pequeno"), "barrenero": (barrenero, "ancho")}
 A_MANO = {"silberling": silberling}
+MUESTRAS = {"lehmling_ancho_a": li, "lehmling_ancho_b": cratera, "lehmling_ancho_c": tonel}  # hasta elegir una
 
 
 def cuerpo(tipo, tam):
@@ -23,7 +27,13 @@ def cuerpo(tipo, tam):
     return separar(c)
 
 
-CUERPOS = {f"{t}_{g}": (lambda t=t, g=g: cuerpo(t, g)) for t in TIPOS for g in TAMANOS} | {"tracht": lambda: separar(tracht())}
+def muestra(nombre):
+    c = MUESTRAS[nombre]()
+    c.nombre = nombre
+    return separar(c)
+
+
+CUERPOS = {f"{t}_{g}": (lambda t=t, g=g: cuerpo(t, g)) for t in TIPOS for g in TAMANOS} | {n: (lambda n=n: muestra(n)) for n in MUESTRAS} | {"tracht": lambda: separar(tracht())}
 
 
 def hornear(nombre):  # (sitios, medida, piel, brillo)

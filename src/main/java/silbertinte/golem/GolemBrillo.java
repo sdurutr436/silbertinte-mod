@@ -16,21 +16,15 @@ import silbertinte.Siegel;
 final class GolemBrillo extends RenderLayer<GolemEstado, GolemModelo> { // ojos, juntas y sello
     private static final Identifier SELLOS = GolemRutas.textura("siegel"); // medidas de hoja_sellos() en golem.py
     private static final float ANCHO = 112, ALTO = 48, CELDA = 16;
-    private final Identifier[] texturas;
-    private final Tipo tipo;
 
-    GolemBrillo(RenderLayerParent<GolemEstado, GolemModelo> padre, Tipo t) {
-        super(padre);
-        tipo = t;
-        texturas = GolemRutas.texturas(t, "_brillo");
-    }
+    GolemBrillo(RenderLayerParent<GolemEstado, GolemModelo> padre) { super(padre); }
 
     @Override
     public void submit(PoseStack pose, SubmitNodeCollector nodos, int luz, GolemEstado s, float yRot, float xRot) {
         if (s.siegel == null || !s.siegel.golem || s.isInvisible) return;
         int color = color(s);
         // en Forge, eyes() usa la luz que recibe
-        nodos.order(1).submitModel(getParentModel(), s, pose, RenderTypes.eyes(texturas[s.tamano.ordinal()]), LightCoordsUtil.FULL_BRIGHT,
+        nodos.order(1).submitModel(getParentModel(), s, pose, RenderTypes.eyes(getParentModel().brillo), LightCoordsUtil.FULL_BRIGHT,
             OverlayTexture.NO_OVERLAY, color, null, s.outlineColor);
         sello(pose, nodos, s, color);
     }
@@ -45,7 +39,7 @@ final class GolemBrillo extends RenderLayer<GolemEstado, GolemModelo> { // ojos,
         pose.pushPose();
         getParentModel().torso.translateAndRotate(pose);
         getParentModel().sello.translateAndRotate(pose);
-        float[] q = GolemModelle.sello(GolemRutas.clave(tipo, s.tamano));
+        float[] q = GolemModelle.sello(getParentModel().cuerpo);
         float r = q[0], celdas = q[1], v = q[2];
         float u = (s.siegel.ordinal() - Siegel.ERNTE.ordinal()) * CELDA;
         nodos.order(1).submitCustomGeometry(pose, RenderTypes.eyes(SELLOS), (p, b) -> {

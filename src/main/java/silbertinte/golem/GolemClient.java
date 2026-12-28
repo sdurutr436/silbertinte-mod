@@ -13,6 +13,7 @@ public final class GolemClient {
         e.registerLayerDefinition(GolemRutas.ROPA, GolemModelle::tracht);
         for (Tipo t : Tipo.values())
             for (Tamano g : Tamano.values()) e.registerLayerDefinition(GolemRutas.capa(t, g), () -> GolemModelle.crear(GolemRutas.clave(t, g)));
+        for (Muestra m : Muestra.values()) e.registerLayerDefinition(m.capa(), () -> GolemModelle.crear(m.clave()));
     }
 
     @SubscribeEvent

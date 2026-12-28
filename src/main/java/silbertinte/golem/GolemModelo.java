@@ -7,6 +7,7 @@ import java.util.function.Function;
 import java.util.function.ToDoubleFunction;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
 final class GolemModelo extends EntityModel<GolemEstado> {
@@ -14,17 +15,20 @@ final class GolemModelo extends EntityModel<GolemEstado> {
     private static final ModelPart NADA = new ModelPart(List.of(), Map.of());
 
     final Tamano tamano;
+    final String cuerpo;
+    final Identifier piel, brillo;
     final float k; // respecto al cuerpo habitual de su tipo
     final ModelPart torso, sello, cabeza, brazoDer, brazoIzq, antebrazoDer, antebrazoIzq, piernaDer, piernaIzq, espinillaDer, espinillaIzq;
-    private final Tipo tipo;
     private final float ritmo;
     private final Animacion animacion;
     private final Function<String, ModelPart> piezas;
 
-    GolemModelo(ModelPart raiz, Tipo tipo, Tamano tamano) {
+    GolemModelo(ModelPart raiz, Tipo tipo, Tamano tamano, String cuerpo) {
         super(raiz);
-        this.tipo = tipo;
         this.tamano = tamano;
+        this.cuerpo = cuerpo;
+        piel = GolemRutas.textura(cuerpo);
+        brillo = GolemRutas.textura(cuerpo + "_brillo");
         k = tipo.alto(tamano) / tipo.habitual.alto;
         ritmo = RITMO[tamano.ordinal()] / RITMO[tipo.habitual.ordinal()];
         animacion = Animacion.de(tipo);
@@ -57,7 +61,7 @@ final class GolemModelo extends EntityModel<GolemEstado> {
         AnimacionDespertar.mover(this, s);
     }
 
-    void apagar(ToDoubleFunction<String> peso) { GolemModelle.apagar(GolemRutas.clave(tipo, tamano), this::pieza, peso); }
+    void apagar(ToDoubleFunction<String> peso) { GolemModelle.apagar(cuerpo, this::pieza, peso); }
 
     private void destapar(GolemEstado s) { // la ropa sustituye a lo que cubre
         pieza("capa").visible = pieza("cesta").visible = !s.ropa.contains(Tracht.RUCKSACK);
