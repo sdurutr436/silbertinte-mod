@@ -150,3 +150,11 @@ En marcha: despierta, espera y se recoge.
 Con cuatro elementos, en reposo y con ropa.
 
 [![colores, reposo y ropa](085-brote-colores-reposo-ropa.webp)](085-brote-colores-reposo-ropa.webp)
+
+## Plata: los otros tamaños, a partir del brote
+
+Bocetos. Dos ideas por tamaño, recogido y despierto, y el tocón que se da la vuelta y queda de casco, paso a paso.
+
+[![de frente](086-plata-familia.webp)](086-plata-familia.webp)
+
+[![por detrás](087-plata-familia-dorso.webp)](087-plata-familia-dorso.webp)
