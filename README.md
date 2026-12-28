@@ -186,7 +186,7 @@ La velocidad es la de su tamaño normal; cambia poco con los demás.
 
 | Gólem | Diminuto | Pequeño | Ancho | Grande | Coloso |
 |---|---|---|---|---|---|
-| Barro | tarro de galletas | ánfora con asas | vasija japonesa con el borde en llamas | tinaja cretense con greca y asas | guerrero haniwa hueco, con luz en los agujeros |
+| Barro | tarro de galletas | ánfora con asas | guerrero de cuello alto, con llamas en la espalda | tinaja redonda atada con sogas, de puños enormes | guerrero haniwa de hombros en punta, con una grieta de luz |
 | Plata | espigado, con máscara, cuerna y capa de hojas | = | = | = | = |
 | Piedra | erizo de cristales | estalactita, con lanzas por brazos | demoledor, con maza de pinchos | acorazado, a cuatro patas | rey geoda |
 | Roble | seta | flor carnívora, con cepo y látigo | piña | cañón, con dos troncos al hombro | señor del roble |
@@ -197,7 +197,7 @@ El barrenero mantiene la idea en los cinco tamaños, con proporciones distintas 
 
 **Particularidades**:
 
-- El de barro tarda en despertar, y no trabaja mientras: de algo más de dos segundos el diminuto a tres y medio el coloso. Tiembla, se levanta, sale disparada la tapa y asoma la tinta. El ancho, el grande y el coloso descansan cerrados como un bloque: se levantan de un salto, sueltan cascotes y sacan los brazos de golpe. Tiene sonidos propios al arrastrarse, al andar, al encajar la tapa y al despertar la tinta.
+- El de barro tarda en despertar, y no trabaja mientras: de algo más de dos segundos el diminuto a tres y medio el coloso. Tiembla, se levanta, sale disparada la tapa y asoma la tinta. El ancho, el grande y el coloso descansan cerrados como un bloque: se levantan de un salto, sueltan cascotes y sacan los brazos de golpe. Tiene sonidos propios al arrastrarse, al andar, al encajar la tapa, al despertar la tinta, al golpear, al agrietarse y al romperse.
 - El de barro que vigila pega girando la vasija entera con el brazo estirado, a la altura del enemigo.
 - El minero pica dos menas por golpe con el sello de cantera, descansa menos en ese trabajo y alumbra mientras está despierto.
 - El barrenero pica tres menas por golpe. No alumbra ni descansa menos.
@@ -394,13 +394,13 @@ Hace falta Java 25. Los comandos, desde la raíz:
 | `wesen.py` | criaturas |
 | `unir.py` | junta idiomas y etiquetas, revisa que no haya nombres en alemán y registra las pruebas |
 
-**Pruebas**: 147 GameTests en los ficheros `Prueba*.java`; al ejecutarlas salen 148 porque Minecraft suma una suya.
+**Pruebas**: 148 GameTests en los ficheros `Prueba*.java`; al ejecutarlas salen 149 porque Minecraft suma una suya.
 
 **Probar jugando**: `herramientas/juego/abrir.sh jugar <mundo>` abre el juego en la segunda pantalla sin quitar el foco, y `abrir.sh robot` atiende a las órdenes de `jugar.sh`.
 
 **Etiquetas de git**: `golems-pecho-abierto` y `golems-humanoides` guardan modelos de gólem anteriores, cada una como una foto suelta del proyecto. Los modelos sueltos que ya no se usan están en [`_old`](_old/README.md).
 
-**Sonidos de terceros**: los de barro salen de grabaciones de TinyWorlds, pauliuw, JaggedStone, EZduzziteh y farfadet46 (CC0) y de «Push Stone Boulder (Yo Frankie!)», de Blender Foundation ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)), modificadas. Enlaces y cambios en [creditos.txt](herramientas/sonidos/creditos.txt).
+**Sonidos de terceros**: los de barro salen de grabaciones de TinyWorlds, pauliuw, JaggedStone, EZduzziteh, farfadet46 y rubberduck (CC0) y de «Push Stone Boulder (Yo Frankie!)», de Blender Foundation ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)), modificadas. Enlaces y cambios en [creditos.txt](herramientas/sonidos/creditos.txt).
 
 **Otros documentos**:
 

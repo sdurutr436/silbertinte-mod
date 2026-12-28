@@ -16,3 +16,15 @@
 | [![n-steinriese](037-n-steinriese.webp)](037-n-steinriese.webp)<br>n-steinriese | [![n-eichenriese](038-n-eichenriese.webp)](038-n-eichenriese.webp)<br>n-eichenriese | [![n-minero](039-n-minero.webp)](039-n-minero.webp)<br>n-minero | [![n-barrenero](040-n-barrenero.webp)](040-n-barrenero.webp)<br>n-barrenero |
 | [![m-lehmling](041-m-lehmling.webp)](041-m-lehmling.webp)<br>m-lehmling | [![m-silberling](042-m-silberling.webp)](042-m-silberling.webp)<br>m-silberling | [![m-steinriese](043-m-steinriese.webp)](043-m-steinriese.webp)<br>m-steinriese | [![m-eichenriese](044-m-eichenriese.webp)](044-m-eichenriese.webp)<br>m-eichenriese |
 | [![m-minero](045-m-minero.webp)](045-m-minero.webp)<br>m-minero | [![m-barrenero](046-m-barrenero.webp)](046-m-barrenero.webp)<br>m-barrenero | | |
+
+## Barro ancho, grande y coloso, rehechos
+
+El ancho toma el cuerpo de los Gormiti; el grande, el de Golett; el coloso, el de Golurk. El diminuto y el pequeño no cambian y sirven de medida.
+
+| | |
+|---|---|
+| [![antes y después, frente y espalda, fuera del juego](047-barro-lamina.webp)](047-barro-lamina.webp)<br>antes y después, frente y espalda, fuera del juego | [![los cinco en fila: antes y después](048-barro-fila.webp)](048-barro-fila.webp)<br>los cinco en fila: antes y después |
+| [![por detrás: antes y después](049-barro-dorso.webp)](049-barro-dorso.webp)<br>por detrás: antes y después | [![apagados y cerrados: antes y después](050-barro-cerrados.webp)](050-barro-cerrados.webp)<br>apagados y cerrados: antes y después |
+| [![ancho: antes y después](051-barro-ancho.webp)](051-barro-ancho.webp)<br>ancho: antes y después | [![grande: antes y después](052-barro-grande.webp)](052-barro-grande.webp)<br>grande: antes y después |
+| [![coloso: antes y después](053-barro-coloso.webp)](053-barro-coloso.webp)<br>coloso: antes y después | [![coloso: se levanta de un salto, abre los brazos y salta la tapa](054-barro-despertar-coloso.webp)](054-barro-despertar-coloso.webp)<br>coloso: se levanta de un salto, abre los brazos y salta la tapa |
+| [![golpes del coloso, el grande y el ancho](055-barro-golpe.webp)](055-barro-golpe.webp)<br>golpes del coloso, el grande y el ancho | [![al recibir daño y al romperse: los subtítulos dicen qué suena](056-barro-sonidos.webp)](056-barro-sonidos.webp)<br>al recibir daño y al romperse: los subtítulos dicen qué suena |
