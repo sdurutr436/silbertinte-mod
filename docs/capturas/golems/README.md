@@ -186,3 +186,33 @@ En marcha: despiertan, esperan y se recogen.
 Los tres juntos y con ropa.
 
 [![juntos y con ropa](093-semilla-brote-tocon.webp)](093-semilla-brote-tocon.webp)
+
+## Plata: las cinco fases, en marcha
+
+Los cinco en el juego, despiertos y en reposo.
+
+[![fases](094-plata-fases-en-el-juego.webp)](094-plata-fases-en-el-juego.webp)
+
+Andar: los que son una bola se deslizan y dejan un rastro de tinta; el grande y el coloso andan con las raíces.
+
+[![andar](095-plata-andar.webp)](095-plata-andar.webp)
+
+Combate: toman impulso hacia atrás y sueltan el puño. El grande y el coloso pivotan antes.
+
+[![combate](096-plata-combate.webp)](096-plata-combate.webp)
+
+Muerte: la savia se deshace, queda la planta y luego desaparece.
+
+[![muerte](097-plata-muerte.webp)](097-plata-muerte.webp)
+
+Grande y coloso despiertan: el árbol se abre y se levanta sobre las raíces.
+
+[![despiertan](098-plata-grande-y-coloso-despiertan.webp)](098-plata-grande-y-coloso-despiertan.webp)
+
+Grande y coloso con ropa.
+
+[![con ropa](099-plata-grande-y-coloso-con-ropa.webp)](099-plata-grande-y-coloso-con-ropa.webp)
+
+Oficios y esperas.
+
+[![oficios y esperas](100-plata-oficios-y-esperas.webp)](100-plata-oficios-y-esperas.webp)

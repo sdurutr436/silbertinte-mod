@@ -159,7 +159,7 @@ Para despertar uno hay que haber estudiado su página. Si se dibuja un sello de 
 
 Se colocan apagados. Al usar en su pecho un papel con un sello de gólem se despiertan; agachado y con la mano vacía se les quita. Hay seis tipos y todos existen en cinco tamaños.
 
-Los de barro, si no hay nada que hacer, se asoman, se sacuden el polvo o se miran los puños. A los 30 segundos se cierran y descansan con el pecho encendido, y se levantan en cuanto hay trabajo o un enemigo. Los de plata hasta el ancho tiemblan como un flan, se miran la hoja o la hacen girar, y descansan hechos una planta con la hoja encendida.
+Los de barro, si no hay nada que hacer, se asoman, se sacuden el polvo o se miran los puños. A los 30 segundos se cierran y descansan con el pecho encendido, y se levantan en cuanto hay trabajo o un enemigo. Los de plata hasta el ancho tiemblan como un flan, se miran la hoja o la hacen girar, y descansan hechos una planta con la hoja encendida. El grande y el coloso sacuden la copa, se estiran al sol o chocan los puños, y la bola que vive en el hueco del coloso saluda y se esconde. Los que son una bola se deslizan y dejan un rastro de tinta que se seca solo. Al morir, la savia se deshace, queda la planta y luego desaparece.
 
 | Tamaño | Bloques | Huecos | Busca a | Vida | Daño |
 |---|---|---|---|---|---|
@@ -184,12 +184,12 @@ La velocidad es la de su tamaño normal; cambia poco con los demás.
 
 **Crecer**: en la mesa, el gólem con 2, 4, 6 u 8 de su material pasa al tamaño siguiente. El material es bloque de arcilla, tablones de plata, piedra, tronco de roble, pizarra profunda (también en roca) o lingote de cobre.
 
-**Aspecto**. La plata es el mismo cuerpo a distinta escala; los demás tienen un modelo propio en cada tamaño.
+**Aspecto**. Cada tipo tiene un modelo propio en cada tamaño. La plata sigue las fases de un árbol: cuanto más grande, menos savia y más madera.
 
 | Gólem | Diminuto | Pequeño | Ancho | Grande | Coloso |
 |---|---|---|---|---|---|
 | Barro | tarro de galletas | ánfora con asas | crátera de asas anchas | tinaja redonda atada con sogas, de puños enormes | guerrero haniwa de hombros en punta, con una grieta de luz |
-| Plata | semilla que germina, con la cáscara en la cabeza | brote: bola de savia con una hoja que lleva el sello | bola de savia con un tocón por casco | espigado, con máscara, cuerna y capa de hojas | = |
+| Plata | semilla que germina, con la cáscara en la cabeza | brote: bola de savia con una hoja que lleva el sello | bola de savia con un tocón por casco | brinzal: barriga de savia entre ramas, piernas de raíz y puños de savia | árbol joven: la bola vive en el hueco del tronco; manos de savia agarrada por raíces |
 | Piedra | erizo de cristales | estalactita, con lanzas por brazos | demoledor, con maza de pinchos | acorazado, a cuatro patas | rey geoda |
 | Roble | seta | flor carnívora, con cepo y látigo | piña | cañón, con dos troncos al hombro | señor del roble |
 | Minero | vigía, con ojos de buey y broca | cuchilla, con pico y martillo | fauces, con la boca en el pecho | clamor, con un horno por boca | rey de la forja |

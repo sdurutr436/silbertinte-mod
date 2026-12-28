@@ -39,8 +39,10 @@ stateDiagram-v2
 | estado actual y cuenta de ticks | `golem/Maquina` |
 | lo que hace un estado al entrar, durar y salir | `golem/Fase` y las suyas |
 | gestos de la espera: azar, pausas y corte | `golem/Gestos` |
-| tiempos, gestos y ruidos de cada material | `golem/Caracter`; el barro, en `CaracterBarro`; el plata hasta el ancho, en `CaracterBrote` |
-| cómo se ven los gestos y el reposo | `golem/Animacion`; el barro, en `AnimacionGestosBarro`; el plata hasta el ancho, en `AnimacionGestosBrote`, y su paso de planta a bola, en `Brotar` y las suyas |
+| tiempos, gestos y ruidos de cada material | `golem/Caracter`; el barro, en `CaracterBarro`; el plata hasta el ancho, en `CaracterBrote`, y el grande y el coloso, en `CaracterArbol` |
+| cómo se ven los gestos y el reposo | `golem/Animacion`; el barro, en `AnimacionGestosBarro`; el plata hasta el ancho, en `AnimacionGestosBrote`, y el grande y el coloso, en `AnimacionGestosArbol`; el paso de planta a gólem y la muerte, en `Brotar` y las suyas |
+| puñetazos y oficios del plata | `AnimacionPunos` y `AnimacionTrabajos`; cuánto tarda en llegar el golpe, en `Caracter.impacto` y `Golpe` |
+| rastro de tinta de los que se arrastran | `Rastro` y `GolemRastro` |
 
 ## Gestos del barro
 
