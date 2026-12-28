@@ -193,4 +193,21 @@ public final class PruebaEstado {
                 h.assertTrue(g.gestos.actual() < 0, "el trabajo tambien");
             }).thenSucceed();
     }
+
+    @GameTest(structure = "silbertinte:golem_llano")
+    public static void elPliegueNoSePasa(GameTestHelper h) { // el brillo no admite menos de cero
+        for (int dura = 1; dura <= 40; dura++) {
+            Pliegue p = new Pliegue();
+            p.tick(false, dura);
+            for (int t = 0; t < 2 * dura + 2; t++) {
+                boolean plegado = t <= dura;
+                p.tick(plegado, dura);
+                for (float parcial = 0; parcial <= 1; parcial += .01F) {
+                    float x = p.en(parcial, plegado);
+                    h.assertTrue(x >= 0 && x <= 1, "entre 0 y 1: " + x);
+                }
+            }
+        }
+        h.succeed();
+    }
 }

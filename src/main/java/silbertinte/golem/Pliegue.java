@@ -14,5 +14,5 @@ final class Pliegue { // cuanto esta cerrado, de 0 a 1; solo para dibujar
         visto = true;
     }
 
-    float en(float parcial, boolean plegado) { return visto ? Mth.smoothstep(Mth.lerp(parcial, antes, ahora)) : plegado ? 1 : 0; }
+    float en(float parcial, boolean plegado) { return visto ? Mth.clamp(Mth.smoothstep(Mth.lerp(parcial, antes, ahora)), 0, 1) : plegado ? 1 : 0; } // smoothstep se pasa de 1 por redondeo
 }
