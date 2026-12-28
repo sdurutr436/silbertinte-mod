@@ -31,7 +31,7 @@ public final class PruebaDespertar {
     @GameTest(structure = "silbertinte:golem_llano")
     public static void unaVezPorEncendido(GameTestHelper h) {
         Golem g = despierto(h, Tipo.LEHMLING);
-        h.runAfterDelay(Despertar.DURA + 2, () -> {
+        h.runAfterDelay(Tiempos.de(g.tamano()).dura() + 2, () -> {
             h.assertTrue(!g.despertar.activo() && !g.isImmobile(), "ya se mueve");
             g.instalar(Siegel.HIRTE, Element.WIND);
             h.assertTrue(!g.despertar.activo(), "cambiar el sello no lo duerme");
@@ -41,6 +41,18 @@ public final class PruebaDespertar {
             h.assertTrue(g.despertar.activo(), "al encenderlo otra vez, si");
             h.succeed();
         });
+    }
+
+    @GameTest(structure = "silbertinte:golem_llano")
+    public static void cuantoMayorMasTarda(GameTestHelper h) {
+        int antes = 0;
+        for (Tamano t : Tamano.values()) {
+            Tiempos c = Tiempos.de(t);
+            h.assertTrue(c.dura() >= antes && c.levanta() < c.pies() && c.pies() <= c.abre() && c.brazos() < c.abre(), "orden de " + t);
+            h.assertTrue(c.porPartes() == (t.ordinal() >= Tamano.ANCHO.ordinal()), "por partes: " + t);
+            antes = c.dura();
+        }
+        h.succeed();
     }
 
     @GameTest(structure = "silbertinte:golem_llano")

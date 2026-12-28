@@ -26,7 +26,7 @@ final class GolemEstado extends LivingEntityRenderState {
         for (Tracht t : Tracht.values()) if (g.lleva(t)) ropa.add(t);
     }
 
-    float brasa() { return Math.min(1, despertar / Despertar.ABRE); } // la tinta se enciende poco a poco
+    float brasa() { return Math.min(1, despertar / Tiempos.de(tamano).abre()); } // la tinta se enciende poco a poco
 
     float alza() { return accion < .55F ? Mth.sin(accion / .55F * Mth.HALF_PI) : 1 - (accion - .55F) / .45F; } // sube despacio y cae
 }

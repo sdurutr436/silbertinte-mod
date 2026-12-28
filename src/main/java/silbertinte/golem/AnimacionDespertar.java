@@ -2,28 +2,34 @@ package silbertinte.golem;
 
 import net.minecraft.util.Mth;
 
-final class AnimacionDespertar { // tiembla, se levanta, salta la tapa y asoma la tinta
-    private static final float SALTO = 7, ASOMO = .9F;
+final class AnimacionDespertar { // tiembla, saca los pies, separa los brazos, salta la tapa y asoma la tinta
+    private static final float SALTO = 10, ASOMO = .9F;
 
     static void mover(GolemModelo m, GolemEstado s) {
+        Tiempos cuando = Tiempos.de(s.tamano);
         float t = s.despertar;
-        if (t >= Despertar.DURA) return;
-        float alzado = rebote(tramo(t, Despertar.LEVANTA, Despertar.ABRE)), fuera = rebote(tramo(t, Despertar.ABRE, Despertar.ABRE + 6));
-        m.apagar(p -> 1 - (p.equals("dentro") || p.equals("tapa") ? fuera : alzado));
-        temblar(m, t);
-        destapar(m, t);
-        m.torso.y += 1.2F * m.k * Mth.sin(Mth.PI * tramo(t, Despertar.CIERRA, Despertar.DURA)); // el golpe de la tapa al caer
+        if (t >= cuando.dura()) return;
+        float pies = rebote(tramo(t, cuando.levanta(), cuando.pies())), brazos = rebote(tramo(t, cuando.brazos(), cuando.abre()));
+        float fuera = rebote(tramo(t, cuando.abre(), cuando.abre() + 6));
+        m.apagar(p -> 1 - switch (p) {
+            case "dentro", "tapa" -> fuera;
+            case "brazo_der", "brazo_izq", "antebrazo_der", "antebrazo_izq" -> brazos;
+            default -> pies;
+        });
+        temblar(m, t, cuando);
+        destapar(m, t, cuando);
+        m.torso.y += 1.2F * m.k * Mth.sin(Mth.PI * tramo(t, cuando.cierra(), cuando.dura())); // el golpe de la tapa al caer
     }
 
-    private static void temblar(GolemModelo m, float t) {
-        float fuerza = Mth.sin(Mth.PI * tramo(t, 0, Despertar.ABRE));
+    private static void temblar(GolemModelo m, float t, Tiempos cuando) {
+        float fuerza = Mth.sin(Mth.PI * tramo(t, 0, cuando.abre()));
         m.torso.zRot += Mth.sin(t * 2.7F) * .035F * fuerza;
         m.cabeza.yRot += Mth.sin(t * 2.1F) * .05F * fuerza;
         m.pieza("tapa").zRot += Mth.sin(t * 3.3F) * .09F * fuerza;
     }
 
-    private static void destapar(GolemModelo m, float t) {
-        float vuelo = tramo(t, Despertar.ABRE, Despertar.CIERRA), alto = Mth.sin(Mth.PI * vuelo);
+    private static void destapar(GolemModelo m, float t, Tiempos cuando) {
+        float vuelo = tramo(t, cuando.abre(), cuando.cierra()), alto = Mth.sin(Mth.PI * vuelo);
         m.pieza("tapa").y -= SALTO * m.k * alto;
         m.pieza("tapa").yRot += Mth.TWO_PI * suave(vuelo);
         m.pieza("dentro").y -= ASOMO * alto;

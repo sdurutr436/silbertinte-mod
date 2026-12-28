@@ -1,12 +1,12 @@
 package silbertinte.golem;
 
+import java.util.function.Supplier;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 
 final class Despertar { // lo que tarda uno de barro en levantarse y destaparse
-    static final int LEVANTA = 12, ABRE = 27, CIERRA = 40, DURA = 46; // en ticks
-
     private final Golem golem;
     private int queda;
 
@@ -14,33 +14,39 @@ final class Despertar { // lo que tarda uno de barro en levantarse y destaparse
 
     static boolean tiene(Tipo t) { return t == Tipo.LEHMLING; }
 
-    void empezar() { queda = DURA; }
+    void empezar() { queda = tiempos().dura(); }
 
     void parar() { queda = 0; }
 
     boolean activo() { return queda > 0; }
 
-    float tick(float parcial) { return activo() ? DURA - queda + parcial : DURA; }
+    float tick(float parcial) { return tiempos().dura() - queda + (activo() ? parcial : 0); }
+
+    private Tiempos tiempos() { return Tiempos.de(golem.tamano()); }
 
     void avanzar() {
         if (!activo()) return;
-        if (golem.level() instanceof ServerLevel l) sonar(l, DURA - queda);
+        if (golem.level() instanceof ServerLevel l) sonar(l, tiempos().dura() - queda, tiempos());
         queda--;
     }
 
-    private void sonar(ServerLevel l, int tick) {
-        float tono = golem.tamano().tono();
-        switch (tick) {
-            case 0 -> golem.playSound(SonidosBarro.ARRASTRE.get(), .9F, tono);
-            case LEVANTA -> golem.playSound(SonidosBarro.ARRASTRE.get(), .7F, tono * 1.15F);
-            case ABRE -> {
-                golem.playSound(SonidosBarro.TAPA.get(), 1, tono * 1.2F);
-                salpicar(l);
-            }
-            case CIERRA -> golem.playSound(SonidosBarro.TAPA.get(), 1, tono * .85F);
-            default -> {}
+    private void sonar(ServerLevel l, int tick, Tiempos t) {
+        if (tick == 0) sonar(SonidosBarro.ARRASTRE, .9F, 1);
+        if (tick == t.levanta()) {
+            sonar(SonidosBarro.MAGIA, .8F, 1);
+            sonar(SonidosBarro.ARRASTRE, .7F, 1.15F);
         }
+        if (t.porPartes() && tick == t.pies()) sonar(SonidosBarro.PASO, 1, .8F);
+        if (t.porPartes() && tick == t.brazos()) sonar(SonidosBarro.ARRASTRE, .8F, .95F);
+        if (tick == t.abre()) {
+            sonar(SonidosBarro.TINTA, 1, 1);
+            sonar(SonidosBarro.TAPA, .7F, 1.2F);
+            salpicar(l);
+        }
+        if (tick == t.cierra()) sonar(SonidosBarro.TAPA, 1, .85F);
     }
+
+    private void sonar(Supplier<SoundEvent> sonido, float volumen, float tono) { golem.playSound(sonido.get(), volumen, golem.tamano().tono() * tono); }
 
     private void salpicar(ServerLevel l) {
         if (golem.isSilent()) return;

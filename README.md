@@ -197,7 +197,8 @@ El barrenero mantiene la idea en los cinco tamaños, con proporciones distintas 
 
 **Particularidades**:
 
-- El de barro tarda unos dos segundos en despertar: tiembla, se levanta, salta la tapa y asoma la tinta. Mientras, no trabaja. Tiene sonidos propios al arrastrarse, al andar y al encajar la tapa.
+- El de barro tarda en despertar, y no trabaja mientras: de dos segundos el diminuto a cuatro y medio el coloso. Tiembla, se levanta, sale disparada la tapa y asoma la tinta. El ancho, el grande y el coloso descansan cerrados como un bloque: primero sacan los pies y luego separan los brazos. Tiene sonidos propios al arrastrarse, al andar, al encajar la tapa y al despertar la tinta.
+- El de barro que vigila pega girando la vasija entera con el brazo estirado, a la altura del enemigo.
 - El minero pica dos menas por golpe con el sello de cantera, descansa menos en ese trabajo y alumbra mientras está despierto.
 - El barrenero pica tres menas por golpe. No alumbra ni descansa menos.
 - Los dos echan humo cuando están despiertos.
@@ -393,13 +394,13 @@ Hace falta Java 25. Los comandos, desde la raíz:
 | `wesen.py` | criaturas |
 | `unir.py` | junta idiomas y etiquetas, revisa que no haya nombres en alemán y registra las pruebas |
 
-**Pruebas**: 146 GameTests en los ficheros `Prueba*.java`; al ejecutarlas salen 147 porque Minecraft suma una suya.
+**Pruebas**: 147 GameTests en los ficheros `Prueba*.java`; al ejecutarlas salen 148 porque Minecraft suma una suya.
 
 **Probar jugando**: `herramientas/juego/abrir.sh jugar <mundo>` abre el juego en la segunda pantalla sin quitar el foco, y `abrir.sh robot` atiende a las órdenes de `jugar.sh`.
 
 **Etiquetas de git**: `golems-pecho-abierto` y `golems-humanoides` guardan modelos de gólem anteriores, cada una como una foto suelta del proyecto. Los modelos sueltos que ya no se usan están en [`_old`](_old/README.md).
 
-**Sonidos de terceros**: los de barro salen de grabaciones de TinyWorlds y pauliuw (CC0) y de «Push Stone Boulder (Yo Frankie!)», de Blender Foundation ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)), modificadas. Enlaces y cambios en [creditos.txt](herramientas/sonidos/creditos.txt).
+**Sonidos de terceros**: los de barro salen de grabaciones de TinyWorlds, pauliuw, JaggedStone, EZduzziteh y farfadet46 (CC0) y de «Push Stone Boulder (Yo Frankie!)», de Blender Foundation ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)), modificadas. Enlaces y cambios en [creditos.txt](herramientas/sonidos/creditos.txt).
 
 **Otros documentos**:
 

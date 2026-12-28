@@ -10,7 +10,6 @@ final class AnimacionLehmling implements Animacion {
     @Override
     public void mover(GolemModelo m, GolemEstado s, Compas c) {
         float fase = c.fase(), paso = c.paso(), t = c.t(), golpe = c.golpe();
-        boolean pelea = s.siegel == Siegel.WACHT;
         float vaiven = Mth.sin(fase) * paso, aire = Mth.sin(t * .09F);
         ModelPart tapa = m.pieza("tapa");
         m.andar(fase, paso, .75F, 1);
@@ -24,10 +23,15 @@ final class AnimacionLehmling implements Animacion {
         tapa.zRot -= Mth.sin(fase - .7F) * paso * .16F;
         tapa.y -= (Math.max(0, aire) * .35F + Math.abs(Mth.cos(fase - .5F)) * paso * .7F) * m.k;
         if (golpe <= 0) return;
+        if (s.siegel == Siegel.WACHT) AnimacionPunetazo.mover(m, s);
+        else trabajar(m, tapa, golpe);
+    }
+
+    private static void trabajar(GolemModelo m, ModelPart tapa, float golpe) {
         m.brazoDer.xRot -= 1.9F * golpe;
         tapa.y -= 1.4F * golpe * m.k;
         tapa.xRot -= .25F * golpe;
-        m.torso.yRot -= (pelea ? .5F : .2F) * golpe;
-        m.torso.xRot += (pelea ? .1F : .4F) * golpe;
+        m.torso.yRot -= .2F * golpe;
+        m.torso.xRot += .4F * golpe;
     }
 }
