@@ -7,7 +7,7 @@ final class FaseEspera implements Fase { // hace gestos, y al rato se cansa
 
     @Override public void tick(Golem g, int ticks) {
         g.gestos.tick();
-        if (ticks >= ANTES_DE_REPOSAR && g.caracter.reposa()) g.maquina.avisar(Causa.ESPERA_AGOTADA);
+        if (ticks >= ANTES_DE_REPOSAR && g.caracter().reposa()) g.maquina.avisar(Causa.ESPERA_AGOTADA);
     }
 
     @Override public void salir(Golem g) { g.gestos.cortar(); }

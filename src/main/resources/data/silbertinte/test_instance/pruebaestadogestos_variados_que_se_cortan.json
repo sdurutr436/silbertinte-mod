@@ -3,6 +3,6 @@
  "function": "silbertinte:pruebaestadogestos_variados_que_se_cortan",
  "environment": "minecraft:default",
  "structure": "silbertinte:golem_llano",
- "max_ticks": 300,
+ "max_ticks": 400,
  "sky_access": false
 }

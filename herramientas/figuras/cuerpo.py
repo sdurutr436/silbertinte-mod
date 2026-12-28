@@ -7,6 +7,7 @@ Caja = namedtuple("Caja", "x y z w h d mat g")
 class Pieza:
     def __init__(self, cuerpo, nombre, padre, pivote, giro=(0, 0, 0)):
         self.cuerpo, self.nombre, self.padre, self.pivote, self.giro = cuerpo, nombre, padre, pivote, giro
+        self.momento = padre.momento if padre else None  # las de momentos distintos no se ven a la vez
         self.cajas = []
         cuerpo.piezas.append(self)
 
@@ -16,6 +17,10 @@ class Pieza:
 
     def hija(self, nombre, pivote, giro=(0, 0, 0)):
         return Pieza(self.cuerpo, nombre, self, pivote, giro)
+
+    def solo_en(self, momento):
+        self.momento = momento
+        return self
 
     def suelta(self, x, y, z, w, h, d, mat, giro, pivote=None, g=0):
         n = sum(p.nombre.startswith(self.nombre + "_d") for p in self.cuerpo.piezas)

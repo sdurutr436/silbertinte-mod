@@ -26,7 +26,7 @@ def choques(cuerpo):  # caras en el mismo plano: parpadearian
             L.append((n, P, N, N @ P[0]))
     for a, (n, P, N, k) in enumerate(L):
         for m, _, N2, k2 in L[a + 1:]:
-            if m == n or abs(k - k2) > .02 or N @ N2 < .9999: continue
+            if m == n or todas[m][0].momento != todas[n][0].momento or abs(k - k2) > .02 or N @ N2 < .9999: continue
             Q = P[dentro(P, *todas[m], .04)] + N * .1
             if len(Q) and not np.all(tapados(Q)):
                 pares.add((n, m))

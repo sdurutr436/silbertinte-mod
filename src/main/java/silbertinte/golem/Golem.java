@@ -56,7 +56,6 @@ public class Golem extends PathfinderMob {
     public final Tipo tipo;
     final Bolsa bolsa = new Bolsa(this);
     private final Farol farol = new Farol();
-    final Caracter caracter;
     final Maquina maquina = new Maquina(this);
     final Gestos gestos = new Gestos(this);
     final Pliegue pliegue = new Pliegue();
@@ -71,7 +70,6 @@ public class Golem extends PathfinderMob {
     public Golem(EntityType<? extends Golem> type, Level level, Tipo tipo) {
         super(type, level);
         this.tipo = tipo;
-        caracter = Caracter.de(tipo);
         setPersistenceRequired();
         bolsa.ajustar();
     }
@@ -80,6 +78,8 @@ public class Golem extends PathfinderMob {
         int i = entityData.get(TAMANO);
         return i < 0 ? tipo.habitual : Tamano.values()[i];
     }
+
+    Caracter caracter() { return Caracter.de(tipo, tamano()); }
 
     public boolean coloso() { return tamano().coloso(); }
 
@@ -236,11 +236,11 @@ public class Golem extends PathfinderMob {
         if (!(level() instanceof ServerLevel l)) {
             maquina.contar();
             gestos.avanzar();
-            pliegue.tick(estado().plegado, caracter.dura(estado(), tamano()));
+            pliegue.tick(estado().plegado, caracter().dura(estado(), tamano()));
             Motas.humo(this);
             return;
         }
-        caracter.notar(this, l, estado(), maquina.ticks());
+        caracter().notar(this, l, estado(), maquina.ticks());
         maquina.tick();
         if (tipo == Tipo.MINERO && tickCount % 4 == 0) farol.seguir(this, l);
         if (siegel() != null) PASIVAS.forEach(p -> p.tick(this, l));
@@ -333,7 +333,7 @@ public class Golem extends PathfinderMob {
         dueno = in.read("Dueno", UUIDUtil.CODEC).orElse(null);
         entityData.set(SIEGEL, in.read("Siegel", Siegel.CODEC).map(Siegel::ordinal).orElse(-1));
         entityData.set(ELEMENT, in.read("Element", Element.CODEC).map(Element::ordinal).orElse(0));
-        maquina.poner(Estado.alCargar(siegel() != null, in.read("Estado", Estado.CODEC).orElse(Estado.ESPERANDO), caracter.reposa()));
+        maquina.poner(Estado.alCargar(siegel() != null, in.read("Estado", Estado.CODEC).orElse(Estado.ESPERANDO), caracter().reposa()));
         publicar(estado());
         base = in.read("Base", BlockPos.CODEC).orElse(blockPosition());
         frente = in.read("Frente", Direction.CODEC).orElse(Direction.SOUTH);

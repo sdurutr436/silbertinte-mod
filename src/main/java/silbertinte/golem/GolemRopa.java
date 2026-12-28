@@ -19,13 +19,11 @@ import silbertinte.Element;
 
 final class GolemRopa extends RenderLayer<GolemEstado, GolemModelo> {
     private static final Identifier TELA = GolemRutas.textura("tracht"), LAMPARA = GolemRutas.textura("tracht_brillo");
-    private final Tipo tipo;
     private final Map<Tracht, ModelPart> piezas = new EnumMap<>(Tracht.class);
     private final ModelPart cola;
 
-    GolemRopa(RenderLayerParent<GolemEstado, GolemModelo> padre, ModelPart raiz, Tipo t) {
+    GolemRopa(RenderLayerParent<GolemEstado, GolemModelo> padre, ModelPart raiz) {
         super(padre);
-        tipo = t;
         for (Tracht r : Tracht.values()) {
             ModelPart p = raiz.getChild(r.id());
             p.setPos(0, 0, 0);
@@ -53,11 +51,8 @@ final class GolemRopa extends RenderLayer<GolemEstado, GolemModelo> {
         GolemModelo m = getParentModel();
         boolean cabeza = r.hueco == EquipmentSlot.HEAD;
         float[] q = GolemModelle.ropa(m.cuerpo)[cabeza ? 0 : r == Tracht.RUCKSACK ? 1 : 2];
-        m.root().translateAndRotate(pose);
-        m.torso.translateAndRotate(pose);
-        if (cabeza) m.cabeza.translateAndRotate(pose);
-        if (cabeza && tipo == Tipo.LEHMLING) m.pieza("tapa").translateAndRotate(pose);
+        m.irA(pose, r);
         pose.translate(q[0] / 16, q[1] / 16, q[2] / 16);
-        pose.scale(q[3], r == Tracht.SCHAL && s.tamano == Tamano.DIMINUTO ? q[3] * .6F : q[3], q[3]);
+        pose.scale(q[3], r == Tracht.SCHAL && m.sinCuello ? q[3] * .6F : q[3], q[3]);
     }
 }

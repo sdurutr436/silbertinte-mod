@@ -1,5 +1,6 @@
 package silbertinte.golem;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -9,6 +10,7 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.EquipmentSlot;
 
 final class GolemModelo extends EntityModel<GolemEstado> {
     private static final float[] RITMO = {1.35F, 1, .95F, .75F, .55F};
@@ -20,6 +22,8 @@ final class GolemModelo extends EntityModel<GolemEstado> {
     final List<Hilo> hilos;
     final float k; // respecto al cuerpo habitual de su tipo
     final ModelPart torso, sello, cabeza, brazoDer, brazoIzq, antebrazoDer, antebrazoIzq, piernaDer, piernaIzq, espinillaDer, espinillaIzq;
+    final boolean sinCuello; // la bufanda va aplastada
+    private final boolean brote;
     private final float ritmo;
     private final Animacion animacion;
     private final Function<String, ModelPart> piezas;
@@ -32,8 +36,10 @@ final class GolemModelo extends EntityModel<GolemEstado> {
         brillo = GolemRutas.textura(cuerpo + "_brillo");
         hilos = GolemModelle.hilos(cuerpo);
         k = tipo.alto(tamano) / tipo.habitual.alto;
+        brote = Tipo.brota(tipo, tamano);
+        sinCuello = brote || tamano == Tamano.DIMINUTO;
         ritmo = RITMO[tamano.ordinal()] / RITMO[tipo.habitual.ordinal()];
-        animacion = Animacion.de(tipo);
+        animacion = Animacion.de(tipo, tamano);
         piezas = raiz.createPartLookup();
         torso = pieza("torso");
         sello = pieza("sello");
@@ -55,15 +61,32 @@ final class GolemModelo extends EntityModel<GolemEstado> {
         super.setupAnim(s);
         destapar(s);
         if (s.pliegue >= 1) {
-            apagar(p -> 1);
+            animacion.plegar(this, 1);
             if (s.estado == Estado.REPOSANDO) animacion.reposar(this, s);
             return;
         }
         float fase = s.walkAnimationPos * ritmo * animacion.cadencia(), paso = Math.min(s.walkAnimationSpeed * 1.5F, 1);
         animacion.mover(this, s, new Compas(fase, paso, s.ageInTicks, Mth.sin(s.accion * Mth.PI)));
-        if (s.estado == Estado.DESPERTANDO) AnimacionDespertar.mover(this, s);
+        if (s.estado == Estado.DESPERTANDO) animacion.despertar(this, s);
         if (s.gesto >= 0) animacion.gesto(this, s.gesto, s.hecho);
-        if (s.pliegue > 0) apagar(p -> s.pliegue);
+        animacion.plegar(this, s.pliegue);
+    }
+
+    float brasa(GolemEstado s) { return animacion.brasa(s); }
+
+    void irAlSello(PoseStack pose) {
+        root().translateAndRotate(pose);
+        torso.translateAndRotate(pose);
+        if (brote) pieza("hoja").translateAndRotate(pose);
+        sello.translateAndRotate(pose);
+    }
+
+    void irA(PoseStack pose, Tracht r) {
+        boolean enLaCabeza = r.hueco == EquipmentSlot.HEAD;
+        root().translateAndRotate(pose);
+        torso.translateAndRotate(pose);
+        if (enLaCabeza || brote) cabeza.translateAndRotate(pose); // el brote es todo cabeza
+        if (enLaCabeza && piezas.apply("tapa") != null) pieza("tapa").translateAndRotate(pose);
     }
 
     void apagar(ToDoubleFunction<String> peso) { GolemModelle.apagar(cuerpo, this::pieza, peso); }

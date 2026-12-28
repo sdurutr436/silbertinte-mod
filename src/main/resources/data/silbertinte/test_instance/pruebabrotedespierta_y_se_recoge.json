@@ -1,8 +1,8 @@
 {
  "type": "minecraft:function",
- "function": "silbertinte:pruebadespertarsolo_el_de_barro",
+ "function": "silbertinte:pruebabrotedespierta_y_se_recoge",
  "environment": "minecraft:default",
  "structure": "silbertinte:golem_llano",
- "max_ticks": 100,
+ "max_ticks": 200,
  "sky_access": false
 }

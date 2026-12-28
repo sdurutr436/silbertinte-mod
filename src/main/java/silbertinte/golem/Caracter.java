@@ -3,9 +3,12 @@ package silbertinte.golem;
 import net.minecraft.server.level.ServerLevel;
 
 interface Caracter { // lo que pone cada material: tiempos, gestos y ruidos. Por defecto, nada
-    Caracter COMUN = new Caracter() {}, BARRO = new CaracterBarro();
+    Caracter COMUN = new Caracter() {}, BARRO = new CaracterBarro(), BROTE = new CaracterBrote();
 
-    static Caracter de(Tipo t) { return t == Tipo.LEHMLING ? BARRO : COMUN; }
+    static Caracter de(Tipo t, Tamano g) {
+        if (t == Tipo.LEHMLING) return BARRO;
+        return Tipo.brota(t, g) ? BROTE : COMUN;
+    }
 
     default int dura(Estado e, Tamano t) { return 0; } // en los plegados, lo que tarda en cerrarse
 

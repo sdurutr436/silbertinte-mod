@@ -163,6 +163,17 @@ def recorte(q):  # las puntas de las hojas
     return np.full(q.x.shape, f.nombre == "abajo")
 
 
+def mojado(q):  # chorrea hacia abajo y brilla arriba a la izquierda
+    t = (ondas(q.P * (1, .35, 1), 2.6, 33) - .5) * 2.4 - .3
+    if min(q.f.w, q.f.h) < 3 or q.plana: return t
+    return t + ((q.j == 1) & (q.i >= 1) & (q.i <= max(1, q.f.w // 4))) * 2.6
+
+
+def nervada(q):  # nervio en medio y venas a los lados
+    u = abs(q.x - q.c.x - q.c.w / 2)
+    return np.where(u < .8, 2.2, np.where((np.floor(q.y) + np.floor(u)) % 4 == 0, -.45, .25))
+
+
 def seta(q):
     return {"arriba": np.floor(q.x) % 2 * .8 - .3, "abajo": np.floor(q.z) % 2 * -.8}.get(q.f.nombre, q.liso(.9))
 
@@ -220,10 +231,10 @@ def musgo(q, tono):  # crece encima de la piedra
     q.piel[mus] = "musgo"
 
 
-POR_MATERIAL = {"barrena": barrena, "liana": liana, "capullo": capullo, "espora": espora, "tocon": tocon, "trenza": trenza, "correa": correa, "borde": liso, **dict.fromkeys(("arcilla", "pecho", "panzon", "lomo", "punio", "faldon"), arcilla), "ojal": liso,
+POR_MATERIAL = {"barrena": barrena, "liana": liana, "capullo": capullo, "espora": espora, "tocon": tocon, "trenza": trenza, "correa": correa, "borde": liso, "tallo": liso, "nervio": liso, **dict.fromkeys(("arcilla", "pecho", "panzon", "lomo", "punio", "faldon"), arcilla), "ojal": liso,
                 **dict.fromkeys(("cuno", "hebilla", "clave", "marca", "chapa"), sellada), **dict.fromkeys(("coraza", "acero"), blindaje),
                 **dict.fromkeys(("hojon", "hojon2", "savia_hoja", "petalo", "pina"), hojon), **dict.fromkeys(("cuarzo", "punta"), cuarzo)}
-POR_RAMPA = {"seta": seta, "paja": paja, "pizarra": pizarra, "hierro": hierro, "cobre": cobre, "manta": manta, "lana": lana, "eiche": roble,
+POR_RAMPA = {"hoja_palida": nervada, **dict.fromkeys(("savia_gris", "savia_azul", "charco"), mojado), "seta": seta, "paja": paja, "pizarra": pizarra, "hierro": hierro, "cobre": cobre, "manta": manta, "lana": lana, "eiche": roble,
              **dict.fromkeys(("barro", "engobe", "cocido", "barniz"), barro), **dict.fromkeys(("piedra", "piedra_clara"), piedra), **dict.fromkeys(("plata", "corteza"), rama),
              **dict.fromkeys(("hoja_celeste", "hoja_roble", "hoja_honda", "musgo_roble"), follaje), **dict.fromkeys(("cuero", "solapa"), cuero)}
 

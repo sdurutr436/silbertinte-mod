@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:function",
+ "function": "silbertinte:pruebabrotereposa_y_un_golpe_lo_levanta",
+ "environment": "minecraft:default",
+ "structure": "silbertinte:golem_llano",
+ "max_ticks": 800,
+ "sky_access": false
+}

@@ -10,9 +10,9 @@ def contacto(cuerpo):  # cuanto cielo ve cada pixel, de 0 a 1
     k = 28
     a, z = np.arange(k) * 2.399963, np.sqrt((np.arange(k) + .5) / k)
     dirs = np.stack([z * np.cos(a), z * np.sin(a), np.sqrt(1 - z * z)], 1)  # hemisferio, mas denso hacia la normal
-    solidas = [(M[p.nombre], c) for p, c in todas if c.w and c.h and c.d]
-    centros = np.array([R @ np.array([c.x + c.w / 2, c.y + c.h / 2, c.z + c.d / 2]) + t for (R, t), c in solidas])
-    radios = np.array([math.hypot(c.w, c.h, c.d) / 2 + c.g * 2 for _, c in solidas]) + alcance
+    solidas = [(M[p.nombre], c, p.momento) for p, c in todas if c.w and c.h and c.d]
+    centros = np.array([R @ np.array([c.x + c.w / 2, c.y + c.h / 2, c.z + c.d / 2]) + t for (R, t), c, _ in solidas])
+    radios = np.array([math.hypot(c.w, c.h, c.d) / 2 + c.g * 2 for _, c, _ in solidas]) + alcance
     sal = {}
     for n, (p, c) in enumerate(todas):
         R, t = M[p.nombre]
@@ -25,8 +25,8 @@ def contacto(cuerpo):  # cuanto cielo ve cada pixel, de 0 a 1
             medio = P.mean(0)
             cerca_de = np.linalg.norm(centros - medio, axis=1) < radios + np.linalg.norm(P - medio, axis=1).max()
             for q in np.flatnonzero(cerca_de):
-                (R2, t2), c2 = solidas[q]
-                if c2 is c: continue
+                (R2, t2), c2, momento = solidas[q]
+                if c2 is c or momento != p.momento: continue
                 lo, hi = np.array([c2.x, c2.y, c2.z]) - c2.g, np.array([c2.x + c2.w, c2.y + c2.h, c2.z + c2.d]) + c2.g
                 o, d = (P - t2) @ R2, D @ R2
                 with np.errstate(divide="ignore", invalid="ignore"):

@@ -39,8 +39,8 @@ stateDiagram-v2
 | estado actual y cuenta de ticks | `golem/Maquina` |
 | lo que hace un estado al entrar, durar y salir | `golem/Fase` y las suyas |
 | gestos de la espera: azar, pausas y corte | `golem/Gestos` |
-| tiempos, gestos y ruidos de cada material | `golem/Caracter`; el barro, en `CaracterBarro` |
-| cómo se ven los gestos y el reposo | `golem/Animacion`; el barro, en `AnimacionGestosBarro` |
+| tiempos, gestos y ruidos de cada material | `golem/Caracter`; el barro, en `CaracterBarro`; el plata pequeño, en `CaracterBrote` |
+| cómo se ven los gestos y el reposo | `golem/Animacion`; el barro, en `AnimacionGestosBarro`; el plata pequeño, en `AnimacionGestosBrote`, y su paso de planta a bola, en `Brotar` |
 
 ## Gestos del barro
 

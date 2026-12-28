@@ -136,3 +136,17 @@ Gotas y ovillos. El pequeño es una gota de savia con una hoja por pelo; debajo,
 Brote de savia, para el pequeño. Despierto es una bola de savia con una hoja; recogido, una planta sobre un charco. Al despertar la savia sube, cuaja y las dos hojas de los lados pasan a ser los brazos.
 
 [![brote de savia](082-plata-brote.webp)](082-plata-brote.webp)
+
+## Plata pequeño: el brote de savia
+
+En el juego. Inerte es una planta con la hoja apagada; al ponerle el sello, la hoja lo muestra y se enciende, el charco se vuelve azul y la savia cuaja en bola. Las dos últimas son al quitárselo.
+
+[![despertar](083-brote-despertar.webp)](083-brote-despertar.webp)
+
+En marcha: despierta, espera y se recoge.
+
+[![en marcha](084-brote-en-marcha.webp)](084-brote-en-marcha.webp)
+
+Con cuatro elementos, en reposo y con ropa.
+
+[![colores, reposo y ropa](085-brote-colores-reposo-ropa.webp)](085-brote-colores-reposo-ropa.webp)

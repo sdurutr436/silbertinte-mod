@@ -4,17 +4,18 @@ from figuras.despliegue import empaquetar
 from figuras.pintura import pintar
 from golems.barrenero import barrenero
 from golems.barro import HABITUAL_ANCHO, SORPRESAS, barro
+from golems.brote import brote
 from golems.esqueleto import TAMANOS
 from golems.minero import minero
 from golems.piedra import piedra
-from golems.plata import plata, silberling
+from golems.plata import plata
 from golems.roble import roble
 from golems.ropa import tracht
 from golems.tinta import tinta
 
 # cada tipo, con su tamano de siempre
 TIPOS = {"lehmling": (barro, "pequeno"), "silberling": (plata, "pequeno"), "steinriese": (piedra, "coloso"), "eichenriese": (roble, "coloso"), "minero": (minero, "pequeno"), "barrenero": (barrenero, "ancho")}
-A_MANO = {"silberling": silberling}
+A_MANO = {"silberling": brote}
 
 
 def clave(tipo, tam): return HABITUAL_ANCHO if (tipo, tam) == ("lehmling", "ancho") else f"{tipo}_{tam}"

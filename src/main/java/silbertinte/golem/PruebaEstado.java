@@ -39,7 +39,7 @@ public final class PruebaEstado {
         return m;
     }
 
-    private static int respuesta(Golem g) { return ArbeitGoal.BUSQUEDA + g.caracter.dura(Estado.LEVANTANDOSE, g.tamano()) + HOLGURA; } // lo de siempre y el despertar corto
+    private static int respuesta(Golem g) { return ArbeitGoal.BUSQUEDA + g.caracter().dura(Estado.LEVANTANDOSE, g.tamano()) + HOLGURA; } // lo de siempre y el despertar corto
 
     private static Golem recargar(GameTestHelper h, Golem g, boolean conEstado) {
         var registros = h.getLevel().registryAccess();
@@ -83,7 +83,7 @@ public final class PruebaEstado {
                 Golem g = golem(h, t, Siegel.WACHT, e);
                 boolean apagado = e == Estado.APAGADO || e == Estado.APAGANDOSE;
                 if (apagado) g.apagar();
-                Estado toca = apagado ? Estado.APAGADO : e == Estado.REPOSANDO && t == Tipo.LEHMLING ? Estado.REPOSANDO : Estado.ESPERANDO;
+                Estado toca = apagado ? Estado.APAGADO : e == Estado.REPOSANDO && g.caracter().reposa() ? Estado.REPOSANDO : Estado.ESPERANDO;
                 h.assertTrue(recargar(h, g, true).estado() == toca, t + " guardado en " + e);
                 h.assertTrue(recargar(h, g, false).estado() == (apagado ? Estado.APAGADO : Estado.ESPERANDO), t + " de un mundo anterior, en " + e);
                 g.discard();
@@ -120,7 +120,7 @@ public final class PruebaEstado {
         Golem g = golem(h, Tipo.LEHMLING, Siegel.ERNTE, Estado.REPOSANDO);
         g.hurtServer(h.getLevel(), h.getLevel().damageSources().generic(), 1);
         h.assertTrue(g.estado() == Estado.LEVANTANDOSE, "se levanta: " + g.estado());
-        h.runAfterDelay(g.caracter.dura(Estado.LEVANTANDOSE, g.tamano()) + HOLGURA, () -> {
+        h.runAfterDelay(g.caracter().dura(Estado.LEVANTANDOSE, g.tamano()) + HOLGURA, () -> {
             h.assertTrue(g.estado() == Estado.ESPERANDO, "y espera: " + g.estado());
             h.succeed();
         });
@@ -148,7 +148,7 @@ public final class PruebaEstado {
             Golem g = golem(h, Tipo.LEHMLING, Siegel.WACHT, e);
             g.apagar();
             h.assertTrue(g.estado().plegado && g.estado().inmovil && g.siegel() == null, "apagado desde " + e);
-            h.runAfterDelay(g.caracter.dura(Estado.APAGANDOSE, g.tamano()) + HOLGURA, () -> h.assertTrue(g.estado() == Estado.APAGADO, "del todo, desde " + e));
+            h.runAfterDelay(g.caracter().dura(Estado.APAGANDOSE, g.tamano()) + HOLGURA, () -> h.assertTrue(g.estado() == Estado.APAGADO, "del todo, desde " + e));
         }
         h.runAfterDelay(60, h::succeed);
     }
@@ -156,8 +156,11 @@ public final class PruebaEstado {
     @GameTest(structure = "silbertinte:golem_llano", maxTicks = 700)
     public static void losDemasComoSiempre(GameTestHelper h) {
         for (Tipo t : Tipo.values()) {
-            if (t == Tipo.LEHMLING) continue;
             Golem g = golem(h, t, Siegel.WACHT, Estado.APAGADO);
+            if (g.caracter().reposa()) {
+                g.discard();
+                continue;
+            }
             g.apagar();
             g.instalar(Siegel.WACHT, Element.ERDE);
             h.assertTrue(g.estado() == Estado.ESPERANDO && !g.isImmobile(), "se enciende al momento: " + t);

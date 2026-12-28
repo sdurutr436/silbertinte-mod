@@ -32,6 +32,10 @@ RAMPAS = {
     "cuarzo": "5C656F 7B8792 9AA6B0 B7C1C9 D0D8DD E5EAED F8FAFB",
     "hoja_honda": "17413A 1F5446 2A6952 387F5F 4B956D 65AB7F 89C39A",
     "savia": "8C7A1E AA9427 C7AF35 DEC94C EBDC6E F4EA97 FBF6C4",
+    "savia_gris": "26414F 325565 3F697B 4C7C90 5B8DA1 74A6B8 A3CCDA",
+    "savia_azul": "0B6FA6 0F83C0 1797D6 27A9E6 48BDF2 7FD5FA C6F0FF",
+    "charco": "121A22 17212B 1C2934 22313E 293B49 334857 45606F",
+    "hoja_palida": "7FA3B4 9DBECD B9D6E2 CFE6EF DFF1F7 ECF8FC FAFEFF",
     "espina": "94814C B39D5E CDB877 E0CF93 EDE0AF F6EECB FDF9E6",
     "petalo": "6B2F5E 8A3F77 A9548F C46DA6 D98CBC E8AFD1 F5D3E6",
     "pina": "553322 6F4529 8A5A34 A47043 BB8757 D0A072 E3BE96",
@@ -52,5 +56,5 @@ RAMPA_DE = {  # materiales que toman la rampa de otro
     **dict.fromkeys(("grapa", "chapa", "fleje", "hogar", "reja", "careta", "acero", "filo"), "hierro"),
     **dict.fromkeys(("lampara", "ascua", "nucleo", "garfio"), "laton"), **dict.fromkeys(("marca", "tocon"), "madera"), "cara_roble": "eiche",
     **dict.fromkeys(("hojon", "capullo", "morro", "cara_planta"), "hoja_roble"), **dict.fromkeys(("hojon2", "espora", "liana"), "hoja_honda"),
-    "savia_hoja": "savia", "melena": "musgo_roble", "cara_seta": "seta_pie"}
+    "savia_hoja": "savia", "ojo_savia": "hueco", **dict.fromkeys(("tallo", "nervio", "hojita", "empapada_baja", "empapada", "empapada_alta"), "hoja_palida"), "melena": "musgo_roble", "cara_seta": "seta_pie"}
 LUZ = {"arriba": .85, "abajo": -1, "lado": .15, "frente": 0, "lado2": -.3, "dorso": -.2}

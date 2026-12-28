@@ -17,23 +17,23 @@ final class Gestos { // al azar y con pausas, mientras espera
 
     int actual() { return actual; }
 
-    float hecho(float parcial) { return Math.min(1, (ticks + parcial) / golem.caracter.duraGesto(actual)); } // de 0 a 1
+    float hecho(float parcial) { return Math.min(1, (ticks + parcial) / golem.caracter().duraGesto(actual)); } // de 0 a 1
 
     void preparar() { pausa = PAUSA + golem.getRandom().nextInt(DE_MAS); }
 
     void tick() {
         if (actual != NINGUNO) {
-            golem.caracter.notarGesto(golem, (ServerLevel) golem.level(), actual, ticks);
+            golem.caracter().notarGesto(golem, (ServerLevel) golem.level(), actual, ticks);
             avanzar();
             if (actual == NINGUNO) preparar();
-        } else if (--pausa <= 0 && golem.caracter.gestos() > 0) {
-            empezar(elegir(golem.caracter.gestos(), ultimo, golem.getRandom()));
+        } else if (--pausa <= 0 && golem.caracter().gestos() > 0) {
+            empezar(elegir(golem.caracter().gestos(), ultimo, golem.getRandom()));
             golem.level().broadcastEntityEvent(golem, (byte) (PRIMERO + actual));
         }
     }
 
     void avanzar() {
-        if (actual != NINGUNO && ++ticks >= golem.caracter.duraGesto(actual)) actual = NINGUNO;
+        if (actual != NINGUNO && ++ticks >= golem.caracter().duraGesto(actual)) actual = NINGUNO;
     }
 
     void cortar() {
@@ -45,7 +45,7 @@ final class Gestos { // al azar y con pausas, mientras espera
 
     boolean recibir(byte aviso) { // en el cliente; devuelve si era para aqui
         if (aviso == CORTAR) actual = NINGUNO;
-        else if (aviso >= PRIMERO && aviso < PRIMERO + golem.caracter.gestos()) empezar(aviso - PRIMERO);
+        else if (aviso >= PRIMERO && aviso < PRIMERO + golem.caracter().gestos()) empezar(aviso - PRIMERO);
         else return false;
         return true;
     }

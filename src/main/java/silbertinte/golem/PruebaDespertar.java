@@ -21,10 +21,10 @@ public final class PruebaDespertar {
     private static boolean despertando(Golem g) { return g.estado() == Estado.DESPERTANDO; }
 
     @GameTest(structure = "silbertinte:golem_llano")
-    public static void soloElDeBarro(GameTestHelper h) {
+    public static void soloLosQueReposan(GameTestHelper h) {
         for (Tipo t : Tipo.values()) {
             Golem g = despierto(h, t);
-            h.assertTrue(despertando(g) == (t == Tipo.LEHMLING) && g.isImmobile() == despertando(g), "tarda en levantarse: " + t);
+            h.assertTrue(despertando(g) == g.caracter().reposa() && g.isImmobile() == despertando(g), "tarda en levantarse: " + t);
             g.discard();
         }
         h.succeed();

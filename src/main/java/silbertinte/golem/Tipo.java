@@ -20,6 +20,8 @@ public enum Tipo {
         this.dano = dano;
     }
 
+    static boolean brota(Tipo t, Tamano g) { return t == SILBERLING && g == Tamano.PEQUENO; } // la bola de savia con su hoja
+
     public float alto(Tamano g) { return this == LEHMLING && g == Tamano.COLOSO ? 4 : g.alto; } // el haniwa saca un bloque a los demas
 
     public double vida(Tamano g) { return vida * g.vida / habitual.vida; }

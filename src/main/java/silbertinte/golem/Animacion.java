@@ -9,7 +9,14 @@ interface Animacion { // se suma a la postura de reposo
 
     default void reposar(GolemModelo m, GolemEstado s) {} // plegado y con el pecho encendido
 
-    static Animacion de(Tipo t) {
+    default void despertar(GolemModelo m, GolemEstado s) { AnimacionDespertar.mover(m, s); }
+
+    default void plegar(GolemModelo m, float cuanto) { if (cuanto > 0) m.apagar(p -> cuanto); }
+
+    default float brasa(GolemEstado s) { return s.brasa(); }
+
+    static Animacion de(Tipo t, Tamano g) {
+        if (Tipo.brota(t, g)) return new AnimacionBrote();
         return switch (t) {
             case LEHMLING -> new AnimacionLehmling();
             case SILBERLING -> new AnimacionSilberling();

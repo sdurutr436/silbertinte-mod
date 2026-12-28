@@ -23,7 +23,7 @@ final class GolemPintor extends MobRenderer<Golem, GolemEstado, GolemModelo> {
             addLayer(new GolemTinta(this, ctx.bakeLayer(GolemRutas.TINTA)));
         }
         addLayer(new GolemBrillo(this));
-        addLayer(new GolemRopa(this, ctx.bakeLayer(GolemRutas.ROPA), t));
+        addLayer(new GolemRopa(this, ctx.bakeLayer(GolemRutas.ROPA)));
     }
 
     private static GolemModelo modelo(EntityRendererProvider.Context ctx, Tipo t, Tamano g) {

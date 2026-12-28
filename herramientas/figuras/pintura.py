@@ -51,6 +51,7 @@ def marcar(q, marcas, col):  # lo que va pixel a pixel: ojos, brasas y dibujos
             if m is None: continue
             if m == "luz": luz[j, i], col[j, i] = 1, RAMPAS["hueco"][0]
             elif m == "tenue": luz[j, i], col[j, i] = .5, RAMPAS["junta"][0]
+            elif m == "velo": luz[j, i] = .4  # brilla sin perder su color
             elif isinstance(m, tuple): col[j, i] = m
             else: col[j, i] = RAMPAS[q.base][m]
     return luz
