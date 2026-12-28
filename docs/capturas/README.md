@@ -9,7 +9,7 @@ Sacadas al probar el mod, por temas y en orden. Las más antiguas enseñan cosas
 | [estructuras](estructuras/README.md) | Estructuras de 3x3x3 | 9 |
 | [bosque](bosque/README.md) | Arboleda y árbol de plata | 21 |
 | [golems-antiguos](golems-antiguos/README.md) | Gólems de pecho abierto, ya en `_old` | 48 |
-| [golems](golems/README.md) | Gólems de ahora: seis tipos, cinco tamaños, ropa y trabajo | 81 |
+| [golems](golems/README.md) | Gólems de ahora: seis tipos, cinco tamaños, ropa y trabajo | 82 |
 | [hechizos](hechizos/README.md) | Hechizos gemelos y páginas cotidianas | 12 |
 | [borrador](borrador/README.md) | Borrón vivo y El Borrador | 38 |
 | [cristales](cristales/README.md) | Cristales en 3D | 13 |

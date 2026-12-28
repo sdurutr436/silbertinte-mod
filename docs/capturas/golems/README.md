@@ -132,3 +132,7 @@ Masas del árbol de plata. Se empieza de cero: ovillos de ramas, montones de tro
 Gotas y ovillos. El pequeño es una gota de savia con una hoja por pelo; debajo, cuatro variantes del ovillo.
 
 [![gotas y ovillos](081-plata-gotas.webp)](081-plata-gotas.webp)
+
+Brote de savia, para el pequeño. Despierto es una bola de savia con una hoja; recogido, una planta sobre un charco. Al despertar la savia sube, cuaja y las dos hojas de los lados pasan a ser los brazos.
+
+[![brote de savia](082-plata-brote.webp)](082-plata-brote.webp)
