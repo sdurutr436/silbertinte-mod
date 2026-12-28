@@ -80,3 +80,47 @@ Los cinco tamaños antes de rehacerlos: apagados, despiertos y con ropa.
 Piezas separadas en el coloso: codo, mano, cuello y capa.
 
 [![fallos del coloso](069-plata-fallos.webp)](069-plata-fallos.webp)
+
+## Plata: propuestas
+
+Bocetos fuera del juego, en el orden en que se hicieron. Se guardan todos, también los que no siguen.
+
+Tres familias: plumines, eclipses y manglares. La plata de ahora arriba y tres caminos debajo.
+
+[![tres familias: plumines, eclipses y manglares](070-plata-tres-familias.webp)](070-plata-tres-familias.webp)
+
+Lunas. La luna sola y la luna con manglar.
+
+[![lunas](071-plata-lunas.webp)](071-plata-lunas.webp)
+
+Manglares en sus bloques. La luna como copa y como tronco. De aquí salen el ancho lunar y el primer diminuto.
+
+[![manglares en sus bloques](072-plata-manglares.webp)](072-plata-manglares.webp)
+
+El resto de la serie lunar. El pequeño, el grande y el coloso siguiendo al ancho o al diminuto.
+
+[![el resto de la serie lunar](073-plata-resto.webp)](073-plata-resto.webp)
+
+Criaturas. Cuatro variantes de pequeño, grande y coloso.
+
+[![criaturas](074-plata-criaturas.webp)](074-plata-criaturas.webp)
+
+Radiantes. Ocho versiones del coloso radiante.
+
+[![radiantes](075-plata-radiantes.webp)](075-plata-radiantes.webp)
+
+Colosos armados. Escudo, espada, lanza, hacha, martillo y arsenal.
+
+[![colosos armados](076-plata-armados.webp)](076-plata-armados.webp)
+
+Protectores. La tirada entera con armas, y otra en la que el cuerpo es la propia pieza.
+
+[![protectores](077-plata-protectores.webp)](077-plata-protectores.webp)
+
+Guardianes. El monigote del casco grande, el ancho lunar, cuatro grandes y cuatro colosos.
+
+[![guardianes](078-plata-guardianes.webp)](078-plata-guardianes.webp)
+
+Lodo, tinta y savia. Cada material por separado y los tres juntos.
+
+[![lodo, tinta y savia](079-plata-fluidos.webp)](079-plata-fluidos.webp)
