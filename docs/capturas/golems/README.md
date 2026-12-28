@@ -168,3 +168,7 @@ Bocetos. Cada tamaño es una fase del árbol, con menos savia y más madera que 
 Otra idea para el grande y para el coloso.
 
 [![variantes](089-plata-fases-b.webp)](089-plata-fases-b.webp)
+
+Manos para el grande y el coloso.
+
+[![manos](090-plata-manos.webp)](090-plata-manos.webp)
