@@ -26,6 +26,8 @@ public enum Tipo {
 
     static boolean bivalvo(Tipo t, Tamano g) { return t == STEINRIESE && g == Tamano.DIMINUTO; } // dos losas a ras de suelo
 
+    static boolean muro(Tipo t, Tamano g) { return t == STEINRIESE && g == Tamano.PEQUENO; } // el bivalvo sobre un muro de losas
+
     public float alto(Tamano g) { return this == LEHMLING && g == Tamano.COLOSO ? 4 : g.alto; } // el haniwa saca un bloque a los demas
 
     public double vida(Tamano g) { return vida * g.vida / habitual.vida; }

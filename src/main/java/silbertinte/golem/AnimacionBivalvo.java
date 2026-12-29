@@ -18,7 +18,7 @@ final class AnimacionBivalvo implements Animacion { // dos losas con bisagra; el
         m.torso.zRot += Mth.sin(fase) * paso * .07F;
         m.torso.xRot -= Math.abs(Mth.cos(fase)) * paso * .05F;
         m.mirar(s, GIRO);
-        abrir(m, .04F * aire + .09F * Math.abs(Mth.sin(fase)) * paso + .15F * s.guardia);
+        Concha.abrir(m, .04F * aire + .09F * Math.abs(Mth.sin(fase)) * paso + .15F * s.guardia);
         if (c.golpe() <= 0) return;
         if (s.siegel == Siegel.WACHT) AnimacionTrabajosBivalvo.morder(m, s.accion);
         else AnimacionTrabajosBivalvo.mover(m, s);
@@ -26,7 +26,7 @@ final class AnimacionBivalvo implements Animacion { // dos losas con bisagra; el
 
     @Override public void gesto(GolemModelo m, int gesto, float hecho) { AnimacionGestosBivalvo.mover(m, GestoBivalvo.values()[gesto], hecho); }
 
-    @Override public void reposar(GolemModelo m, GolemEstado s) { abrir(m, .03F * (.5F + .5F * Mth.sin(s.ageInTicks * .06F))); } // respira por la rendija
+    @Override public void reposar(GolemModelo m, GolemEstado s) { Concha.abrir(m, .03F * (.5F + .5F * Mth.sin(s.ageInTicks * .06F))); } // respira por la rendija
 
     @Override public void despertar(GolemModelo m, GolemEstado s) { AnimacionDespertarBivalvo.mover(m, 1 - s.pliegue); }
 
@@ -48,16 +48,7 @@ final class AnimacionBivalvo implements Animacion { // dos losas con bisagra; el
         m.torso.zRot -= .05F * onda;
     }
 
-    @Override public void herir(GolemModelo m, float x) { cerrar(m, 1 - x); }
+    @Override public void herir(GolemModelo m, float x) { Concha.cerrar(m, 1 - x); }
 
     @Override public float brasa(GolemEstado s) { return 1; } // cerrado, los ojos quedan dentro
-
-    static void abrir(GolemModelo m, float cuanto) { m.pieza("tapa").xRot -= cuanto; } // en radianes, sobre lo que ya esta abierto
-
-    static void cerrar(GolemModelo m, float cuanto) { // de 0 a 1; la losa de abajo no se mueve
-        m.apagar(p -> switch (p) {
-            case "tapa", "cabeza" -> cuanto;
-            default -> 0;
-        });
-    }
 }

@@ -4,7 +4,7 @@ import static silbertinte.golem.Savia.tramo;
 
 import net.minecraft.util.Mth;
 
-final class AnimacionTrabajos { // un gesto por oficio, para todos los de plata
+final class AnimacionTrabajos { // un gesto por oficio, para los que tienen brazos
     static void mover(GolemModelo m, GolemEstado s) {
         float x = s.accion, golpe = Mth.sin(x * Mth.PI), carga = Mth.smoothstep(tramo(x, 0, .35F)) * (1 - tramo(x, .4F, .55F)), suelta = tramo(x, .4F, .55F) * (1 - Mth.smoothstep(tramo(x, .7F, 1)));
         switch (s.siegel) {

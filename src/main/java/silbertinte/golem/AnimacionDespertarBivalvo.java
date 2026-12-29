@@ -11,8 +11,8 @@ final class AnimacionDespertarBivalvo { // se le cae el guijarro de arriba, escu
     private static final float BOCA_X = -3.5F, BOCA_Y = 3, BOCA_Z = -10; // desde el sitio del guijarro
 
     static void mover(GolemModelo m, float x) { // x: de 0 a 1
-        AnimacionBivalvo.abrir(m, .45F * bulto(x, ABRE, .58F) + .55F * bulto(x, ESCUPE - .01F, .78F) - .1F * bulto(x, COLOCA, .95F));
-        AnimacionBivalvo.cerrar(m, bulto(x, .55F, ESCUPE)); // aprieta antes de escupir
+        Concha.abrir(m, .45F * bulto(x, ABRE, .58F) + .55F * bulto(x, ESCUPE - .01F, .78F) - .1F * bulto(x, COLOCA, .95F));
+        Concha.cerrar(m, bulto(x, .55F, ESCUPE)); // aprieta antes de escupir
         m.cabeza.z -= ASOMO * bulto(x, ESCUPE, 1);
         ModelPart guijarro = m.pieza("casco");
         if (x < SUELO) caer(guijarro, tramo(x, CAE, SUELO));

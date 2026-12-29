@@ -53,7 +53,7 @@ final class AnimacionPunos { // toma impulso hacia atras y suelta el brazo, cada
 
     private static float atras(float x) { return Mth.smoothstep(tramo(x, 0, SALE - .06F)) * (1 - tramo(x, SALE, LLEGA)); }
 
-    private static float suelta(float x) { return tramo(x, SALE, LLEGA) * (1 - Mth.smoothstep(tramo(x, VUELVE, 1))); }
+    static float suelta(float x) { return tramo(x, SALE, LLEGA) * (1 - Mth.smoothstep(tramo(x, VUELVE, 1))); }
 
     private AnimacionPunos() {}
 }

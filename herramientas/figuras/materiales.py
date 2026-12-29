@@ -241,7 +241,7 @@ def musgo(q, tono):  # crece encima de la piedra
 POR_MATERIAL = {"barrena": barrena, "liana": liana, "capullo": capullo, "espora": espora, "tocon": tocon, "anillos": tocon, "trenza": trenza, "correa": correa, "borde": liso, "tallo": liso, "nervio": liso, **dict.fromkeys(("arcilla", "pecho", "panzon", "lomo", "punio", "faldon"), arcilla), "ojal": liso,
                 **dict.fromkeys(("cuno", "hebilla", "clave", "marca", "chapa"), sellada), **dict.fromkeys(("coraza", "acero"), blindaje),
                 **dict.fromkeys(("hojon", "hojon2", "savia_hoja", "petalo", "pina"), hojon), **dict.fromkeys(("cuarzo", "punta"), cuarzo),
-                "losa_musgosa": roca.losa_musgosa}
+                "losa_musgosa": roca.losa_musgosa, "sillar": roca.sillar}
 POR_RAMPA = {"losa": roca.losa, "guijarro": roca.guijarro, "hoja_palida": nervada, "fronda": fronda, **dict.fromkeys(("savia_gris", "savia_azul", "charco"), mojado), "seta": seta, "paja": paja, "pizarra": pizarra, "hierro": hierro, "cobre": cobre, "manta": manta, "lana": lana, "eiche": roble,
              **dict.fromkeys(("barro", "engobe", "cocido", "barniz"), barro), **dict.fromkeys(("piedra", "piedra_clara"), piedra), **dict.fromkeys(("plata", "corteza"), rama),
              **dict.fromkeys(("hoja_celeste", "hoja_roble", "hoja_honda", "musgo_roble"), follaje), **dict.fromkeys(("cuero", "solapa"), cuero)}

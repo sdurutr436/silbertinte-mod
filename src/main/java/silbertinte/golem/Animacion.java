@@ -25,7 +25,7 @@ interface Animacion { // se suma a la postura de reposo
         return switch (t) {
             case LEHMLING -> new AnimacionLehmling();
             case SILBERLING -> Tipo.arrastra(t, g) ? new AnimacionBrote(Brotar.de(g)) : new AnimacionArbol(Brotar.de(g));
-            case STEINRIESE -> Tipo.bivalvo(t, g) ? new AnimacionBivalvo() : new AnimacionSteinriese();
+            case STEINRIESE -> Tipo.bivalvo(t, g) ? new AnimacionBivalvo() : Tipo.muro(t, g) ? new AnimacionMuro() : new AnimacionSteinriese();
             case EICHENRIESE -> new AnimacionEichenriese();
             case MINERO -> new AnimacionMinero();
             case BARRENERO -> new AnimacionBarrenero();

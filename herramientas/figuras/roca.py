@@ -35,6 +35,10 @@ def losa(q):
     return (ondas(q.P, 4, 44) - .5) * 1.8 + capa + grano(q) * .9 + grietas(q) + mellas(q)
 
 
+def sillar(q):  # mas lisa, con la junta marcada por dos lados: del otro la pone la vecina
+    return np.where((q.i == q.f.w - 1) | (q.j == q.f.h - 1), -2.2, .4) + losa(q) * .55
+
+
 def losa_musgosa(q):  # a matas por arriba, y descolgado por los cantos
     t = losa(q)
     if q.f.nombre == "abajo": return t
