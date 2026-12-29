@@ -53,7 +53,7 @@ El de piedra pequeño son dos losas con bisagra detrás, un guijarro encima y ot
 3. Aprieta la tapa y escupe otro guijarro, que cae en el sitio del primero.
 4. La tapa vuelve a su abertura.
 
-Anda rodando sobre el guijarro de delante. Muerde y trabaja con la tapa. Mientras espera bosteza, se esconde y asoma los ojos o mece el guijarro de encima. En reposo se cierra, con el sello encendido en la tapa.
+Anda rodando sobre el guijarro de delante. Muerde y trabaja con la tapa. Mientras espera bosteza, se esconde y asoma los ojos o escupe con tinta el guijarro de encima, que es el tapón del agujero de la tapa, y vuelve a caer en su sitio. En reposo se cierra, con el sello encendido en la tapa.
 
 ## Gestos del barro
 

@@ -311,3 +311,7 @@ Dos losas con bisagra, musgo solo en la de arriba, que andan sobre un guijarro. 
 Por los dos lados, en reposo, con ropa y mordiendo:
 
 [![el bivalvo, estados y ropa](117-bivalvo-estados.webp)](117-bivalvo-estados.webp)
+
+Mientras espera, escupe el tapón con un chorro de tinta y le vuelve a caer en el agujero:
+
+[![el bivalvo escupe el tapón](118-bivalvo-tapon.webp)](118-bivalvo-tapon.webp)
