@@ -283,3 +283,11 @@ Sin tamaño fijo y sin elegir todavía.
 Por detrás.
 
 [![por detrás](109-piedra-al-azar-dorso.webp)](109-piedra-al-azar-dorso.webp)
+
+Las mismas veinte fuera del gris, cada una con los colores de una piedra.
+
+[![en color](110-piedra-en-color.webp)](110-piedra-en-color.webp)
+
+Por detrás.
+
+[![por detrás](111-piedra-en-color-dorso.webp)](111-piedra-en-color-dorso.webp)
