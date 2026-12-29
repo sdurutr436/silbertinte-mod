@@ -39,8 +39,8 @@ stateDiagram-v2
 | estado actual y cuenta de ticks | `golem/Maquina` |
 | lo que hace un estado al entrar, durar y salir | `golem/Fase` y las suyas |
 | gestos de la espera: azar, pausas y corte | `golem/Gestos` |
-| tiempos, gestos y ruidos de cada material | `golem/Caracter`; el barro, en `CaracterBarro`; el plata hasta el ancho, en `CaracterBrote`, y el grande y el coloso, en `CaracterArbol`; el de piedra diminuto, en `CaracterBivalvo` |
-| cómo se ven los gestos y el reposo | `golem/Animacion`; el barro, en `AnimacionGestosBarro`; el plata hasta el ancho, en `AnimacionGestosBrote`, y el grande y el coloso, en `AnimacionGestosArbol`; el paso de planta a gólem y la muerte, en `Brotar` y las suyas; el de piedra diminuto, en `AnimacionGestosBivalvo`, y su despertar, en `AnimacionDespertarBivalvo` |
+| tiempos, gestos y ruidos de cada material | `golem/Caracter`; el barro, en `CaracterBarro`; el plata hasta el ancho, en `CaracterBrote`, y el grande y el coloso, en `CaracterArbol`; el de piedra diminuto, en `CaracterBivalvo`, y el pequeño, en `CaracterMuro` |
+| cómo se ven los gestos y el reposo | `golem/Animacion`; el barro, en `AnimacionGestosBarro`; el plata hasta el ancho, en `AnimacionGestosBrote`, y el grande y el coloso, en `AnimacionGestosArbol`; el paso de planta a gólem y la muerte, en `Brotar` y las suyas; el de piedra diminuto, en `AnimacionGestosBivalvo`, y su despertar, en `AnimacionDespertarBivalvo`; el de piedra pequeño, en `AnimacionGestosMuro` y `AnimacionMontarMuro` |
 | puñetazos y oficios del plata | `AnimacionPunos` y `AnimacionTrabajos`; cuánto tarda en llegar el golpe, en `Caracter.impacto` y `Golpe` |
 | rastro de tinta de los que se arrastran | `Rastro` y `GolemRastro` |
 
@@ -54,6 +54,19 @@ El de piedra diminuto son dos losas con bisagra detrás, un guijarro encima y ot
 4. La tapa vuelve a su abertura.
 
 Anda rodando sobre el guijarro de delante. Muerde y trabaja con la tapa. Mientras espera bosteza, se esconde y asoma los ojos o escupe con tinta el guijarro de encima, que es el tapón del agujero de la tapa, y vuelve a caer en su sitio. En reposo se cierra, con el sello encendido en la tapa.
+
+## El muro
+
+El de piedra pequeño es un muro de dos bloques con el bivalvo encima. Al despertar tiembla, asoma los ojos y se desmonta de arriba abajo: las dos losas del tronco se ponen de pie, salen las piernas con sus rodillas, luego los brazos, y ruedan los codos y las manos. Al final abre la tapa. Para recogerse hace lo mismo al revés.
+
+| Gesto | Qué hace |
+|---|---|
+| escupir el tapón | como el bivalvo |
+| mirarse la mano | la sube y abre y cierra los dedos |
+| encajarse una losa | se le sale una del tronco y la mete de un manotazo |
+| hacerse el muro | se apila entero, mira a los lados por la rendija y se vuelve a levantar |
+
+Pega con un puño cada vez, girando el cuerpo; en los oficios abre o cierra las manos. En reposo es el muro, con el sello encendido en la tapa.
 
 ## Gestos del barro
 

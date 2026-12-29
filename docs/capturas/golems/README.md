@@ -316,9 +316,19 @@ Mientras espera, escupe el tapón con un chorro de tinta y le vuelve a caer en e
 
 [![el bivalvo escupe el tapón](118-bivalvo-tapon.webp)](118-bivalvo-tapon.webp)
 
+## Piedra pequeño: el muro
+
+Dos bloques de losas con el bivalvo encima. Apagado es un muro con guijarros al pie; al despertar, cada losa es un miembro y cada guijarro una articulación:
+
+[![el muro despierta](123-muro-despierta.webp)](123-muro-despierta.webp)
+
+De pie, con ropa, golpeando, mientras espera y en reposo:
+
+[![el muro, estados y ropa](124-muro-estados.webp)](124-muro-estados.webp)
+
 ## Piedra: la familia del bivalvo, por decidir
 
-Los otros cuatro tamaños, sacados del diminuto: losas, cantos por articulación, cara en la rendija, musgo arriba y tapón. Son bocetos, aún no están en el juego.
+El pequeño ya es el muro de arriba; ancho, grande y coloso siguen por decidir. Los otros cuatro tamaños, sacados del diminuto: losas, cantos por articulación, cara en la rendija, musgo arriba y tapón. Son bocetos, aún no están en el juego.
 
 [![los cinco tamaños](119-piedra-familia-bivalvo.webp)](119-piedra-familia-bivalvo.webp)
 
@@ -341,7 +351,7 @@ También a partir del bivalvo, dos por tamaño, con mecanismos vistos en figuras
 
 ### Con manos
 
-Todos ayudan al jugador, así que todos llevan al menos una mano: palma de losa, tres dedos y pulgar de guijarro, la misma pieza a distinto tamaño. Al recogerse cierran el puño. El diminuto y la geoda las sacan por la rendija y las guardan dentro; el carnero anda sobre ellas; tenazas lleva una mano y una pinza. Bocetos, aún no están en el juego.
+Todos ayudan al jugador, así que todos llevan al menos una mano: palma de losa, tres dedos y pulgar de guijarro, la misma pieza a distinto tamaño. Al recogerse cierran el puño. La geoda las saca por la rendija y las guarda dentro, y el diminuto, al final, no lleva; el carnero anda sobre ellas; tenazas lleva una mano y una pinza. Bocetos, aún no están en el juego.
 
 [![la familia, con manos](121-piedra-manos-familia.webp)](121-piedra-manos-familia.webp)
 
