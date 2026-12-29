@@ -6,8 +6,6 @@ import net.minecraft.world.phys.Vec3;
 
 final class CaracterMuro implements Caracter {
     private static final int DESPERTAR = 90, PLEGAR = 44, ACCION = 14;
-    private static final int[] ENCAJES = {24, 30, 37, 42, 53, 58, 66, 70}; // en ticks, cuando llega cada losa segun AnimacionMontarMuro
-    private static final int ABRE = 76;
     private static final Vec3 AGUJERO = new Vec3(.19, 1.79, -.28), CENTRO = new Vec3(0, .8, 0); // mirando hacia +z
 
     @Override public int dura(Estado e, Tamano t) {
@@ -29,19 +27,14 @@ final class CaracterMuro implements Caracter {
     @Override public int duraGesto(int gesto) { return GestoMuro.values()[gesto].dura; }
 
     @Override public void notar(Golem g, ServerLevel l, Estado e, int tick) {
+        Montaje como = Montaje.de(g);
         switch (e) {
             case DESPERTANDO -> {
-                if (tick == 2) {
-                    EfectosPiedra.rodar(g);
-                    EfectosPiedra.soltar(g, l, EfectosPiedra.PIEDRA, CENTRO, 20, .3);
-                }
-                encajar(g, tick, DESPERTAR);
-                if (tick == ABRE) EfectosPiedra.soltar(g, l, EfectosPiedra.MUSGO, AGUJERO, 10, .2);
+                if (tick == 2) EfectosPiedra.rodar(g);
+                EfectosMuro.montar(g, l, como, tick, DESPERTAR);
             }
-            case LEVANTANDOSE, REPOSANDO, APAGANDOSE -> {
-                if (tick == 0) EfectosPiedra.rodar(g);
-                encajar(g, tick, PLEGAR);
-            }
+            case LEVANTANDOSE -> EfectosMuro.montar(g, l, como, tick, PLEGAR);
+            case REPOSANDO, APAGANDOSE -> EfectosMuro.apilar(g, como, tick, PLEGAR);
             default -> {}
         }
     }
@@ -50,7 +43,7 @@ final class CaracterMuro implements Caracter {
         GestoMuro cual = GestoMuro.values()[gesto];
         switch (cual) {
             case ESCUPIR_EL_TAPON -> EfectosPiedra.escupir(g, l, tick, cual.dura, AGUJERO);
-            case MIRARSE_LA_MANO -> { if (tick == cual.dura / 5) EfectosPiedra.chocar(g, 1.6F); }
+            case MIRARSE_EL_PUNO -> { if (tick == cual.dura / 5) EfectosPiedra.chocar(g, 1.6F); }
             case ENCAJARSE_UN_SILLAR -> {
                 if (tick == 4) EfectosPiedra.rodar(g);
                 if (tick == Math.round(cual.dura * AnimacionGestosMuro.ENCAJA)) {
@@ -60,14 +53,9 @@ final class CaracterMuro implements Caracter {
             }
             case HACERSE_EL_MURO -> {
                 int entra = cual.dura * 3 / 10, sale = cual.dura * 74 / 100;
-                encajar(g, tick, entra);
-                encajar(g, tick - sale, cual.dura - sale);
+                EfectosMuro.apilar(g, Montaje.EROSION, tick, entra);
+                EfectosMuro.montar(g, l, Montaje.EROSION, tick - sale, cual.dura - sale);
             }
         }
-    }
-
-    private static void encajar(Golem g, int tick, int dura) { // un golpe de piedra por losa, cada vez mas agudo
-        for (int i = 0; i < ENCAJES.length; i++)
-            if (tick == ENCAJES[i] * dura / DESPERTAR) EfectosPiedra.chocar(g, .7F + .08F * i);
     }
 }

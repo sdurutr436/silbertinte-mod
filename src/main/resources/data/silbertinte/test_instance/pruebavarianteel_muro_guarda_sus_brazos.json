@@ -1,6 +1,6 @@
 {
  "type": "minecraft:function",
- "function": "silbertinte:pruebavariantesolo_el_ancho_de_barro",
+ "function": "silbertinte:pruebavarianteel_muro_guarda_sus_brazos",
  "environment": "minecraft:default",
  "structure": "silbertinte:golem_llano",
  "max_ticks": 100,

@@ -65,7 +65,7 @@ final class GolemModelo extends EntityModel<GolemEstado> {
             return;
         }
         if (s.pliegue >= 1) {
-            animacion.plegar(this, 1);
+            animacion.plegar(this, s, 1);
             if (s.estado == Estado.REPOSANDO) animacion.reposar(this, s);
             return;
         }
@@ -75,7 +75,7 @@ final class GolemModelo extends EntityModel<GolemEstado> {
         if (s.levantado > 0) animacion.levantar(this, s.levantado);
         if (s.herido > 0) animacion.herir(this, s.herido);
         if (s.gesto >= 0) animacion.gesto(this, s.gesto, s.hecho);
-        animacion.plegar(this, s.pliegue);
+        animacion.plegar(this, s, s.pliegue);
     }
 
     float brasa(GolemEstado s) { return animacion.brasa(s) * Math.max(0, 1 - 2 * s.muerte); }

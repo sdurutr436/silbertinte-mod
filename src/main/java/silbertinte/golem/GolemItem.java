@@ -39,7 +39,7 @@ public class GolemItem extends Item {
 
     private @Nullable Variante variante(ItemStack s, RandomSource azar) { // la que ya tuviera, o una nueva
         Variante suya = s.get(Registro.VARIANTE.get());
-        return suya == null && Variante.tiene(tipo, tamano(s)) ? Reparto.sortear(azar) : suya;
+        return suya == null ? Reparto.sortear(tipo, tamano(s), azar) : suya;
     }
 
     public Stream<ItemStack> tamanos() { return Arrays.stream(Tamano.values()).map(g -> con(new ItemStack(this), g)); }

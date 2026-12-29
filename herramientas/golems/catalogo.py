@@ -6,12 +6,13 @@ from golems.barrenero import barrenero
 from golems.barro import HABITUAL_ANCHO, SORPRESAS, barro
 from golems.esqueleto import TAMANOS
 from golems.minero import minero
-from golems.piedra import piedra
+from golems.piedra import MUROS, piedra
 from golems.plata import plata
 from golems.roble import roble
 from golems.ropa import tracht
 from golems.tinta import tinta
 
+VARIANTES = SORPRESAS | MUROS
 # cada tipo, con su tamano de siempre
 TIPOS = {"lehmling": (barro, "pequeno"), "silberling": (plata, "pequeno"), "steinriese": (piedra, "coloso"), "eichenriese": (roble, "coloso"), "minero": (minero, "pequeno"), "barrenero": (barrenero, "ancho")}
 
@@ -25,13 +26,13 @@ def cuerpo(tipo, tam):
     return separar(c)
 
 
-def sorpresa(nombre):
-    c = SORPRESAS[nombre]()
+def variante(nombre):
+    c = VARIANTES[nombre]()
     c.nombre = nombre
     return separar(c)
 
 
-CUERPOS = {clave(t, g): (lambda t=t, g=g: cuerpo(t, g)) for t in TIPOS for g in TAMANOS} | {n: (lambda n=n: sorpresa(n)) for n in SORPRESAS} | {"tracht": lambda: separar(tracht()), "tinta": tinta}
+CUERPOS = {clave(t, g): (lambda t=t, g=g: cuerpo(t, g)) for t in TIPOS for g in TAMANOS} | {n: (lambda n=n: variante(n)) for n in VARIANTES} | {"tracht": lambda: separar(tracht()), "tinta": tinta}
 
 
 def hornear(nombre):  # (sitios, medida, piel, brillo)

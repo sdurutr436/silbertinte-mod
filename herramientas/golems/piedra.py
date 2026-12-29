@@ -3,6 +3,7 @@ from figuras.ruido import azar
 from golems.acabado import acabar
 from golems.bivalvo import bivalvo
 from golems.esqueleto import esqueleto
+from golems.munones import MODELOS
 from golems.muro import muro
 from golems.partes import R, canto, cj, placa, pua, sub
 from golems.rostro import rostro
@@ -150,7 +151,8 @@ def rey_geoda(E):
 
 
 FIGURAS = {"ancho": demoledor, "grande": acorazado, "coloso": rey_geoda}
-DE_LOSA = {"diminuto": bivalvo, "pequeno": muro}
+DE_LOSA = {"diminuto": bivalvo, "pequeno": lambda: muro("parejo")}
+MUROS = {f"steinriese_pequeno_{m}": lambda m=m: muro(m) for m in MODELOS if m != "parejo"}  # como en Variante.java
 
 
 def piedra(tam):

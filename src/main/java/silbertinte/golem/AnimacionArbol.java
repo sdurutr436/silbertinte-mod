@@ -47,7 +47,7 @@ final class AnimacionArbol implements Animacion { // anda con las raices; la cop
 
     @Override public void despertar(GolemModelo m, GolemEstado s) {} // lo hace plegar(), al reves
 
-    @Override public void plegar(GolemModelo m, float cuanto) { brotar.mover(m, 1 - cuanto); }
+    @Override public void plegar(GolemModelo m, GolemEstado s, float cuanto) { brotar.mover(m, 1 - cuanto); }
 
     @Override public void morir(GolemModelo m, float x) { brotar.morir(m, x); }
 

@@ -30,7 +30,7 @@ final class AnimacionBivalvo implements Animacion { // dos losas con bisagra; el
 
     @Override public void despertar(GolemModelo m, GolemEstado s) { AnimacionDespertarBivalvo.mover(m, 1 - s.pliegue); }
 
-    @Override public void plegar(GolemModelo m, float cuanto) { // el guijarro rueda bajo la losa, la levanta y se abre; al reves, se recoge
+    @Override public void plegar(GolemModelo m, GolemEstado s, float cuanto) { // el guijarro rueda bajo la losa, la levanta y se abre; al reves, se recoge
         float x = 1 - cuanto, rueda = Mth.smoothstep(tramo(x, .06F, .4F)), alza = tramo(x, .06F, .36F), abre = Mth.smoothstep(tramo(x, .34F, .5F));
         m.apagar(p -> 1 - switch (p) {
             case "rodante" -> rueda;

@@ -1,7 +1,6 @@
 package silbertinte.golem;
 
 import java.util.List;
-import java.util.Objects;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -95,7 +94,10 @@ public class Golem extends PathfinderMob {
         setHealth(getMaxHealth());
     }
 
-    public Variante variante() { return Objects.requireNonNullElse(sorteada(), Variante.HABITUAL); }
+    public @Nullable Variante variante() { // sin sortear o de otro tamano, la habitual
+        Variante v = sorteada();
+        return v != null && v.es(tipo, tamano()) ? v : Variante.habitual(tipo, tamano());
+    }
 
     @Nullable Variante sorteada() {
         int i = entityData.get(VARIANTE);

@@ -18,10 +18,9 @@ final class GolemPintor extends MobRenderer<Golem, GolemEstado, GolemModelo> {
     GolemPintor(EntityRendererProvider.Context ctx, Tipo t) {
         super(ctx, modelo(ctx, t, t.habitual), .4F);
         modelos = Arrays.stream(Tamano.values()).map(g -> g == t.habitual ? model : modelo(ctx, t, g)).toArray(GolemModelo[]::new);
-        if (t == Tipo.LEHMLING) {
-            for (Variante v : Variante.values()) variantes.put(v, new GolemModelo(ctx.bakeLayer(GolemRutas.capa(v)), t, v.cuerpo, v.modelo));
-            addLayer(new GolemTinta(this, ctx.bakeLayer(GolemRutas.TINTA)));
-        }
+        for (Variante v : Variante.values())
+            if (v.tipo == t) variantes.put(v, new GolemModelo(ctx.bakeLayer(GolemRutas.capa(v)), t, v.cuerpo, v.modelo));
+        if (t == Tipo.LEHMLING) addLayer(new GolemTinta(this, ctx.bakeLayer(GolemRutas.TINTA)));
         addLayer(new GolemBrillo(this));
         addLayer(new GolemRopa(this, ctx.bakeLayer(GolemRutas.ROPA)));
     }

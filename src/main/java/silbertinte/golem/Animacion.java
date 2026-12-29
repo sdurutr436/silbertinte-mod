@@ -13,7 +13,7 @@ interface Animacion { // se suma a la postura de reposo
 
     default void levantar(GolemModelo m, float x) {} // de 0 a 1, al salir del reposo
 
-    default void plegar(GolemModelo m, float cuanto) { if (cuanto > 0) m.apagar(p -> cuanto); }
+    default void plegar(GolemModelo m, GolemEstado s, float cuanto) { if (cuanto > 0) m.apagar(p -> cuanto); }
 
     default void morir(GolemModelo m, float x) {} // de 0 a 1; si el material no se despide, cae como todos
 

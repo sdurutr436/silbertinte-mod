@@ -9,7 +9,10 @@ final class GolemRutas { // nombres de modelos y texturas
 
     static ModelLayerLocation capa(Tipo t, Tamano g) { return new ModelLayerLocation(Registro.id(t.id()), g.getSerializedName()); }
 
-    static String clave(Tipo t, Tamano g) { return Variante.tiene(t, g) ? Variante.HABITUAL.modelo : t.id() + "_" + g.getSerializedName(); }
+    static String clave(Tipo t, Tamano g) {
+        Variante v = Variante.habitual(t, g);
+        return v == null ? t.id() + "_" + g.getSerializedName() : v.modelo;
+    }
 
     static ModelLayerLocation capa(Variante v) { return new ModelLayerLocation(Registro.id("variante_" + v.getSerializedName()), "main"); }
 

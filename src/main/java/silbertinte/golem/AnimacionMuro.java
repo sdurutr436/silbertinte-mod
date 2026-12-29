@@ -28,20 +28,15 @@ final class AnimacionMuro implements Animacion { // el bivalvo sobre un cuerpo d
         else trabajar(m, s, c.golpe());
     }
 
-    private static void golpear(GolemModelo m, GolemEstado s) { // el brazo sale con el giro del cuerpo, a puno cerrado
+    private static void golpear(GolemModelo m, GolemEstado s) { // el brazo sale con el giro del cuerpo
         ModelPart brazo = s.zurda ? m.brazoIzq : m.brazoDer;
         AnimacionPunos.pivotar(m, s);
         brazo.yRot += (s.zurda ? 1 : -1) * ALCANCE * AnimacionPunos.suelta(s.accion);
-        Mano.cerrar(m, s.zurda ? "izq" : "der", Math.min(1, s.accion / Caracter.LLEGA) * (1 - tramo(s.accion, .7F, 1)));
         Concha.cerrar(m, .5F * AnimacionPunos.suelta(s.accion));
     }
 
     private static void trabajar(GolemModelo m, GolemEstado s, float golpe) {
         AnimacionTrabajos.mover(m, s);
-        for (String lado : new String[] {"der", "izq"}) {
-            if (s.siegel == Siegel.FAELLER || s.siegel == Siegel.GRUBE) Mano.cerrar(m, lado, golpe);
-            else Mano.abrir(m, lado, golpe);
-        }
         if (s.siegel == Siegel.LATERNE) Concha.abrir(m, .4F * golpe); // enseña toda la luz
     }
 
@@ -50,12 +45,12 @@ final class AnimacionMuro implements Animacion { // el bivalvo sobre un cuerpo d
     @Override public void reposar(GolemModelo m, GolemEstado s) { Concha.abrir(m, .03F * (.5F + .5F * Mth.sin(s.ageInTicks * .06F))); } // respira por la rendija
 
     @Override public void despertar(GolemModelo m, GolemEstado s) { // tiembla el muro antes de deshacerse
-        float x = 1 - s.pliegue;
-        m.torso.x += .5F * Mth.sin(s.ticks * 2.5F) * Mth.sin(Mth.PI * tramo(x, 0, AnimacionMontarMuro.TRONCO + .05F));
+        float x = 1 - s.pliegue, tope = s.montaje == Montaje.ESTALLIDO ? OrdenMuro.REVIENTA : OrdenMuro.TIEMBLA;
+        m.torso.x += .5F * Mth.sin(s.ticks * 2.5F) * tramo(x, 0, tope) * (x < tope ? 1 : 0);
         Concha.cerrar(m, -.4F * Mth.sin(Mth.PI * tramo(x, .02F, .3F))); // y asoma los ojos
     }
 
-    @Override public void plegar(GolemModelo m, float cuanto) { if (cuanto > 0) AnimacionMontarMuro.mover(m, 1 - cuanto); }
+    @Override public void plegar(GolemModelo m, GolemEstado s, float cuanto) { if (cuanto > 0) AnimacionMontarMuro.mover(m, s.montaje, 1 - cuanto); }
 
     @Override public void levantar(GolemModelo m, float x) { // se sacude el polvo
         float onda = Mth.sin(x * Mth.TWO_PI * 4) * Mth.sin(Mth.PI * x);
