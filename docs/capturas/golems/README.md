@@ -321,3 +321,20 @@ Mientras espera, escupe el tapón con un chorro de tinta y le vuelve a caer en e
 Los otros cuatro tamaños, sacados del diminuto: losas, cantos por articulación, cara en la rendija, musgo arriba y tapón. Son bocetos, aún no están en el juego.
 
 [![los cinco tamaños](119-piedra-familia-bivalvo.webp)](119-piedra-familia-bivalvo.webp)
+
+### Otras ocho ideas
+
+También a partir del bivalvo, dos por tamaño, con mecanismos vistos en figuras de tierra, metal y cristal. Bocetos sin elegir todavía.
+
+[![otras ocho ideas](120-piedra-bivalvo-otras-ideas.webp)](120-piedra-bivalvo-otras-ideas.webp)
+
+| Nº | Boceto | Tamaño | De dónde sale | Qué toma | Recogido |
+|---|---|---|---|---|---|
+| 1 | Testa | Pequeño | [Cefalante](https://gormiti.fandom.com/it/wiki/Cefalante) | cabeza de losa plana y un canto metido en el pecho, que dispara | se sienta tras las botas y baja la tapa |
+| 2 | Bola | Pequeño | [Schienacciaio](https://gormiti.fandom.com/it/wiki/Schienacciaio), [Meteorix](https://gormiti.fandom.com/it/wiki/Meteorix) | seis losas por espalda | se cierra en bola y rueda |
+| 3 | Vientre | Ancho | [Fossil](https://gormiti.fandom.com/it/wiki/Fossil) | el tronco entero es la boca, con cantos por dientes | cierra la boca y queda un bloque bajo |
+| 4 | Cepo | Ancho | [Stalattite](https://gormiti.fandom.com/it/wiki/Stalattite) | dos losas de pie que se abren como un libro | los dientes encajan y queda una piedra hincada |
+| 5 | Cañón | Grande | [Armageddon](https://gormiti.fandom.com/it/wiki/Armageddon) | la boca va arriba y dispara cantos; los ojos, en el pecho | la boca se cierra y se hunde entre los hombros |
+| 6 | Carnero | Grande | [Antico Thorg](https://gormiti.fandom.com/it/wiki/Antico_Thorg) | frente de losa, cuernos de cantos y dos filas de lajas por el lomo | se tumba con la frente en el suelo |
+| 7 | Tenazas | Coloso | [Fossil](https://gormiti.fandom.com/it/wiki/Fossil), [Lord Titano](https://gormiti.fandom.com/it/wiki/Lord_Titano) | cada puño es un bivalvo que se cierra | se sienta y cierra los puños |
+| 8 | Geoda | Coloso | [Popolo del Cristallo](https://gormiti.fandom.com/it/wiki/Popolo_del_Cristallo) | al abrirse asoman puntas de piedra clara | se cierra y queda un peñasco |
