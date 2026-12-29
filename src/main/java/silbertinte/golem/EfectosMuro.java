@@ -18,6 +18,7 @@ final class EfectosMuro { // lo que se oye y salta mientras las losas cambian de
         switch (como) {
             case EROSION -> erosionar(g, l, tick, dura);
             case ESTALLIDO -> { if (tick == tick(OrdenMuro.REVIENTA, dura)) estallar(g, l); }
+            case BISAGRA -> { if (tick == 0) EfectosPiedra.rodar(g); }
         }
         if (OrdenMuro.PESADAS.stream().anyMatch(p -> tick == tick(OrdenMuro.de(p, como).llega(), dura))) encajar(g, tick, dura);
     }

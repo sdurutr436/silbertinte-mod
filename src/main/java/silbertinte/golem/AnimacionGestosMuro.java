@@ -38,8 +38,8 @@ final class AnimacionGestosMuro { // lo que hace el muro mientras espera
         m.torso.zRot += .06F * golpe;
     }
 
-    private static void hacerseElMuro(GolemModelo m, float x) { // se apila entero y mira a los lados por la rendija
-        AnimacionMontarMuro.mover(m, Montaje.EROSION, 1 - tramo(x, 0, .3F) + tramo(x, .74F, 1));
+    private static void hacerseElMuro(GolemModelo m, float x) { // se cierra entero y mira a los lados por la rendija
+        AnimacionMontarMuro.mover(m, Montaje.BISAGRA, 1 - tramo(x, 0, .3F) + tramo(x, .74F, 1));
         float asoma = Mth.smoothstep(tramo(x, .36F, .42F)) * (1 - tramo(x, .66F, .7F));
         Concha.cerrar(m, -.6F * asoma);
         m.cabeza.yRot += .3F * Mth.sin(Mth.TWO_PI * tramo(x, .42F, .68F)) * asoma;

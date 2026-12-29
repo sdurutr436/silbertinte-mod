@@ -6,10 +6,12 @@ import java.util.List;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
-final class AnimacionMontarMuro { // el muro se deshace en sus losas y con ellas se hace el cuerpo; al reves, se vuelve a apilar
+final class AnimacionMontarMuro { // del muro al cuerpo, y al reves
     private static final List<String> LOSAS = List.of("tronco_der", "tronco_izq", "pierna_der", "pierna_izq", "espinilla_der", "espinilla_izq", "sillar_der", "sillar_izq"),
         CANTOS = List.of("cadera", "rodilla_der", "rodilla_izq", "codo_der", "codo_izq", "puno_der", "puno_izq");
+    private static final List<String> BRAZOS = List.of("sillar_der", "sillar_izq", "codo_der", "codo_izq");
     private static final float FUERA = 13, ALTO = 12, HONDO = 7, BRINCO = 5; // en pixeles
+    private static final float BARRIDO = 8; // lo que se adelanta un brazo al girar
     private static final float DESGASTE = .4F, TEMBLOR = .06F;
 
     static void mover(GolemModelo m, Montaje como, float x) { // x: de 0, muro, a 1, de pie
@@ -17,6 +19,7 @@ final class AnimacionMontarMuro { // el muro se deshace en sus losas y con ellas
         switch (como) {
             case EROSION -> erosionar(m, x);
             case ESTALLIDO -> estallar(m, x);
+            case BISAGRA -> abrir(m, x);
         }
     }
 
@@ -34,6 +37,10 @@ final class AnimacionMontarMuro { // el muro se deshace en sus losas y con ellas
         m.torso.y -= BRINCO * Mth.sin(Mth.PI * tramo(x, OrdenMuro.REVIENTA, .55F));
         lanzar(m, LOSAS, x, .4F);
         lanzar(m, CANTOS, x, 1);
+    }
+
+    private static void abrir(GolemModelo m, float x) { // los brazos giran por delante, como puertas
+        for (String p : BRAZOS) m.pieza(p).z -= BARRIDO * Mth.sin(Mth.PI * OrdenMuro.de(p, Montaje.BISAGRA).puesta(x));
     }
 
     private static void lanzar(GolemModelo m, List<String> piezas, float x, float lejos) {

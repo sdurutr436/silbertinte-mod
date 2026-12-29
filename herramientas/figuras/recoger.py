@@ -4,8 +4,10 @@ import numpy as np
 from figuras.geometria import giro, matrices
 
 
-def angulos(R):  # al reves que giro()
-    return math.atan2(R[2, 1], R[2, 2]), math.asin(-np.clip(R[2, 0], -1, 1)), math.atan2(R[1, 0], R[0, 0])
+def angulos(R):  # al reves que giro(); de las dos maneras de llegar, la que menos gira
+    x, y, z = math.atan2(R[2, 1], R[2, 2]), math.asin(-np.clip(R[2, 0], -1, 1)), math.atan2(R[1, 0], R[0, 0])
+    media = lambda a: a - math.copysign(math.pi, a)
+    return min((x, y, z), (media(x), math.copysign(math.pi, y) - y, media(z)), key=lambda g: sum(map(abs, g)))
 
 
 def recoger(c, sitios):  # sitios: pieza -> (centro del dibujo, donde acaba, giros con los que acaba), con las madres antes

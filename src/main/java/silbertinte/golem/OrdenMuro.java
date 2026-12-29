@@ -13,7 +13,11 @@ record OrdenMuro(float sale, float llega) { // cuando deja el muro una pieza y c
     static OrdenMuro de(String pieza, Montaje como) {
         String parte = pieza.split("_")[0];
         float turno = pieza.endsWith("_izq") ? TURNO : 0;
-        return como == Montaje.ESTALLIDO ? estallido(parte, turno / 2) : erosion(parte, turno);
+        return switch (como) {
+            case EROSION -> erosion(parte, turno);
+            case ESTALLIDO -> estallido(parte, turno / 2);
+            case BISAGRA -> bisagra(parte, turno);
+        };
     }
 
     float puesta(float x) { return Mth.smoothstep(tramo(x, sale, llega)); }
@@ -34,6 +38,17 @@ record OrdenMuro(float sale, float llega) { // cuando deja el muro una pieza y c
                 };
                 yield new OrdenMuro(sale, sale + TARDA);
             }
+        };
+    }
+
+    private static OrdenMuro bisagra(String parte, float turno) { // piernas, brazos y, al tirar la tinta, los cantos
+        return switch (parte) {
+            case "torso", "tronco", "cadera", "pierna", "espinilla" -> new OrdenMuro(TIEMBLA, .5F);
+            case "rodilla" -> new OrdenMuro(TIEMBLA + turno, .55F + turno);
+            case "sillar" -> new OrdenMuro(.3F + turno, .75F + turno);
+            case "codo" -> new OrdenMuro(.35F + turno, .8F + turno);
+            case "tapa", "cabeza" -> new OrdenMuro(ABRE, 1);
+            default -> new OrdenMuro(.45F + turno, .88F + turno);
         };
     }
 

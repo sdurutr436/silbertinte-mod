@@ -53,8 +53,8 @@ final class CaracterMuro implements Caracter {
             }
             case HACERSE_EL_MURO -> {
                 int entra = cual.dura * 3 / 10, sale = cual.dura * 74 / 100;
-                EfectosMuro.apilar(g, Montaje.EROSION, tick, entra);
-                EfectosMuro.montar(g, l, Montaje.EROSION, tick - sale, cual.dura - sale);
+                EfectosMuro.apilar(g, Montaje.BISAGRA, tick, entra);
+                EfectosMuro.montar(g, l, Montaje.BISAGRA, tick - sale, cual.dura - sale);
             }
         }
     }

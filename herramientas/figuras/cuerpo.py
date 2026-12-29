@@ -34,6 +34,7 @@ class Cuerpo:
         self.ropa = None  # x, y, z desde el pivote, y escala
         self.marcas = []  # (material, cara, funcion(i, j) -> None | tono | "luz" | (r, g, b))
         self.acentos = []
+        self.uniones = []  # (madres posibles, hija y, si lo tiene, grosor maximo): las piezas que sujeta la tinta
         self.inerte = {}  # pieza: (x, y, z y giros) que se suma al apagarse
 
     def pieza(self, nombre, pivote, giro=(0, 0, 0)):

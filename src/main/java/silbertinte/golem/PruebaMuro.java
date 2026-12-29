@@ -57,4 +57,26 @@ public final class PruebaMuro {
         h.assertTrue(Caracter.MURO.reposa() && Caracter.MURO.gestos() >= 3, "reposo y tres gestos");
         h.succeed();
     }
+
+    @GameTest(structure = "silbertinte:golem_llano")
+    public static void delReposoSaleSinDeshacerse(GameTestHelper h) { // solo al despertar estalla o se erosiona
+        Golem g = muro(h);
+        g.instalar(Siegel.WACHT, Element.ERDE);
+        for (Estado e : Estado.values()) {
+            g.maquina.poner(e);
+            boolean reposo = e == Estado.REPOSANDO || e == Estado.LEVANTANDOSE;
+            h.assertTrue((Montaje.de(g) == Montaje.BISAGRA) == reposo, "como se mueve: " + e);
+        }
+        h.succeed();
+    }
+
+    @GameTest(structure = "silbertinte:golem_llano")
+    public static void cadaPiezaLlegaATiempo(GameTestHelper h) {
+        for (Montaje como : Montaje.values())
+            for (String p : OrdenMuro.PESADAS) {
+                OrdenMuro o = OrdenMuro.de(p, como);
+                h.assertTrue(o.sale() < o.llega() && o.puesta(0) == 0 && o.puesta(1) == 1, como + ": " + p);
+            }
+        h.succeed();
+    }
 }

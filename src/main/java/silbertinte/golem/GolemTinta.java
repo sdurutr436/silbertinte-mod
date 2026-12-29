@@ -12,7 +12,7 @@ import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-final class GolemTinta extends RenderLayer<GolemEstado, GolemModelo> { // la tinta de dentro sujeta las piezas sueltas
+final class GolemTinta extends RenderLayer<GolemEstado, GolemModelo> { // la tinta sujeta las piezas sueltas de quien la lleve
     private static final Identifier TINTA = GolemRutas.textura("tinta");
     private static final float LADO = 4, PUNTA = .28F; // pixeles del cubo, y lo que ocupa cada extremo grueso
     private static final Vector3f ARRIBA = new Vector3f(0, 1, 0);
