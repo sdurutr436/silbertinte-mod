@@ -39,10 +39,21 @@ stateDiagram-v2
 | estado actual y cuenta de ticks | `golem/Maquina` |
 | lo que hace un estado al entrar, durar y salir | `golem/Fase` y las suyas |
 | gestos de la espera: azar, pausas y corte | `golem/Gestos` |
-| tiempos, gestos y ruidos de cada material | `golem/Caracter`; el barro, en `CaracterBarro`; el plata hasta el ancho, en `CaracterBrote`, y el grande y el coloso, en `CaracterArbol` |
-| cómo se ven los gestos y el reposo | `golem/Animacion`; el barro, en `AnimacionGestosBarro`; el plata hasta el ancho, en `AnimacionGestosBrote`, y el grande y el coloso, en `AnimacionGestosArbol`; el paso de planta a gólem y la muerte, en `Brotar` y las suyas |
+| tiempos, gestos y ruidos de cada material | `golem/Caracter`; el barro, en `CaracterBarro`; el plata hasta el ancho, en `CaracterBrote`, y el grande y el coloso, en `CaracterArbol`; el de piedra pequeño, en `CaracterBivalvo` |
+| cómo se ven los gestos y el reposo | `golem/Animacion`; el barro, en `AnimacionGestosBarro`; el plata hasta el ancho, en `AnimacionGestosBrote`, y el grande y el coloso, en `AnimacionGestosArbol`; el paso de planta a gólem y la muerte, en `Brotar` y las suyas; el de piedra pequeño, en `AnimacionGestosBivalvo`, y su despertar, en `AnimacionDespertarBivalvo` |
 | puñetazos y oficios del plata | `AnimacionPunos` y `AnimacionTrabajos`; cuánto tarda en llegar el golpe, en `Caracter.impacto` y `Golpe` |
 | rastro de tinta de los que se arrastran | `Rastro` y `GolemRastro` |
+
+## El bivalvo
+
+El de piedra pequeño son dos losas con bisagra detrás, un guijarro encima y otro en el suelo. Al despertar:
+
+1. El guijarro del suelo rueda bajo la losa de abajo y la levanta por delante.
+2. La tapa se abre del todo; el guijarro de encima cae por detrás y se deshace.
+3. Aprieta la tapa y escupe otro guijarro, que cae en el sitio del primero.
+4. La tapa vuelve a su abertura.
+
+Anda rodando sobre el guijarro de delante. Muerde y trabaja con la tapa. Mientras espera bosteza, se esconde y asoma los ojos o mece el guijarro de encima. En reposo se cierra, con el sello encendido en la tapa.
 
 ## Gestos del barro
 
