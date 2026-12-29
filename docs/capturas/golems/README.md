@@ -315,3 +315,9 @@ Por los dos lados, en reposo, con ropa y mordiendo:
 Mientras espera, escupe el tapón con un chorro de tinta y le vuelve a caer en el agujero:
 
 [![el bivalvo escupe el tapón](118-bivalvo-tapon.webp)](118-bivalvo-tapon.webp)
+
+## Piedra: la familia del bivalvo, por decidir
+
+Los otros cuatro tamaños, sacados del diminuto: losas, cantos por articulación, cara en la rendija, musgo arriba y tapón. Son bocetos, aún no están en el juego.
+
+[![los cinco tamaños](119-piedra-familia-bivalvo.webp)](119-piedra-familia-bivalvo.webp)
