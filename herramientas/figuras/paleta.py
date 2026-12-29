@@ -11,6 +11,8 @@ RAMPAS = {
     "hoja_celeste": "438BB3 5AA6CC 78BDDE 94CFEC AEDFF7 C9EBFB E2F6FE",
     "piedra": "4C5059 5F636B 73787F 878C90 969B9C A8ACAA BBBDB8",
     "piedra_clara": "63666B 777A7D 8D9091 A2A4A1 B0B2AD BFC0B9 CFCFC6",
+    "losa": "3B3935 4E4B46 625F59 75726B 86837B 97938A A7A399 B8B4AA CAC6BD",
+    "guijarro": "5E5B55 73706A 88857D 9A978F ABA89F BBB8AF CBC8C0 DAD7D0",
     "musgo": "465932 566B3B 657B45 748A4F 829857 91A663 A3B577",
     "junta": "22242C 292C35 31343E 393D47 424650",
     "roble": "573D2A 6B4C33 7F5C3D 8D6946 9C7751",
@@ -51,8 +53,8 @@ RAMPAS = {
 RAMPAS = {k: [tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) for h in v.split()] for k, v in RAMPAS.items()}
 RAMPA_DE = {  # materiales que toman la rampa de otro
     **dict.fromkeys(("panza", "costado", "barriga", "labio", "arcilla", "pecho", "panzon", "lomo", "punio", "faldon"), "barro"), **dict.fromkeys(("mascara", "hebilla", "trenza", "anillos"), "plata"),
-    **dict.fromkeys(("hueco_lehm", "hollin", "boca"), "hueco"), "borde": "engobe", "correa": "solapa", "ojal": "engobe", "cuno": "engobe", "fleco": "lana",
-    **dict.fromkeys(("clave", "placa", "pua", "calavera", "mandibula"), "piedra_clara"), "canto": "piedra", **dict.fromkeys(("canto2", "mena"), "pizarra"),
+    **dict.fromkeys(("hueco_lehm", "hollin", "boca", "cara_bivalva"), "hueco"), "borde": "engobe", "correa": "solapa", "ojal": "engobe", "cuno": "engobe", "fleco": "lana",
+    **dict.fromkeys(("clave", "placa", "pua", "calavera", "mandibula"), "piedra_clara"), "canto": "piedra", "losa_musgosa": "losa", **dict.fromkeys(("canto2", "mena"), "pizarra"),
     **dict.fromkeys(("punta", "geoda"), "cuarzo"), "colada": "basalto", "barrena": "acero_azul",
     **dict.fromkeys(("grapa", "chapa", "fleje", "hogar", "reja", "careta", "acero", "filo"), "hierro"),
     **dict.fromkeys(("lampara", "ascua", "nucleo", "garfio"), "laton"), **dict.fromkeys(("marca", "tocon"), "madera"), "cara_roble": "eiche",

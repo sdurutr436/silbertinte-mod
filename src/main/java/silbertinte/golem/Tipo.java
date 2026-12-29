@@ -24,7 +24,12 @@ public enum Tipo {
 
     static boolean arrastra(Tipo t, Tamano g) { return brota(t) && g.ordinal() <= Tamano.ANCHO.ordinal(); } // sin patas
 
-    public float alto(Tamano g) { return this == LEHMLING && g == Tamano.COLOSO ? 4 : g.alto; } // el haniwa saca un bloque a los demas
+    static boolean bivalvo(Tipo t, Tamano g) { return t == STEINRIESE && g == Tamano.PEQUENO; } // dos losas a ras de suelo
+
+    public float alto(Tamano g) {
+        if (this == LEHMLING && g == Tamano.COLOSO) return 4; // el haniwa saca un bloque a los demas
+        return bivalvo(this, g) ? .95F : g.alto;
+    }
 
     public double vida(Tamano g) { return vida * g.vida / habitual.vida; }
 

@@ -37,7 +37,7 @@ final class GolemModelo extends EntityModel<GolemEstado> {
         hilos = GolemModelle.hilos(cuerpo);
         k = tipo.alto(tamano) / tipo.habitual.alto;
         brote = Tipo.arrastra(tipo, tamano);
-        sinCuello = brote || tamano == Tamano.DIMINUTO;
+        sinCuello = brote || Tipo.bivalvo(tipo, tamano) || tamano == Tamano.DIMINUTO;
         ritmo = RITMO[tamano.ordinal()] / RITMO[tipo.habitual.ordinal()];
         animacion = Animacion.de(tipo, tamano);
         piezas = raiz.createPartLookup();
@@ -85,6 +85,10 @@ final class GolemModelo extends EntityModel<GolemEstado> {
         torso.translateAndRotate(pose);
         if (cabeza.hasChild("hoja")) cabeza.translateAndRotate(pose);
         if (piezas.apply("hoja") != null) pieza("hoja").translateAndRotate(pose);
+        if (pieza("tapa").hasChild("sello")) { // va encima de la losa
+            cabeza.translateAndRotate(pose);
+            pieza("tapa").translateAndRotate(pose);
+        }
         sello.translateAndRotate(pose);
     }
 

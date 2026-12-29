@@ -1,13 +1,13 @@
 import math
 from figuras.ruido import azar
 from golems.acabado import acabar
+from golems.bivalvo import bivalvo
 from golems.esqueleto import esqueleto
 from golems.partes import R, canto, cj, placa, pua, sub
 from golems.rostro import rostro
 
 MEDIDAS = {
     "diminuto": dict(lp=3, th=7, tw=9, td=9, lx=2.75, lg=3, hw=6, hh=5, hd=4, hz=-4, sx=5.25, bg=3, bl=2, bm=2),
-    "pequeno": dict(lp=10, th=10, tw=9, td=6, lx=2.75, lg=4, hw=6, hh=6, hd=6, hz=-1.5, sx=6.25, bg=3, bl=5, bm=5),
     "ancho": dict(lp=8, th=14, tw=17, td=9, lx=5.25, lg=6, hw=8, hh=7, hd=7, hz=-3, sx=12, bg=5, bl=6, bm=7),
     "grande": dict(lp=7, th=14, tw=20, td=17, lx=6, lg=7, hw=10, hh=8, hd=8, hz=-9, sx=13, bg=7, bl=9, bm=9),
     "coloso": dict(lp=13, th=20, tw=27, td=16, lx=7.5, lg=10, hw=11, hh=9, hd=9, hz=-8.5, sx=18.5, bg=9, bl=11, bm=12)}
@@ -53,33 +53,6 @@ def erizo(E):
     rostro(E, "calavera", hw, hh, False)
     for s in E.a: canto(E.m[s], s * M.sx, yt + 2, -.5, 4, 5, 5, mat="canto2")
     return (0, y - hh + 1, hz + 1, .8), (0, yt, d / 2 + 1, .7), (0, y + .5, hz + 1, .7)
-
-
-def estalactita(E):
-    t, b, M, yt, yb = E.t, E.b, E.M, E.yt, E.yb
-    w, d, f, hw, hh, hd, hz, g = M.tw, M.td, -M.td / 2, M.hw, M.hh, M.hd, M.hz, M.bg
-    cj(t, 0, yb - 5, 0, w - 4, 5, d - 2, "canto2")
-    canto(t, 0, yt, 0, w + 1, 7, d + 1)
-    for s in (-1, 1): canto(t, s * 2.4, yt + .5, f - .3, 5, 5, 2)
-    canto(t, 0, yb - 2, 0, w - 2, 3, d, mat="canto")
-    placa(E, 0, yt + 6.5, f - 1.2, "clave")
-    cj(b, 0, yt - 2, 0, 3, 3, 3, "canto2")
-    y = yt - 1.5
-    cj(b, 0, y - hh, hz, hw, hh, hd, "calavera")
-    cj(b, 0, y - 1, hz - .8, hw - 2, 2, hd - 1, "canto2")
-    rostro(E, "calavera", hw, hh)
-    k = b.hija("casco", (0, y - hh, hz))
-    for i, (x, z, l) in enumerate(((0, -1, 7), (0, 1.5, 9), (-2, 1, 6), (2, 1, 6))): prisma(k, x, y - hh + 1, hz + z, 2, l, (-.35 - .12 * (i == 1), 0, x * .12))
-    for s in E.a:
-        x = s * M.sx
-        cj(E.a[s], x, yt + 1, 0, g - 1, M.bl, g - 1, "canto2")
-        canto(E.a[s], x + s * .5, yt - 1.5, 0, 6, 5, 6)
-        for r in ((-.2, 0, s * .5), (-.7, 0, s * 1.2), (.7, 0, s * 1.1)): pua(E.a[s], x + s * .5, yt + 1, 0, 2, 5.5, r)
-        canto(E.m[s], x, E.ym - .5, 0, 4, 4, 4, mat="canto2")
-    x, m = -M.sx, E.m[-1]
-    for g2, y0, l in ((5, 2, 3), (4, 4.5, 3), (3, 7, 3), (2, 9.5, 2), (1, 11, 2)): cj(m, x, E.ym + y0, 0, g2, l, g2, "pua", (0, y0 * .13, 0))
-    for i in range(3): cj(E.m[1], M.sx + (i - 1) * 1.5, E.ym + 3, -.3, 1, 4 - (i == 1) + i % 2 * 2, 2, "pua")
-    return (0, y - hh + .4, hz, .9), (0, yt + 1.5, d / 2 + .8, .95), (0, y + .8, hz * .5, .85)
 
 
 def demoledor(E):
@@ -191,15 +164,16 @@ def rey_geoda(E):
     return (0, y - hh - .3, hz, 1.65), (0, yt + 6, d / 2 + 3, 1.9), (0, y + .5, hz * .6, 1.9)
 
 
-FIGURAS = (erizo, estalactita, demoledor, acorazado, rey_geoda)  # en el orden de TAMANOS
+FIGURAS = {"diminuto": erizo, "ancho": demoledor, "grande": acorazado, "coloso": rey_geoda}
 
 
 def piedra(tam):
+    if tam == "pequeno": return bivalvo()
     E = esqueleto("steinriese", tam, .1, **MEDIDAS[tam])
     c, n = E.c, E.n
     zarpas(E, 2 if n == 0 else 3)
-    ropa = FIGURAS[n](E)
+    ropa = FIGURAS[tam](E)
     c.marcas += [("mandibula", "frente", lambda i, j: 0 if j == 0 or j == 1 and i % 2 else 6 if j == 1 else None),
                  ("geoda", "frente", lambda i, j: "luz" if (i * 3 + j * 5) % 4 == 0 else "tenue")]
     c.marcas += [("punta", q, lambda i, j: "tenue") for q in ("frente", "dorso", "lado", "lado2", "arriba")]
-    return acabar(E, *ropa, torso=.3 if n in (1, 2, 4) else .1, brazo=-.35 if n != 3 else -.1, cabeza=.4)
+    return acabar(E, *ropa, torso=.3 if n in (2, 4) else .1, brazo=-.35 if n != 3 else -.1, cabeza=.4)
