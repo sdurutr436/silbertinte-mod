@@ -338,3 +338,11 @@ También a partir del bivalvo, dos por tamaño, con mecanismos vistos en figuras
 | 6 | Carnero | Grande | [Antico Thorg](https://gormiti.fandom.com/it/wiki/Antico_Thorg) | frente de losa, cuernos de cantos y dos filas de lajas por el lomo | se tumba con la frente en el suelo |
 | 7 | Tenazas | Coloso | [Fossil](https://gormiti.fandom.com/it/wiki/Fossil), [Lord Titano](https://gormiti.fandom.com/it/wiki/Lord_Titano) | cada puño es un bivalvo que se cierra | se sienta y cierra los puños |
 | 8 | Geoda | Coloso | [Popolo del Cristallo](https://gormiti.fandom.com/it/wiki/Popolo_del_Cristallo) | al abrirse asoman puntas de piedra clara | se cierra y queda un peñasco |
+
+### Con manos
+
+Todos ayudan al jugador, así que todos llevan al menos una mano: palma de losa, tres dedos y pulgar de guijarro, la misma pieza a distinto tamaño. Al recogerse cierran el puño. El diminuto y la geoda las sacan por la rendija y las guardan dentro; el carnero anda sobre ellas; tenazas lleva una mano y una pinza. Bocetos, aún no están en el juego.
+
+[![la familia, con manos](121-piedra-manos-familia.webp)](121-piedra-manos-familia.webp)
+
+[![las otras ocho, con manos](122-piedra-manos-otras-ideas.webp)](122-piedra-manos-otras-ideas.webp)
