@@ -240,3 +240,36 @@ Vistas de fuera del juego: de frente, por detrás, con ropa y apagados.
 El golpe hiere antes de que baje el brazo.
 
 [![golpe](105-piedra-golpe.webp)](105-piedra-golpe.webp)
+
+### Veinte propuestas
+
+Cuatro por tamaño, sin elegir todavía. Bocetos de fuera del juego.
+
+[![propuestas](106-piedra-propuestas.webp)](106-piedra-propuestas.webp)
+
+Por detrás.
+
+[![por detrás](107-piedra-propuestas-dorso.webp)](107-piedra-propuestas-dorso.webp)
+
+| | Propuesta | Tamaño | Punto de partida | Apagado |
+|---|---|---|---|---|
+| 1 | Mojón | Diminuto | [hitos de piedras](https://en.wikipedia.org/wiki/Cairn) | las piedras se desmoronan en un montón |
+| 2 | Canto partido | Diminuto | [geodas](https://en.wikipedia.org/wiki/Geode), Roggenrola | gira y queda como un canto rodado cerrado |
+| 3 | Cabezón | Diminuto | [cabezas olmecas](https://en.wikipedia.org/wiki/Olmec_colossal_heads) | esconde los pies y cierra los ojos |
+| 4 | Terrón | Diminuto | Nacli; tierra con piedras y raíces | se hunde y parece un bloque de hierba |
+| 5 | Abuelo | Pequeño | [dol hareubang de Jeju](https://en.wikipedia.org/wiki/Dol_hareubang) | estatua con las manos en la barriga |
+| 6 | Estela | Pequeño | [estatuas menhir](https://en.wikipedia.org/wiki/Statue_menhir) | mete brazos y piernas y queda la losa clavada |
+| 7 | Chimenea de hadas | Pequeño | [chimeneas de hadas](https://en.wikipedia.org/wiki/Hoodoo_(geology)) | el sombrero baja y tapa la columna |
+| 8 | Rosa del desierto | Pequeño | [rosas del desierto](https://en.wikipedia.org/wiki/Desert_rose_(crystal)) | los pétalos se cierran en una bola |
+| 9 | Dolmen | Ancho | [dólmenes](https://en.wikipedia.org/wiki/Dolmen), Stonjourner | la cabeza sube y queda un dolmen |
+| 10 | Pizarral | Ancho | [Irpido Roccioso](https://gormiti.fandom.com/it/wiki/Irpido_Roccioso) | el abanico se pliega encima y queda un montón de lajas |
+| 11 | Muro vivo | Ancho | [Kubidal](https://gormiti.fandom.com/it/wiki/Kubidal), [Mutevole Sandis](https://gormiti.fandom.com/it/wiki/Mutevole_Sandis) | los sillares se juntan en un cubo sin luz |
+| 12 | Meteorito | Ancho | [Meteorix](https://gormiti.fandom.com/it/wiki/Meteorix), Minior | cae y queda medio enterrado |
+| 13 | Moái | Grande | [moáis](https://en.wikipedia.org/wiki/Moai) | baja hasta quedar solo la cabeza |
+| 14 | Columnas de basalto | Grande | [basalto en columnas](https://en.wikipedia.org/wiki/Columnar_jointing) | las columnas bajan a distintas alturas |
+| 15 | Atlante | Grande | [atlantes de Tula](https://en.wikipedia.org/wiki/Atlantean_figures) | firme, como una columna |
+| 16 | Lajas | Grande | [piedras en equilibrio](https://en.wikipedia.org/wiki/Balancing_rock) | se derrumba piedra a piedra, y al despertar se vuelve a apilar |
+| 17 | Crómlech | Coloso | [Stonehenge](https://en.wikipedia.org/wiki/Stonehenge) | se sienta y queda el círculo de piedras |
+| 18 | Geoda | Coloso | [Irpido Roccioso](https://gormiti.fandom.com/it/wiki/Irpido_Roccioso) y [geodas](https://en.wikipedia.org/wiki/Geode), Gigalith | se encoge hacia el lado de los cristales y queda un peñasco |
+| 19 | Trol del monte | Coloso | trols petrificados del folclore escandinavo | se acurruca y parece una loma con árboles |
+| 20 | Fortaleza | Coloso | [Fortezza di Roccia](https://gormiti.fandom.com/it/wiki/Fortezza_di_Roccia) | baja la reja y queda una torre en ruinas |
