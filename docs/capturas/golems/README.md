@@ -326,6 +326,21 @@ De pie, con ropa, golpeando, mientras espera y en reposo:
 
 [![el muro, estados y ropa](124-muro-estados.webp)](124-muro-estados.webp)
 
+Las dos láminas de arriba son de cuando tenía dedos; ahora acaba en muñones. Hay cuatro modelos, con las mismas piedras repartidas de otra manera entre los brazos. Apagados son el mismo muro, y al colocarlo sale uno al azar:
+
+[![los cuatro repartos](125-muro-brazos.webp)](125-muro-brazos.webp)
+
+| Modelo | Brazo derecho | Brazo izquierdo |
+|---|---|---|
+| parejo | losa y puño | losa y puño |
+| garrote | dos losas, la segunda colgando | solo cantos |
+| cadena | una losa, sin puño | una losa y dos puños en fila, casi hasta el suelo |
+| mazo | losa y los dos puños juntos | un canto y una losa colgando |
+
+Y dos formas de montarse, a estallido o por erosión. Cada gólem tiene la suya:
+
+[![a estallido y por erosión](126-muro-montajes.webp)](126-muro-montajes.webp)
+
 ## Piedra: la familia del bivalvo, por decidir
 
 El pequeño ya es el muro de arriba; ancho, grande y coloso siguen por decidir. Los otros cuatro tamaños, sacados del diminuto: losas, cantos por articulación, cara en la rendija, musgo arriba y tapón. Son bocetos, aún no están en el juego.

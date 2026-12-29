@@ -57,16 +57,21 @@ Anda rodando sobre el guijarro de delante. Muerde y trabaja con la tapa. Mientra
 
 ## El muro
 
-El de piedra pequeño es un muro de dos bloques con el bivalvo encima. Al despertar tiembla, asoma los ojos y se desmonta de arriba abajo: las dos losas del tronco se ponen de pie, salen las piernas con sus rodillas, luego los brazos, y ruedan los codos y las manos. Al final abre la tapa. Para recogerse hace lo mismo al revés.
+El de piedra pequeño es un muro de dos bloques con el bivalvo encima. Al despertar tiembla, asoma los ojos, se monta de una de estas dos formas y abre la tapa. Cada gólem tiene siempre la misma (`Montaje`); los turnos de cada pieza están en `OrdenMuro`. Para recogerse hace lo mismo al revés.
+
+- **Por erosión:** se deshace de arriba abajo entre arenilla. Las losas se gastan al rozar y se rehacen en su sitio: tronco, piernas y brazos; los cantos van rodando.
+- **A estallido:** el muro revienta, las piedras salen volando y caen encajadas, de abajo arriba. No daña nada alrededor.
+
+Los brazos acaban en muñones y tienen cuatro repartos (`Variante`): parejo, garrote, cadena y mazo. Apagados son el mismo muro. Se sortea al colocarlo, y la figura lo conserva al recogerlo.
 
 | Gesto | Qué hace |
 |---|---|
 | escupir el tapón | como el bivalvo |
-| mirarse la mano | la sube y abre y cierra los dedos |
+| mirarse el puño | lo sube y le da vueltas |
 | encajarse una losa | se le sale una del tronco y la mete de un manotazo |
 | hacerse el muro | se apila entero, mira a los lados por la rendija y se vuelve a levantar |
 
-Pega con un puño cada vez, girando el cuerpo; en los oficios abre o cierra las manos. En reposo es el muro, con el sello encendido en la tapa.
+Pega con un puño cada vez, girando el cuerpo; en los oficios mueve los dos brazos. En reposo es el muro, con el sello encendido en la tapa.
 
 ## Gestos del barro
 
