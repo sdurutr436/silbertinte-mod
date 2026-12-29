@@ -273,3 +273,13 @@ Por detrás.
 | 18 | Geoda | Coloso | [Irpido Roccioso](https://gormiti.fandom.com/it/wiki/Irpido_Roccioso) y [geodas](https://en.wikipedia.org/wiki/Geode), Gigalith | se encoge hacia el lado de los cristales y queda un peñasco |
 | 19 | Trol del monte | Coloso | trols petrificados del folclore escandinavo | se acurruca y parece una loma con árboles |
 | 20 | Fortaleza | Coloso | [Fortezza di Roccia](https://gormiti.fandom.com/it/wiki/Fortezza_di_Roccia) | baja la reja y queda una torre en ruinas |
+
+### Otras veinte, al azar
+
+Sin tamaño fijo y sin elegir todavía.
+
+[![al azar](108-piedra-al-azar.webp)](108-piedra-al-azar.webp)
+
+Por detrás.
+
+[![por detrás](109-piedra-al-azar-dorso.webp)](109-piedra-al-azar-dorso.webp)
