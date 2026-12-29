@@ -2240,7 +2240,7 @@ final class GolemModelle {
         PartDefinition torso = raiz.addOrReplaceChild("torso", CubeListBuilder.create()
             .texOffs(50, 0).addBox(-7F, -4F, -12F, 14F, 4F, 11F)
             .texOffs(0, 0).addBox(-6F, -4F, -13F, 12F, 4F, 13F, new CubeDeformation(0.03F))
-            .texOffs(108, 31).addBox(-7.1F, -2.8F, -13.4F, 5F, 2F, 2F)
+            .texOffs(102, 31).addBox(-7.1F, -2.8F, -13.4F, 5F, 2F, 2F)
             .texOffs(0, 31).addBox(3.4F, -2.6F, -6.5F, 4F, 2F, 6F)
             .texOffs(38, 31).addBox(-7.6F, -3.4F, -5.6F, 4F, 2F, 5F)
             .texOffs(46, 39).addBox(-0.8F, -1.5F, -13.3F, 6F, 1F, 2F)
@@ -2253,20 +2253,21 @@ final class GolemModelle {
             .texOffs(0, 17).addBox(-5F, -3F, -11F, 10F, 3F, 11F, new CubeDeformation(0.03F))
             .texOffs(14, 39).addBox(2.4F, -2.5F, -11.3F, 4F, 2F, 2F)
             .texOffs(20, 31).addBox(-6.5F, -2.3F, -7.5F, 3F, 2F, 6F)
-            .texOffs(92, 31).addBox(0.5F, -3.5F, -3F, 5F, 1F, 3F, new CubeDeformation(0.06F))
             .texOffs(0, 39).addBox(-5.1F, -2.4F, -1.5F, 5F, 2F, 2F)
+            .texOffs(62, 39).addBox(1F, -4F, -1F, 5F, 1F, 1F)
+            .texOffs(56, 31).addBox(5F, -4F, -5F, 1F, 1F, 4F)
             , PartPose.offsetAndRotation(0F, 0F, 5.5F, -0.2F, 0F, 0F));
         tapa.addOrReplaceChild("casco", CubeListBuilder.create()
             .texOffs(26, 39).addBox(-1.5F, -1F, -1F, 3F, 2F, 2F)
-            .texOffs(76, 31).addBox(-1F, -1.5F, -1F, 2F, 3F, 2F, new CubeDeformation(0.03F))
-            .texOffs(56, 31).addBox(-1F, -1F, -1.5F, 2F, 2F, 3F, new CubeDeformation(0.06F))
-            , PartPose.offset(3.8F, -4.5F, -1.9F));
+            .texOffs(86, 31).addBox(-1F, -1.5F, -1F, 2F, 3F, 2F, new CubeDeformation(0.03F))
+            .texOffs(66, 31).addBox(-1F, -1F, -1.5F, 2F, 2F, 3F, new CubeDeformation(0.06F))
+            , PartPose.offset(3.5F, -3.5F, -2.5F));
         tapa.addOrReplaceChild("sello", CubeListBuilder.create()
             , PartPose.offsetAndRotation(0F, -3.1F, -5.5F, -1.571F, 0F, 0F));
         raiz.addOrReplaceChild("rodante", CubeListBuilder.create()
             .texOffs(36, 39).addBox(-1.5F, -1F, -1F, 3F, 2F, 2F)
-            .texOffs(84, 31).addBox(-1F, -1.5F, -1F, 2F, 3F, 2F, new CubeDeformation(0.03F))
-            .texOffs(66, 31).addBox(-1F, -1F, -1.5F, 2F, 2F, 3F, new CubeDeformation(0.06F))
+            .texOffs(94, 31).addBox(-1F, -1.5F, -1F, 2F, 3F, 2F, new CubeDeformation(0.03F))
+            .texOffs(76, 31).addBox(-1F, -1F, -1.5F, 2F, 2F, 3F, new CubeDeformation(0.06F))
             , PartPose.offset(0F, 22.5F, -5.4F));
         return LayerDefinition.create(malla, 128, 128);
     }

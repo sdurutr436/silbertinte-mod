@@ -6,14 +6,14 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
 final class AnimacionGestosBivalvo { // lo que hace el bivalvo mientras espera
-    private static final float ENTRADA = .2F, AL_CENTRO = 2.4F, VAIVEN = 2.4F;
+    private static final float ENTRADA = .2F, ALTURA = 20, TEMBLOR = .05F, MIRA_ARRIBA = .12F; // altura, en pixeles
 
     static void mover(GolemModelo m, GestoBivalvo g, float x) { // x: de 0 a 1
         float peso = Mth.smoothstep(Math.min(1, Math.min(x, 1 - x) / ENTRADA));
         switch (g) {
             case BOSTEZAR -> bostezar(m, x);
             case ESCONDERSE -> esconderse(m, x, peso);
-            case MECER_EL_GUIJARRO -> mecer(m, x, peso);
+            case ESCUPIR_EL_TAPON -> escupir(m, x);
         }
     }
 
@@ -30,12 +30,17 @@ final class AnimacionGestosBivalvo { // lo que hace el bivalvo mientras espera
         m.cabeza.yRot += .3F * Mth.sin(Mth.TWO_PI * tramo(x, .38F, .74F)) * asoma;
     }
 
-    private static void mecer(GolemModelo m, float x, float peso) { // lo lleva de un canto al otro sin que se caiga
-        ModelPart guijarro = m.pieza("casco");
-        float onda = Mth.sin(x * Mth.TWO_PI * 3), corre = (VAIVEN * onda - AL_CENTRO) * peso;
-        m.torso.zRot += .13F * Mth.cos(x * Mth.TWO_PI * 3 - .6F) * peso;
-        guijarro.x += corre;
-        guijarro.zRot += corre / AnimacionBivalvo.RADIO;
+    private static void escupir(GolemModelo m, float x) { // se hincha, sale el tapon con la tinta y vuelve a su agujero
+        float aprieta = Mth.smoothstep(tramo(x, 0, GestoBivalvo.SALE)) * (1 - tramo(x, GestoBivalvo.SALE, GestoBivalvo.SALE + .06F));
+        float encaja = Mth.sin(Mth.PI * tramo(x, GestoBivalvo.VUELVE, 1)), vuelo = tramo(x, GestoBivalvo.SALE, GestoBivalvo.VUELVE);
+        AnimacionBivalvo.cerrar(m, .8F * aprieta + .45F * encaja);
+        m.pieza("tapa").zRot += TEMBLOR * Mth.sin(x * Mth.TWO_PI * 16) * aprieta;
+        m.cabeza.xRot -= MIRA_ARRIBA * Mth.sin(Mth.PI * vuelo);
+        ModelPart tapon = m.pieza("casco");
+        float alto = ALTURA * 4 * vuelo * (1 - vuelo), inclinada = m.torso.xRot + m.cabeza.xRot + m.pieza("tapa").xRot;
+        tapon.y -= alto * Mth.cos(inclinada); // a plomo, aunque la tapa este inclinada
+        tapon.z += alto * Mth.sin(inclinada);
+        tapon.xRot -= Mth.TWO_PI * vuelo;
     }
 
     private AnimacionGestosBivalvo() {}

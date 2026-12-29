@@ -8,7 +8,7 @@ import net.minecraft.util.Mth;
 final class AnimacionDespertarBivalvo { // se le cae el guijarro de arriba, escupe otro, se lo coloca y recoge la cara
     private static final float ABRE = .36F, CAE = .42F, SUELO = .54F, ESCUPE = .64F, COLOCA = .84F; // a la par que CaracterBivalvo
     private static final float ATRAS = 7, ABAJO = 13, SALTO = 14, ASOMO = 1.6F; // en pixeles
-    private static final float BOCA_X = -3.8F, BOCA_Y = 4, BOCA_Z = -10.6F; // desde el sitio del guijarro
+    private static final float BOCA_X = -3.5F, BOCA_Y = 3, BOCA_Z = -10; // desde el sitio del guijarro
 
     static void mover(GolemModelo m, float x) { // x: de 0 a 1
         AnimacionBivalvo.abrir(m, .45F * bulto(x, ABRE, .58F) + .55F * bulto(x, ESCUPE - .01F, .78F) - .1F * bulto(x, COLOCA, .95F));

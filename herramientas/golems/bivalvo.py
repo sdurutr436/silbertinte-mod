@@ -7,6 +7,7 @@ from golems.partes import cj
 SUELO, JUNTA, CIMA = 24, 20, 17
 DETRAS, TAPA_DETRAS = 6.5, 5.5
 SELLO_Z = 0
+AGUJERO = (3.5, 3)  # x, z; lo tapa el guijarro de arriba
 ABAJO, CARA, ARRIBA = -.25, -.13, -.2  # lo que gira cada parte al abrirse
 RODANTE = (0, SUELO - 1.5, -5.4)  # donde se centra
 RINCON = (-4.6, 0, -2.9)  # de ahi a su sitio de recogido, junto a la losa
@@ -29,13 +30,16 @@ def bivalvo():
     b = t.hija("cabeza", (0, JUNTA, 0), (CARA, 0, 0))
     cj(b, 0, JUNTA - 2.6, -.2, 10, 4, 9, "cara_bivalva")
     p = b.hija("tapa", (0, JUNTA, TAPA_DETRAS), (ARRIBA, 0, 0))
-    losa(p, CIMA, 12, 3, 11, 0, "losa_musgosa", ((4.4, .5, -4.8, 4, 2, 2), (-5, .7, 1, 3, 2, 6), (3, -.5, 4, 5, 1, 3), (-2.6, .6, 5, 5, 2, 2)))
-    q = p.hija("casco", (3.8, CIMA - 1.5, 3.6))  # el guijarro de arriba; con sombrero, no se ve
+    losa(p, CIMA, 12, 3, 11, 0, "losa_musgosa", ((4.4, .5, -4.8, 4, 2, 2), (-5, .7, 1, 3, 2, 6), (-2.6, .6, 5, 5, 2, 2)))
+    x, z = AGUJERO
+    cj(p, x, CIMA - 1, z + 2, 5, 1, 1, "losa_musgosa")  # reborde, por fuera del sello
+    cj(p, x + 2, CIMA - 1, z - .5, 1, 1, 4, "losa_musgosa")
+    q = p.hija("casco", (x, CIMA - .5, z))  # el tapon, medio metido; con sombrero, no se ve
     guijarro(q, *q.pivote)
     p.hija("sello", (0, CIMA - .1, SELLO_Z), (-math.pi / 2, 0, 0))
     r = c.pieza("rodante", RODANTE)
     guijarro(r, *RODANTE)
-    c.acentos.append(circulo)
+    c.acentos += [circulo, agujero]
     c.marcas.append(("cara_bivalva", "frente", ojos))
     c.sello = (4, 5, 0)
     c.inerte = {"torso": (0, 0, 0, -ABAJO, 0, 0), "cabeza": (0, 0, 0, -CARA, 0, 0), "tapa": (0, 0, 0, -ARRIBA, 0, 0), "rodante": (*RINCON, 0, 0, 0)}
@@ -50,6 +54,13 @@ def circulo(k, f, P, tono, piel):  # el sello, tallado y limpio de musgo
     piel[limpio] = "losa"
     tono[limpio] = 5
     tono[(r >= 2.9) & (r < 4)] -= 2.4
+
+
+def agujero(k, f, P, tono, piel):  # por donde sale la tinta
+    if k.mat != "losa_musgosa" or f.nombre != "arriba": return
+    dentro = (abs(P[..., 0] - AGUJERO[0]) < 1.5) & (abs(P[..., 2] - AGUJERO[1]) < 1.5)
+    piel[dentro] = "hueco"
+    tono[dentro] = 0
 
 
 def ojos(i, j):  # dos rayas caidas hacia dentro
