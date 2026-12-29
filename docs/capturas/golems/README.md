@@ -326,7 +326,7 @@ De pie, con ropa, golpeando, mientras espera y en reposo:
 
 [![el muro, estados y ropa](124-muro-estados.webp)](124-muro-estados.webp)
 
-Las dos láminas de arriba son de cuando tenía dedos; ahora acaba en muñones. Hay cuatro modelos, con las mismas piedras repartidas de otra manera entre los brazos. Apagados son el mismo muro, y al colocarlo sale uno al azar:
+Las dos láminas de arriba son de una versión anterior, con dedos y otra colocación. Ahora acaba en muñones, lleva las piernas en V y la tinta, negra, une las piedras. Hay cuatro modelos, con las mismas piedras repartidas de otra manera entre los brazos. Apagados son el mismo muro, y al colocarlo sale uno al azar:
 
 [![los cuatro repartos](125-muro-brazos.webp)](125-muro-brazos.webp)
 
@@ -337,9 +337,13 @@ Las dos láminas de arriba son de cuando tenía dedos; ahora acaba en muñones. 
 | cadena | una losa, sin puño | una losa y dos puños en fila, casi hasta el suelo |
 | mazo | losa y los dos puños juntos | un canto y una losa colgando |
 
-Y dos formas de montarse, a estallido o por erosión. Cada gólem tiene la suya:
+Al despertar se monta a estallido o por erosión. Cada gólem tiene la suya:
 
 [![a estallido y por erosión](126-muro-montajes.webp)](126-muro-montajes.webp)
+
+Para salir del reposo no se deshace: se abre, como el bivalvo.
+
+[![del reposo a estar de pie](127-muro-abrirse.webp)](127-muro-abrirse.webp)
 
 ## Piedra: la familia del bivalvo, por decidir
 

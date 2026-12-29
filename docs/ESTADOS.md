@@ -59,8 +59,12 @@ Anda rodando sobre el guijarro de delante. Muerde y trabaja con la tapa. Mientra
 
 El de piedra pequeño es un muro de dos bloques con el bivalvo encima. Al despertar tiembla, asoma los ojos, se monta de una de estas dos formas y abre la tapa. Cada gólem tiene siempre la misma (`Montaje`); los turnos de cada pieza están en `OrdenMuro`. Para recogerse hace lo mismo al revés.
 
-- **Por erosión:** se deshace de arriba abajo entre arenilla. Las losas se gastan al rozar y se rehacen en su sitio: tronco, piernas y brazos; los cantos van rodando.
+- **Por erosión:** se deshace poco a poco entre arenilla. Las losas se gastan al rozar y se rehacen en su sitio, primero las piernas y luego los brazos; los cantos van rodando.
 - **A estallido:** el muro revienta, las piedras salen volando y caen encajadas, de abajo arriba. No daña nada alrededor.
+
+Eso es solo al despertar y al apagarse. Para entrar y salir del reposo **se cierra y se abre**, como el bivalvo: las piernas, en V, se juntan y son las dos hiladas de abajo; los brazos giran por delante como puertas y son las dos de en medio.
+
+La tinta, negra, une las piedras (`Hilo`, el mismo que en el barro) y se estira cuando se separan. Sin sello no hay tinta, y las piedras quedan sueltas.
 
 Los brazos acaban en muñones y tienen cuatro repartos (`Variante`): parejo, garrote, cadena y mazo. Apagados son el mismo muro. Se sortea al colocarlo, y la figura lo conserva al recogerlo.
 
@@ -69,7 +73,7 @@ Los brazos acaban en muñones y tienen cuatro repartos (`Variante`): parejo, gar
 | escupir el tapón | como el bivalvo |
 | mirarse el puño | lo sube y le da vueltas |
 | encajarse una losa | se le sale una del tronco y la mete de un manotazo |
-| hacerse el muro | se apila entero, mira a los lados por la rendija y se vuelve a levantar |
+| hacerse el muro | se cierra entero, mira a los lados por la rendija y se vuelve a levantar |
 
 Pega con un puño cada vez, girando el cuerpo; en los oficios mueve los dos brazos. En reposo es el muro, con el sello encendido en la tapa.
 
