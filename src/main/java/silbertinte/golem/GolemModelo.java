@@ -37,7 +37,7 @@ final class GolemModelo extends EntityModel<GolemEstado> {
         hilos = GolemModelle.hilos(cuerpo);
         k = tipo.alto(tamano) / tipo.habitual.alto;
         brote = Tipo.arrastra(tipo, tamano);
-        sinCuello = brote || Tipo.bivalvo(tipo, tamano) || tamano == Tamano.DIMINUTO;
+        sinCuello = brote || tamano == Tamano.DIMINUTO;
         ritmo = RITMO[tamano.ordinal()] / RITMO[tipo.habitual.ordinal()];
         animacion = Animacion.de(tipo, tamano);
         piezas = raiz.createPartLookup();

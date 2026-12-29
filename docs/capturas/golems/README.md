@@ -302,7 +302,7 @@ Por detrás.
 [![por detrás, 21 a 30](114-piedra-roca-21-30-dorso.webp)](114-piedra-roca-21-30-dorso.webp)
 [![por detrás, 31 a 40](115-piedra-roca-31-40-dorso.webp)](115-piedra-roca-31-40-dorso.webp)
 
-## Piedra pequeño: el bivalvo
+## Piedra diminuto: el bivalvo
 
 Dos losas con bisagra, musgo solo en la de arriba, que andan sobre un guijarro. Cómo despierta:
 

@@ -13,7 +13,7 @@ Se guardan por si hacen falta. No entran en el jar ni se compilan: Gradle solo m
 | `golems/7-anchos-por-elegir` | trípode li (`li.py`, texturas `_a`) y lo que compartía con las otras dos muestras | la crátera, y el barril y el cuerpo del grande como sorpresas |
 | `golems/8-ancho-en-llamas` | barro ancho con el cuerpo de los Gormiti y llamas en la espalda | la crátera, y el barril y el cuerpo del grande como sorpresas |
 | `golems/9-ciervo-de-plata` | plata de los cinco tamaños con cuerna, máscara y capa de hojas | la semilla, el brote, el tocón, el brinzal y el árbol joven |
-| `golems/10-estalactita` | piedra pequeño con brazo de estalactita y cristales | el bivalvo |
+| `golems/10-erizo` | piedra diminuto con cristales en la espalda | el bivalvo |
 | `alambique-de-un-bloque` | el primer alambique, vacío y lleno | el de dos bloques y las piezas de cobre |
 | `cristales-planos` | los siete cristales en aspa | los cristales en 3D |
 | `torres-antiguas` | las tres torres del principio (`.nbt`) | las dieciséis torres |

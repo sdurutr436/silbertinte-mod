@@ -1,4 +1,4 @@
-"""Piedra pequeno: dos losas con bisagra detras y la cara dentro. Se dibuja cerrado y los giros lo abren; anda sobre un guijarro."""
+"""Piedra diminuto: dos losas con bisagra detras y la cara dentro. Se dibuja cerrado y los giros lo abren; anda sobre un guijarro."""
 import math
 import numpy as np
 from figuras.cuerpo import Cuerpo

@@ -17,7 +17,7 @@ public final class PruebaBivalvo {
 
     private static Golem bivalvo(GameTestHelper h) {
         Golem g = h.spawn(Golems.entidad(Tipo.STEINRIESE), SITIO);
-        g.setTamano(Tamano.PEQUENO);
+        g.setTamano(Tamano.DIMINUTO);
         return g;
     }
 
