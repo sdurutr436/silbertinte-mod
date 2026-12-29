@@ -291,3 +291,13 @@ Las mismas veinte fuera del gris, cada una con los colores de una piedra.
 Por detrás.
 
 [![por detrás](111-piedra-en-color-dorso.webp)](111-piedra-en-color-dorso.webp)
+
+Las mismas veinte en roca de cantera, arena y monte, con grano, vetas, grietas, lajas y cantos rotos.
+
+[![en roca, 21 a 30](112-piedra-roca-21-30.webp)](112-piedra-roca-21-30.webp)
+[![en roca, 31 a 40](113-piedra-roca-31-40.webp)](113-piedra-roca-31-40.webp)
+
+Por detrás.
+
+[![por detrás, 21 a 30](114-piedra-roca-21-30-dorso.webp)](114-piedra-roca-21-30-dorso.webp)
+[![por detrás, 31 a 40](115-piedra-roca-31-40-dorso.webp)](115-piedra-roca-31-40-dorso.webp)
