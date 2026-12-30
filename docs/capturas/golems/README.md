@@ -337,9 +337,9 @@ Las dos láminas de arriba son de una versión anterior, con dedos y otra coloca
 | zurdo | 2 | 4 |
 | manco | 5 | 1 |
 
-Al despertar se monta a estallido o por erosión. Cada gólem tiene la suya:
+Al despertar se erosiona: las piedras se gastan al deslizarse unas sobre otras y se rehacen en su sitio.
 
-[![a estallido y por erosión](126-muro-montajes.webp)](126-muro-montajes.webp)
+[![se erosiona y se desliza](126-muro-erosion.webp)](126-muro-erosion.webp)
 
 Para salir del reposo no se deshace: se abre, como el bivalvo.
 

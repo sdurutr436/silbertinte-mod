@@ -57,12 +57,11 @@ Anda rodando sobre el guijarro de delante. Muerde y trabaja con la tapa. Mientra
 
 ## El muro
 
-El de piedra pequeño es un muro de dos bloques con el bivalvo encima. Al despertar tiembla, asoma los ojos, se monta de una de estas dos formas y abre la tapa. Cada gólem tiene siempre la misma (`Montaje`); los turnos de cada pieza están en `OrdenMuro`. Para recogerse hace lo mismo al revés.
+El de piedra pequeño es un muro de dos bloques con el bivalvo encima. Al despertar tiembla, asoma los ojos y **se erosiona**: entre arenilla, las piedras se gastan al deslizarse unas sobre otras y se rehacen en su sitio, primero las piernas, luego los hombros y tras ellos los guijarros. Al final abre la tapa. Al apagarse hace lo mismo al revés.
 
-- **Por erosión:** se deshace poco a poco entre arenilla. Las losas se gastan al rozar y se rehacen en su sitio, primero las piernas y luego los hombros; los cantos van rodando.
-- **A estallido:** el muro revienta, las piedras salen volando y caen encajadas, de abajo arriba. No daña nada alrededor.
+Para entrar y salir del reposo **se cierra y se abre**, como el bivalvo, con el mismo recorrido, más deprisa y sin desgastarse: las piernas, en V, se juntan, son las dos hiladas de abajo y tapan la piedra de en medio; los hombros giran por delante como puertas y son las otras dos. Al abrirse, los hombros suben los guijarros que cuelgan de ellos.
 
-Eso es solo al despertar y al apagarse. Para entrar y salir del reposo **se cierra y se abre**, como el bivalvo: las piernas, en V, se juntan, son las dos hiladas de abajo y tapan la piedra de en medio; los hombros giran por delante como puertas y son las otras dos. Al abrirse, los hombros suben los guijarros que cuelgan de ellos.
+Cuál de las dos toca lo dice `Montaje`, y los turnos de cada pieza están en `OrdenMuro`.
 
 La tinta, negra, une las piedras (`Hilo`, el mismo que en el barro) y se estira cuando se separan. Sin sello no hay tinta, y las piedras quedan sueltas.
 
