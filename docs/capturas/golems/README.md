@@ -326,16 +326,16 @@ De pie, con ropa, golpeando, mientras espera y en reposo:
 
 [![el muro, estados y ropa](124-muro-estados.webp)](124-muro-estados.webp)
 
-Las dos láminas de arriba son de una versión anterior, con dedos y otra colocación. Ahora acaba en muñones, lleva las piernas en V y la tinta, negra, une las piedras. Hay cuatro modelos, con las mismas piedras repartidas de otra manera entre los brazos. Apagados son el mismo muro, y al colocarlo sale uno al azar:
+Las dos láminas de arriba son de una versión anterior, con dedos y otra colocación. Ahora acaba en muñones, lleva las piernas en V y la tinta, negra, une las piedras. El pecho son tres losas: la del centro y dos hombros, de los que cuelgan los guijarros. Hay cuatro modelos con los mismos seis guijarros, y lo que cambia es cuántos hay a cada lado y si las losas de las piernas van de frente, de lado o de esquina. Apagados son el mismo muro, y al colocarlo sale uno al azar:
 
 [![los cuatro repartos](125-muro-brazos.webp)](125-muro-brazos.webp)
 
-| Modelo | Brazo derecho | Brazo izquierdo |
+| Modelo | Guijarros a la derecha | A la izquierda |
 |---|---|---|
-| parejo | losa y puño | losa y puño |
-| garrote | dos losas, la segunda colgando | solo cantos |
-| cadena | una losa, sin puño | una losa y dos puños en fila, casi hasta el suelo |
-| mazo | losa y los dos puños juntos | un canto y una losa colgando |
+| parejo | 3 | 3 |
+| diestro | 4 | 2 |
+| zurdo | 2 | 4 |
+| manco | 5 | 1 |
 
 Al despertar se monta a estallido o por erosión. Cada gólem tiene la suya:
 

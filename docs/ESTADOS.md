@@ -59,14 +59,14 @@ Anda rodando sobre el guijarro de delante. Muerde y trabaja con la tapa. Mientra
 
 El de piedra pequeño es un muro de dos bloques con el bivalvo encima. Al despertar tiembla, asoma los ojos, se monta de una de estas dos formas y abre la tapa. Cada gólem tiene siempre la misma (`Montaje`); los turnos de cada pieza están en `OrdenMuro`. Para recogerse hace lo mismo al revés.
 
-- **Por erosión:** se deshace poco a poco entre arenilla. Las losas se gastan al rozar y se rehacen en su sitio, primero las piernas y luego los brazos; los cantos van rodando.
+- **Por erosión:** se deshace poco a poco entre arenilla. Las losas se gastan al rozar y se rehacen en su sitio, primero las piernas y luego los hombros; los cantos van rodando.
 - **A estallido:** el muro revienta, las piedras salen volando y caen encajadas, de abajo arriba. No daña nada alrededor.
 
-Eso es solo al despertar y al apagarse. Para entrar y salir del reposo **se cierra y se abre**, como el bivalvo: las piernas, en V, se juntan y son las dos hiladas de abajo; los brazos giran por delante como puertas y son las dos de en medio.
+Eso es solo al despertar y al apagarse. Para entrar y salir del reposo **se cierra y se abre**, como el bivalvo: las piernas, en V, se juntan, son las dos hiladas de abajo y tapan la piedra de en medio; los hombros giran por delante como puertas y son las otras dos. Al abrirse, los hombros suben los guijarros que cuelgan de ellos.
 
 La tinta, negra, une las piedras (`Hilo`, el mismo que en el barro) y se estira cuando se separan. Sin sello no hay tinta, y las piedras quedan sueltas.
 
-Los brazos acaban en muñones y tienen cuatro repartos (`Variante`): parejo, garrote, cadena y mazo. Apagados son el mismo muro. Se sortea al colocarlo, y la figura lo conserva al recogerlo.
+El pecho son tres losas: la del centro y los dos hombros. Lleva seis guijarros, repartidos de cuatro maneras (`Variante`): parejo, 3 y 3; diestro, 4 y 2; zurdo, 2 y 4; manco, 5 y 1. También cambia cómo van puestas las losas de las piernas. Apagados son el mismo muro. Se sortea al colocarlo, y la figura lo conserva al recogerlo.
 
 | Gesto | Qué hace |
 |---|---|
