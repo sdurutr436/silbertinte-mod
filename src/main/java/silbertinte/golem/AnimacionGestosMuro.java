@@ -5,7 +5,7 @@ import static silbertinte.golem.Savia.tramo;
 import net.minecraft.util.Mth;
 
 final class AnimacionGestosMuro { // lo que hace el muro mientras espera
-    static final float SUELTO = .3F, EMPUJA = .6F, ENCAJA = .7F; // el sillar, de 0 a 1, a la par que CaracterMuro
+    static final float SUELTO = .3F, EMPUJA = .6F, ENCAJA = .7F; // la losa, de 0 a 1, a la par que CaracterMuro
     private static final float SALE = 4; // en pixeles
 
     static void mover(GolemModelo m, GestoMuro g, float x) { // x: de 0 a 1
@@ -27,10 +27,10 @@ final class AnimacionGestosMuro { // lo que hace el muro mientras espera
         m.cabeza.xRot += .15F * peso;
     }
 
-    private static void encajar(GolemModelo m, float x) { // se le sale una losa del tronco y la mete de un manotazo
+    private static void encajar(GolemModelo m, float x) { // se le sale la losa del centro y la mete de un manotazo
         float fuera = Mth.smoothstep(tramo(x, .05F, SUELTO)) * (1 - tramo(x, EMPUJA, ENCAJA));
         float mano = Mth.smoothstep(tramo(x, SUELTO, EMPUJA)) * (1 - Mth.smoothstep(tramo(x, .8F, 1))), golpe = Mth.sin(Mth.PI * tramo(x, ENCAJA, .85F));
-        m.pieza("tronco_izq").z -= SALE * fuera;
+        m.pieza("tronco").z -= SALE * fuera;
         m.brazoDer.xRot -= 1.3F * mano;
         m.brazoDer.yRot -= (1.1F + .25F * tramo(x, EMPUJA, ENCAJA)) * mano;
         m.cabeza.xRot += .2F * meseta(x, .2F);

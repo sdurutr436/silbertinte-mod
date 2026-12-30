@@ -11,10 +11,10 @@ public enum Variante implements StringRepresentable { // aspectos de un mismo go
     CRATERA(Tipo.LEHMLING, Tamano.ANCHO, 90, "clay_ancho_a_cratera"),
     BARRIL(Tipo.LEHMLING, Tamano.ANCHO, 5, "clay_ancho_b_barril"),
     GOLETTINAJA(Tipo.LEHMLING, Tamano.ANCHO, 5, "lehmling_grande", Tamano.GRANDE, .8F), // modelo c: el cuerpo del grande, encogido
-    PAREJO(Tipo.STEINRIESE, Tamano.PEQUENO, 25, "steinriese_pequeno"), // el muro, segun reparte las losas entre los brazos
-    GARROTE(Tipo.STEINRIESE, Tamano.PEQUENO, 25, "steinriese_pequeno_garrote"),
-    CADENA(Tipo.STEINRIESE, Tamano.PEQUENO, 25, "steinriese_pequeno_cadena"),
-    MAZO(Tipo.STEINRIESE, Tamano.PEQUENO, 25, "steinriese_pequeno_mazo");
+    PAREJO(Tipo.STEINRIESE, Tamano.PEQUENO, 25, "steinriese_pequeno"), // el muro, segun cuantos cantos lleva a cada lado
+    DIESTRO(Tipo.STEINRIESE, Tamano.PEQUENO, 25, "steinriese_pequeno_diestro"),
+    ZURDO(Tipo.STEINRIESE, Tamano.PEQUENO, 25, "steinriese_pequeno_zurdo"),
+    MANCO(Tipo.STEINRIESE, Tamano.PEQUENO, 25, "steinriese_pequeno_manco");
 
     public static final Codec<Variante> CODEC = StringRepresentable.fromEnum(Variante::values);
 

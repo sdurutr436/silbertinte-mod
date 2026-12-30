@@ -58,13 +58,13 @@ final class AnimacionMuro implements Animacion { // el bivalvo sobre un cuerpo d
         m.torso.yRot += .12F * onda;
     }
 
-    @Override public void herir(GolemModelo m, float x) { // cierra la tapa y se le aflojan los sillares
+    @Override public void herir(GolemModelo m, float x) { // cierra la tapa y se le aflojan los hombros
         float golpe = Mth.sin(Mth.PI * x);
         Concha.cerrar(m, 1 - x);
         m.torso.z += 2 * golpe;
         m.torso.xRot -= .14F * golpe;
-        m.pieza("tronco_der").zRot += .12F * golpe;
-        m.pieza("tronco_izq").zRot -= .12F * golpe;
+        m.pieza("hombro_der").zRot += .12F * golpe;
+        m.pieza("hombro_izq").zRot -= .12F * golpe;
         m.brazos(-.4F * golpe, -.4F * golpe);
     }
 

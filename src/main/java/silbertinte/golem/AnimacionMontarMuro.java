@@ -7,11 +7,11 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
 final class AnimacionMontarMuro { // del muro al cuerpo, y al reves
-    private static final List<String> LOSAS = List.of("tronco_der", "tronco_izq", "pierna_der", "pierna_izq", "espinilla_der", "espinilla_izq", "sillar_der", "sillar_izq"),
-        CANTOS = List.of("cadera", "rodilla_der", "rodilla_izq", "codo_der", "codo_izq", "puno_der", "puno_izq");
-    private static final List<String> BRAZOS = List.of("sillar_der", "sillar_izq", "codo_der", "codo_izq");
+    private static final List<String> LOSAS = List.of("tronco", "muslo_der", "muslo_izq", "pie_der", "pie_izq", "hombro_der", "hombro_izq"),
+        CANTOS = List.of("cadera", "rodilla_der", "rodilla_izq", "canto1_der", "canto1_izq", "canto2_der", "canto2_izq", "canto3_der", "canto3_izq"),
+        PUERTAS = List.of("hombro_der", "hombro_izq", "canto1_der", "canto1_izq");
     private static final float FUERA = 13, ALTO = 12, HONDO = 7, BRINCO = 5; // en pixeles
-    private static final float BARRIDO = 8; // lo que se adelanta un brazo al girar
+    private static final float BARRIDO = 8; // lo que se adelanta un hombro al girar
     private static final float DESGASTE = .4F, TEMBLOR = .06F;
 
     static void mover(GolemModelo m, Montaje como, float x) { // x: de 0, muro, a 1, de pie
@@ -39,8 +39,8 @@ final class AnimacionMontarMuro { // del muro al cuerpo, y al reves
         lanzar(m, CANTOS, x, 1);
     }
 
-    private static void abrir(GolemModelo m, float x) { // los brazos giran por delante, como puertas
-        for (String p : BRAZOS) m.pieza(p).z -= BARRIDO * Mth.sin(Mth.PI * OrdenMuro.de(p, Montaje.BISAGRA).puesta(x));
+    private static void abrir(GolemModelo m, float x) { // los hombros giran por delante, como puertas
+        for (String p : PUERTAS) m.pieza(p).z -= BARRIDO * Mth.sin(Mth.PI * OrdenMuro.de(p, Montaje.BISAGRA).puesta(x));
     }
 
     private static void lanzar(GolemModelo m, List<String> piezas, float x, float lejos) {

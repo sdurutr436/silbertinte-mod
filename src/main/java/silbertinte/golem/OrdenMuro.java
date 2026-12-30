@@ -7,7 +7,7 @@ import net.minecraft.util.Mth;
 
 record OrdenMuro(float sale, float llega) { // cuando deja el muro una pieza y cuando encaja en el cuerpo, de 0 a 1
     static final float TIEMBLA = .1F, REVIENTA = .28F, ABRE = .8F;
-    static final List<String> PESADAS = List.of("tronco_der", "tronco_izq", "pierna_der", "pierna_izq", "sillar_der", "sillar_izq", "puno_der", "puno_izq"); // las que se oyen
+    static final List<String> PESADAS = List.of("tronco", "muslo_der", "muslo_izq", "hombro_der", "hombro_izq", "canto3_der", "canto3_izq"); // las que se oyen
     private static final float TARDA = .18F, TURNO = .06F; // lo que tarda una pieza y lo que espera a su pareja
 
     static OrdenMuro de(String pieza, Montaje como) {
@@ -30,10 +30,10 @@ record OrdenMuro(float sale, float llega) { // cuando deja el muro una pieza y c
                 float sale = turno + switch (parte) {
                     case "tronco" -> TIEMBLA;
                     case "cadera" -> TIEMBLA + 2 * TURNO;
-                    case "pierna", "espinilla" -> .3F;
+                    case "muslo", "pie" -> .3F;
                     case "rodilla" -> .3F + TURNO;
-                    case "sillar" -> .5F;
-                    case "codo" -> .5F + TURNO;
+                    case "hombro" -> .5F;
+                    case "canto1" -> .5F + TURNO;
                     default -> .64F;
                 };
                 yield new OrdenMuro(sale, sale + TARDA);
@@ -41,12 +41,12 @@ record OrdenMuro(float sale, float llega) { // cuando deja el muro una pieza y c
         };
     }
 
-    private static OrdenMuro bisagra(String parte, float turno) { // piernas, brazos y, al tirar la tinta, los cantos
+    private static OrdenMuro bisagra(String parte, float turno) { // se separan las piernas, suben los hombros y tras ellos los cantos
         return switch (parte) {
-            case "torso", "tronco", "cadera", "pierna", "espinilla" -> new OrdenMuro(TIEMBLA, .5F);
+            case "torso", "tronco", "cadera", "muslo", "pie" -> new OrdenMuro(TIEMBLA, .5F);
             case "rodilla" -> new OrdenMuro(TIEMBLA + turno, .55F + turno);
-            case "sillar" -> new OrdenMuro(.3F + turno, .75F + turno);
-            case "codo" -> new OrdenMuro(.35F + turno, .8F + turno);
+            case "hombro" -> new OrdenMuro(.3F + turno, .75F + turno);
+            case "canto1" -> new OrdenMuro(.35F + turno, .8F + turno);
             case "tapa", "cabeza" -> new OrdenMuro(ABRE, 1);
             default -> new OrdenMuro(.45F + turno, .88F + turno);
         };
@@ -57,11 +57,11 @@ record OrdenMuro(float sale, float llega) { // cuando deja el muro una pieza y c
             case "torso" -> new OrdenMuro(REVIENTA, .5F);
             case "tapa", "cabeza" -> new OrdenMuro(ABRE, .92F);
             default -> new OrdenMuro(REVIENTA, turno + switch (parte) {
-                case "espinilla" -> .46F;
-                case "pierna", "rodilla" -> .5F;
+                case "pie" -> .46F;
+                case "muslo", "rodilla" -> .5F;
                 case "cadera", "tronco" -> .55F;
-                case "sillar" -> .66F;
-                case "codo" -> .7F;
+                case "hombro" -> .66F;
+                case "canto1" -> .7F;
                 default -> .76F;
             });
         };
