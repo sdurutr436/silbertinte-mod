@@ -45,8 +45,8 @@ final class AnimacionMuro implements Animacion { // el bivalvo sobre un cuerpo d
     @Override public void reposar(GolemModelo m, GolemEstado s) { Concha.abrir(m, .03F * (.5F + .5F * Mth.sin(s.ageInTicks * .06F))); } // respira por la rendija
 
     @Override public void despertar(GolemModelo m, GolemEstado s) { // tiembla el muro antes de deshacerse
-        float x = 1 - s.pliegue, tope = s.montaje == Montaje.ESTALLIDO ? OrdenMuro.REVIENTA : OrdenMuro.TIEMBLA;
-        m.torso.x += .5F * Mth.sin(s.ticks * 2.5F) * tramo(x, 0, tope) * (x < tope ? 1 : 0);
+        float x = 1 - s.pliegue;
+        m.torso.x += .5F * Mth.sin(s.ticks * 2.5F) * Mth.sin(Mth.PI * tramo(x, 0, 2 * OrdenMuro.TIEMBLA));
         Concha.cerrar(m, -.4F * Mth.sin(Mth.PI * tramo(x, .02F, .3F))); // y asoma los ojos
     }
 

@@ -32,7 +32,7 @@ final class GolemEstado extends LivingEntityRenderState {
         siegel = g.siegel();
         tamano = g.tamano();
         variante = g.variante();
-        montaje = Montaje.de(g);
+        montaje = Montaje.de(g.estado());
         element = g.element();
         float queda = g.accion(parcial);
         accion = queda > 0 ? 1 - queda / g.caracter().accion() : 0;

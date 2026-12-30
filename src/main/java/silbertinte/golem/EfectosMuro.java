@@ -17,7 +17,6 @@ final class EfectosMuro { // lo que se oye y salta mientras las losas cambian de
         if (tick < 0) return;
         switch (como) {
             case EROSION -> erosionar(g, l, tick, dura);
-            case ESTALLIDO -> { if (tick == tick(OrdenMuro.REVIENTA, dura)) estallar(g, l); }
             case BISAGRA -> { if (tick == 0) EfectosPiedra.rodar(g); }
         }
         if (OrdenMuro.PESADAS.stream().anyMatch(p -> tick == tick(OrdenMuro.de(p, como).llega(), dura))) encajar(g, tick, dura);
@@ -32,14 +31,6 @@ final class EfectosMuro { // lo que se oye y salta mientras las losas cambian de
         if (tick > tick(OrdenMuro.ABRE, dura)) return;
         EfectosPiedra.soltar(g, l, ARENILLA, CENTRO, 3, .35);
         if (tick % CADA == 0) EfectosPiedra.sonar(g, SoundEvents.GRAVEL_BREAK, .35F, .6F);
-    }
-
-    private static void estallar(Golem g, ServerLevel l) { // solo se ve y se oye: no rompe nada
-        EfectosPiedra.sonar(g, SoundEvents.DEEPSLATE_BREAK, 1.2F, .5F);
-        EfectosPiedra.sonar(g, SoundEvents.MACE_SMASH_GROUND, .8F, .8F);
-        EfectosPiedra.soltar(g, l, EfectosPiedra.PIEDRA, CENTRO, 50, .4);
-        EfectosPiedra.soltar(g, l, EfectosPiedra.MUSGO, CENTRO.add(0, .8, 0), 12, .3);
-        EfectosPiedra.soltar(g, l, ParticleTypes.POOF, CENTRO, 8, .35);
     }
 
     private static void encajar(Golem g, int tick, int dura) { EfectosPiedra.chocar(g, .7F + .6F * tick / dura); } // cada vez mas agudo

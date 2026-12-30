@@ -59,13 +59,10 @@ public final class PruebaMuro {
     }
 
     @GameTest(structure = "silbertinte:golem_llano")
-    public static void delReposoSaleSinDeshacerse(GameTestHelper h) { // solo al despertar estalla o se erosiona
-        Golem g = muro(h);
-        g.instalar(Siegel.WACHT, Element.ERDE);
+    public static void delReposoSaleSinDeshacerse(GameTestHelper h) { // solo se erosiona al despertar y al apagarse
         for (Estado e : Estado.values()) {
-            g.maquina.poner(e);
             boolean reposo = e == Estado.REPOSANDO || e == Estado.LEVANTANDOSE;
-            h.assertTrue((Montaje.de(g) == Montaje.BISAGRA) == reposo, "como se mueve: " + e);
+            h.assertTrue((Montaje.de(e) == Montaje.BISAGRA) == reposo, "como se mueve: " + e);
         }
         h.succeed();
     }

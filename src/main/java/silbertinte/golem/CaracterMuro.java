@@ -5,7 +5,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.phys.Vec3;
 
 final class CaracterMuro implements Caracter {
-    private static final int DESPERTAR = 90, PLEGAR = 44, ACCION = 14;
+    private static final int DESPERTAR = 110, PLEGAR = 44, ACCION = 14;
     private static final Vec3 AGUJERO = new Vec3(.19, 1.79, -.28), CENTRO = new Vec3(0, .8, 0); // mirando hacia +z
 
     @Override public int dura(Estado e, Tamano t) {
@@ -27,7 +27,7 @@ final class CaracterMuro implements Caracter {
     @Override public int duraGesto(int gesto) { return GestoMuro.values()[gesto].dura; }
 
     @Override public void notar(Golem g, ServerLevel l, Estado e, int tick) {
-        Montaje como = Montaje.de(g);
+        Montaje como = Montaje.de(e);
         switch (e) {
             case DESPERTANDO -> {
                 if (tick == 2) EfectosPiedra.rodar(g);
