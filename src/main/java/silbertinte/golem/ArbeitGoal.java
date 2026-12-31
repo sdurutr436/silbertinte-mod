@@ -74,7 +74,7 @@ final class ArbeitGoal extends Goal {
         double dx = p.getX() + .5 - g.getX(), dz = p.getZ() + .5 - g.getZ(), dy = p.getY() - g.getY();
         if (dx * dx + dz * dz <= ziel.alcance() * ziel.alcance() && dy > -4 && dy < 5) {
             g.getNavigation().stop();
-            g.getLookControl().setLookAt(Vec3.atCenterOf(ziel.ente() != null ? p : ziel.pos()));
+            g.encaro.mirar(Vec3.atCenterOf(ziel.ente() != null ? p : ziel.pos()));
             viaje = parado = 0;
             Arbeit a = ziel.arbeit();
             int pausa = a.pausa();

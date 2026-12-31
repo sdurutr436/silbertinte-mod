@@ -60,6 +60,7 @@ public class Golem extends PathfinderMob {
     final Pliegue pliegue = new Pliegue(), guardia = new Pliegue();
     final Rastro rastro = new Rastro();
     final Golpe golpe = new Golpe();
+    final Encaro encaro = new Encaro(this);
     ArbeitGoal trabajo; // registerGoals() corre antes que los campos
     private @Nullable UUID dueno;
     private BlockPos base = BlockPos.ZERO;
@@ -242,6 +243,7 @@ public class Golem extends PathfinderMob {
     public void aiStep() {
         super.aiStep();
         if (accion > 0) accion--;
+        encaro.tick();
         if (!(level() instanceof ServerLevel l)) {
             maquina.contar();
             gestos.avanzar();
