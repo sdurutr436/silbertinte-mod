@@ -355,6 +355,27 @@ Al despertar sube el vientre, las piernas salen de los brazos y se meten entre l
 
 [![reposo, paso, golpe, esperas y trabajo](130-bastion-estados.webp)](130-bastion-estados.webp)
 
+## Piedra: el 2x2x2 y el 3x3x3, por elegir
+
+Siguen la línea de los tres primeros: cuanto más grande, más piedras. Todas son rígidas, miden lo mismo cerradas que de pie. La cabeza ya no es un bivalvo, sino una piedra que se levanta y deja ver la tinta. Son bocetos, aún no están en el juego.
+
+[![bocetos del 2x2x2](131-aglomerados-2x2x2.webp)](131-aglomerados-2x2x2.webp)
+
+[![bocetos del 3x3x3](132-aglomerados-3x3x3.webp)](132-aglomerados-3x3x3.webp)
+
+| Nº | Boceto | Tamaño | Piedras | Cómo se abre |
+|---|---|---|---|---|
+| 1 | Cantera | 2x2x2 | 23 | sube el cuerpo sobre los muslos, los costados se vuelven brazos y dos losas se tumban por hombreras |
+| 2 | Umbral | 2x2x2 | 17 | las dos puertas giran y son los brazos; se levanta el dintel y la cara está en el hueco del pecho |
+| 3 | Galápago | 2x2x2 | 15 | las esquinas son las patas, la piedra del centro es la cabeza y el techo se separa en cuatro escudos |
+| 4 | Peñasco | 3x3x3 | 28 | como la cantera, con dos patas más detrás y dos piedras hincadas en la espalda |
+| 5 | Crómlech | 3x3x3 | 24 | columnas: las de delante son los brazos y las tres de atrás se abren en corona |
+| 6 | Clave | 3x3x3 | 21 | los costados son dos pilares y la cabeza, la piedra que los cierra por arriba |
+
+La familia entera a la misma escala, con la cantera y el peñasco:
+
+[![la familia a la misma escala](133-aglomerados-familia.webp)](133-aglomerados-familia.webp)
+
 ## Piedra: la familia del bivalvo, por decidir
 
 El pequeño ya es el muro de arriba y el ancho, el bastión; grande y coloso siguen por decidir. Los otros cuatro tamaños, sacados del diminuto: losas, cantos por articulación, cara en la rendija, musgo arriba y tapón. Son bocetos, aún no están en el juego.
