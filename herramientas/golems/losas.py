@@ -11,3 +11,8 @@ def losa(p, x, y, z, w, h, d, mat, mellas=(), rota=None):  # maciza, con lajas q
     cj(p, x, y, z, w, h, d - 2, mat)
     cj(p, x, y, z, w - 2, h, d, mat)
     for dx, dy, dz, a, b, c in mellas: cj(p, x + dx, y + dy, z + dz, a, b, c, rota or mat)
+
+
+def roca(p, x, y, z, w, h, d, mat):  # maciza, con todos los cantos matados; x, y, z, su centro
+    a = 1 if min(w, h, d) < 12 else 2
+    for u, v, k in ((0, a, a), (a, 0, a), (a, a, 0)): cj(p, x, y - h / 2 + v, z, w - 2 * u, h - 2 * v, d - 2 * k, mat)

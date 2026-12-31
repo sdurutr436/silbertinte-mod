@@ -355,9 +355,9 @@ Al despertar sube el vientre, las piernas salen de los brazos y se meten entre l
 
 [![reposo, paso, golpe, esperas y trabajo](130-bastion-estados.webp)](130-bastion-estados.webp)
 
-## Piedra: el 2x2x2 y el 3x3x3, por elegir
+## Piedra: bocetos del 2x2x2 y el 3x3x3
 
-Siguen la línea de los tres primeros: cuanto más grande, más piedras. Todas son rígidas, miden lo mismo cerradas que de pie. La cabeza ya no es un bivalvo, sino una piedra que se levanta y deja ver la tinta. Son bocetos, aún no están en el juego.
+Siguen la línea de los tres primeros: cuanto más grande, más piedras. Todas son rígidas, miden lo mismo cerradas que de pie. La cabeza ya no es un bivalvo, sino una piedra que se levanta y deja ver la tinta. De ellos salieron la cantera y el peñasco.
 
 [![bocetos del 2x2x2](131-aglomerados-2x2x2.webp)](131-aglomerados-2x2x2.webp)
 
@@ -375,6 +375,26 @@ Siguen la línea de los tres primeros: cuanto más grande, más piedras. Todas s
 La familia entera a la misma escala, con la cantera y el peñasco:
 
 [![la familia a la misma escala](133-aglomerados-familia.webp)](133-aglomerados-familia.webp)
+
+## Piedra grande y coloso: la cantera y el peñasco
+
+Un cubo de 2x2x2 y otro de 3x3x3, hechos de 23 y 28 piedras. De pie son esas mismas piedras, movidas y giradas. El peñasco es la cantera con más: dos patas detrás, hombros dobles, otra losa en la espalda y dos espolones.
+
+[![la cantera](134-cantera.webp)](134-cantera.webp)
+
+[![el peñasco](135-penasco.webp)](135-penasco.webp)
+
+Cómo despiertan. Las piedras se rodean unas a otras para no cruzarse:
+
+[![despierta la cantera](136-cantera-despierta.webp)](136-cantera-despierta.webp)
+
+[![despierta el peñasco](137-penasco-despierta.webp)](137-penasco-despierta.webp)
+
+[![golpe, trabajo, esperas y reposo](138-cumulos-estados.webp)](138-cumulos-estados.webp)
+
+Los cinco tamaños en el juego:
+
+[![los cinco de piedra](139-piedra-familia.webp)](139-piedra-familia.webp)
 
 ## Piedra: la familia del bivalvo, por decidir
 

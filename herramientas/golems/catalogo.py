@@ -37,7 +37,7 @@ CUERPOS = {clave(t, g): (lambda t=t, g=g: cuerpo(t, g)) for t in TIPOS for g in 
 
 def hornear(nombre):  # (sitios, medida, piel, brillo)
     cuerpo = CUERPOS[nombre]()
-    for medida in ((32, 32), (128, 128), (256, 128), (256, 256), (512, 256)):
+    for medida in ((32, 32), (128, 128), (256, 128), (256, 256), (512, 256), (512, 512)):
         try: sitios = empaquetar([c for _, c in cuerpo.cajas()], *medida)
         except AssertionError: continue
         return sitios, medida, *pintar(cuerpo, sitios, *medida)

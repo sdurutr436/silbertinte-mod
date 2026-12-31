@@ -11,6 +11,11 @@ final class Concha { // la tapa, la cara y el tapon, los lleve quien los lleve
 
     static void abrir(GolemModelo m, float cuanto) { m.pieza("tapa").xRot -= cuanto; } // en radianes, sobre lo que ya esta abierto
 
+    static void asomar(GolemModelo m, float cuanto, float alto) { // los ojos por la rendija; alto, lo que hay que subir la tinta para que se vean
+        cerrar(m, -cuanto);
+        m.cabeza.y -= alto * cuanto;
+    }
+
     static void cerrar(GolemModelo m, float cuanto) { // de 0 a 1; la losa de abajo no se mueve
         m.apagar(p -> switch (p) {
             case "tapa", "cabeza" -> cuanto;

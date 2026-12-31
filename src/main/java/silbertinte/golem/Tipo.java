@@ -30,6 +30,8 @@ public enum Tipo {
 
     static boolean bastion(Tipo t, Tamano g) { return t == STEINRIESE && g == Tamano.ANCHO; } // y sobre un bloque de 2x2x1
 
+    static boolean cumulo(Tipo t, Tamano g) { return t == STEINRIESE && g.coloso(); } // un monton de rocas
+
     public float alto(Tamano g) { return this == LEHMLING && g == Tamano.COLOSO ? 4 : g.alto; } // el haniwa saca un bloque a los demas
 
     public double vida(Tamano g) { return vida * g.vida / habitual.vida; }

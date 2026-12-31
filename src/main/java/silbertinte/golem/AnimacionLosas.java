@@ -16,6 +16,8 @@ abstract class AnimacionLosas implements Animacion { // el bivalvo sobre un cuer
         this.porte = porte;
     }
 
+    protected float asoma() { return 0; } // en pixeles, como en Concha
+
     @Override public float cadencia() { return porte.cadencia(); }
 
     @Override public void mover(GolemModelo m, GolemEstado s, Compas c) {
@@ -54,7 +56,7 @@ abstract class AnimacionLosas implements Animacion { // el bivalvo sobre un cuer
     @Override public void despertar(GolemModelo m, GolemEstado s) { // tiembla el bloque antes de deshacerse
         float x = 1 - s.pliegue;
         m.torso.x += .5F * Mth.sin(s.ticks * 2.5F) * Mth.sin(Mth.PI * tramo(x, 0, 2 * Orden.TIEMBLA));
-        Concha.cerrar(m, -.4F * Mth.sin(Mth.PI * tramo(x, .02F, .3F))); // y asoma los ojos
+        Concha.asomar(m, .4F * Mth.sin(Mth.PI * tramo(x, .02F, .3F)), asoma()); // y asoma los ojos
     }
 
     @Override public void plegar(GolemModelo m, GolemEstado s, float cuanto) { if (cuanto > 0) montador.montar(m, s.montaje, 1 - cuanto); }

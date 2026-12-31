@@ -50,6 +50,15 @@ def modelo_java(todos):
     (RAIZ / "src/main/java/silbertinte/golem/GolemModelle.java").write_text("\n".join(s) + "\n", encoding="utf-8", newline="\n")
 
 
+def recorridos_java(cumulos):  # aparte del modelo, que solo esta en el cliente
+    s = ["package silbertinte.golem;", "", "import java.util.Map;", "", "// generado por herramientas/golem.py", "final class Recorridos {"]
+    for n, c in cumulos.items():
+        filas = [f'            Map.entry("{p}", new Recorrido(new Orden({num(a)}, {num(b)}), {", ".join(num(v) for v in via)}))' for p, ((a, b), via) in c.recorridos.items()]
+        s += [f"    static Map<String, Recorrido> {n}() {{", "        return Map.ofEntries(", ",\n".join(filas) + ");", "    }", ""]
+    s += ["    private Recorridos() {}", "}"]
+    (RAIZ / "src/main/java/silbertinte/golem/Recorridos.java").write_text("\n".join(s) + "\n", encoding="utf-8", newline="\n")
+
+
 def hoja_sellos():  # fila 0: 5x5; las otras dos, 7x7 y 13x13
     img = Image.new("RGBA", (16 * len(GOLEM), 48))
     for k, s in enumerate(GOLEM):
@@ -98,6 +107,7 @@ textura("entity/golem/siegel", hoja_sellos())
 textura("entity/golem/halo", halo())
 textura("entity/golem/rastro", rastro())
 modelo_java(todos)
+recorridos_java({"cantera": CUERPOS["steinriese_grande"](), "penasco": CUERPOS["steinriese_coloso"]()})
 
 ICONOS = {  # o contorno, D sombra, B medio, C luz, k hueco, e ojos, L y l adorno, p placa
     "lehmling": ["......oooo......", "......oCBo......", "...oooCBBBooo...", "..oLLLLLLLLLlo..", "...okkekkekko...", "..oookekkekooo..",

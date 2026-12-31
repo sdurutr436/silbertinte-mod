@@ -7,7 +7,7 @@ final class AnimacionBastion extends AnimacionLosas {
 
     @Override public void mover(GolemModelo m, GolemEstado s, Compas c) {
         super.mover(m, s, c);
-        PiernasBastion.deslizar(m);
+        PasoPlano.deslizar(m);
     }
 
     @Override public void gesto(GolemModelo m, int gesto, float hecho) { gestos.mover(m, GestoBastion.values()[gesto], hecho); }

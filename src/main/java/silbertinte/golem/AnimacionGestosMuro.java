@@ -17,7 +17,7 @@ final class AnimacionGestosMuro { // lo que hace el muro mientras espera
             case ESCUPIR_EL_TAPON -> Concha.escupir(m, x);
             case MIRARSE_EL_PUNO -> mirarseElPuno(m, x);
             case ENCAJARSE_UN_SILLAR -> encajar(m, x);
-            case HACERSE_EL_MURO -> Encierro.mover(m, montador, x);
+            case HACERSE_EL_MURO -> Encierro.mover(m, montador, 0, x);
         }
     }
 

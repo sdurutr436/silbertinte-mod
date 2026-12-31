@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:function",
+ "function": "silbertinte:pruebacumulodespierta_la_cantera",
+ "environment": "minecraft:default",
+ "structure": "silbertinte:golem_llano",
+ "max_ticks": 300,
+ "sky_access": false
+}

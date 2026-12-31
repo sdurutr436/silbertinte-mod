@@ -39,8 +39,8 @@ stateDiagram-v2
 | estado actual y cuenta de ticks | `golem/Maquina` |
 | lo que hace un estado al entrar, durar y salir | `golem/Fase` y las suyas |
 | gestos de la espera: azar, pausas y corte | `golem/Gestos` |
-| tiempos, gestos y ruidos de cada material | `golem/Caracter`; el barro, en `CaracterBarro`; el plata hasta el ancho, en `CaracterBrote`, y el grande y el coloso, en `CaracterArbol`; el de piedra diminuto, en `CaracterBivalvo`; el pequeño, en `CaracterMuro`, y el ancho, en `CaracterBastion`, los dos sobre `CaracterLosas` |
-| cómo se ven los gestos y el reposo | `golem/Animacion`; el barro, en `AnimacionGestosBarro`; el plata hasta el ancho, en `AnimacionGestosBrote`, y el grande y el coloso, en `AnimacionGestosArbol`; el paso de planta a gólem y la muerte, en `Brotar` y las suyas; el de piedra diminuto, en `AnimacionGestosBivalvo`, y su despertar, en `AnimacionDespertarBivalvo`; el de piedra pequeño, en `AnimacionGestosMuro` y `AnimacionMontarMuro`, y el ancho, en `AnimacionGestosBastion` y `AnimacionMontarBastion`; lo común a los dos, en `AnimacionLosas` |
+| tiempos, gestos y ruidos de cada material | `golem/Caracter`; el barro, en `CaracterBarro`; el plata hasta el ancho, en `CaracterBrote`, y el grande y el coloso, en `CaracterArbol`; el de piedra diminuto, en `CaracterBivalvo`; el pequeño, en `CaracterMuro`, y el ancho, en `CaracterBastion`; el grande y el coloso, en `CaracterCumulo`; los cuatro, sobre `CaracterLosas` |
+| cómo se ven los gestos y el reposo | `golem/Animacion`; el barro, en `AnimacionGestosBarro`; el plata hasta el ancho, en `AnimacionGestosBrote`, y el grande y el coloso, en `AnimacionGestosArbol`; el paso de planta a gólem y la muerte, en `Brotar` y las suyas; el de piedra diminuto, en `AnimacionGestosBivalvo`, y su despertar, en `AnimacionDespertarBivalvo`; el de piedra pequeño, en `AnimacionGestosMuro` y `AnimacionMontarMuro`, y el ancho, en `AnimacionGestosBastion` y `AnimacionMontarBastion`; el grande y el coloso, en `AnimacionGestosCumulo` y `AnimacionMontarCumulo`; lo común a los cuatro, en `AnimacionLosas` |
 | puñetazos y oficios del plata | `AnimacionPunos` y `AnimacionTrabajos`; cuánto tarda en llegar el golpe, en `Caracter.impacto` y `Golpe` |
 | volverse hacia lo que golpea o trabaja | `Encaro`, para todos |
 | rastro de tinta de los que se arrastran | `Rastro` y `GolemRastro` |
@@ -89,6 +89,21 @@ El de piedra ancho es un bloque de 2x2x1 con el bivalvo encima, a su tamaño. La
 | hacerse el bloque | como el muro: se cierra, mira por la rendija y se levanta |
 
 Al andar, los pies avanzan planos. Al golpear, la tinta se estira y el brazo sale despedido hacia delante.
+
+## La cantera y el peñasco
+
+Los de piedra grande y coloso son un cubo de rocas, de 2x2x2 y de 3x3x3. Lo que cambia de uno a otro está en `Cumulo` y en `Porte`; lo demás lo comparten. Cada roca mide lo mismo cerrada, de pie y mientras se mueve.
+
+Cuándo sale cada roca, cuándo llega y cuánto se aparta a medio camino para no cruzarse con las demás se escribe junto al modelo (`cantera.py`, `penasco.py`), y el generador lo pasa a `Recorridos`. El orden es el mismo al despertar que al salir del reposo; al despertar va más despacio, con las rocas rozando entre arenilla. La última en moverse es la piedra que tapa la cara.
+
+| Gesto | Qué hace |
+|---|---|
+| chocar los brazos | los adelanta y da dos palmadas de piedra (`Palmada`) |
+| recolocar una piedra | la tinta levanta una de la espalda, la gira y la deja caer en su sitio |
+| sacudirse | gira el cuerpo a tirones y suelta polvo |
+| hacerse el bloque | como el muro: se cierra, asoma los ojos y se levanta |
+
+Al levantar un brazo la tinta cede para que no se meta en la hombrera (`HombroSuelto`). Los pies avanzan planos, y las patas de atrás del peñasco van al contrario que las de delante (`PasoPlano`).
 
 ## Gestos del barro
 

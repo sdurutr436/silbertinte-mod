@@ -19,7 +19,7 @@ final class CaracterBastion extends CaracterLosas {
         switch (cual) {
             case ESCUPIR_EL_TAPON -> EfectosPiedra.escupir(g, l, tick, cual.dura, AGUJERO);
             case CHOCAR_LOS_BRAZOS -> {
-                for (float choque : AnimacionGestosBastion.CHOQUES) if (tick == Math.round(cual.dura * choque)) golpear(g, l, MANOS, EfectosPiedra.MUSGO);
+                for (float choque : Palmada.CHOQUES) if (tick == Math.round(cual.dura * choque)) golpear(g, l, MANOS, EfectosPiedra.MUSGO);
             }
             case SENTARSE -> {
                 if (tick == 0 || tick == Math.round(cual.dura * AnimacionGestosBastion.SE_ALZA)) EfectosPiedra.rodar(g);

@@ -10,7 +10,7 @@ import net.minecraft.world.phys.Vec3;
 
 final class EfectosMontar { // lo que se oye y salta mientras las losas cambian de sitio, a la par que su Montador
     private static final ParticleOptions ARENILLA = new BlockParticleOption(ParticleTypes.FALLING_DUST, Blocks.GRAVEL.defaultBlockState());
-    private static final Vec3 CENTRO = new Vec3(0, .9, 0);
+    private static final double MEDIO = .46; // del alto
     private static final int CADA = 6; // ticks entre rozaduras
 
     static void montar(Golem g, ServerLevel l, Turnos turnos, Montaje como, int tick, int dura) {
@@ -35,7 +35,7 @@ final class EfectosMontar { // lo que se oye y salta mientras las losas cambian 
 
     private static void erosionar(Golem g, ServerLevel l, int tick, int dura) { // cae arenilla mientras rozan
         if (tick > tick(Orden.ABRE, dura)) return;
-        EfectosPiedra.soltar(g, l, ARENILLA, CENTRO, 3, .35);
+        EfectosPiedra.soltar(g, l, ARENILLA, new Vec3(0, g.getBbHeight() * MEDIO, 0), 3, Math.max(.35, g.getBbWidth() / 4));
         if (tick % CADA == 0) EfectosPiedra.sonar(g, SoundEvents.GRAVEL_BREAK, .35F, .6F);
     }
 

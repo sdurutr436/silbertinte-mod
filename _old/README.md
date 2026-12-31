@@ -16,6 +16,7 @@ Se guardan por si hacen falta. No entran en el jar ni se compilan: Gradle solo m
 | `golems/10-erizo` | piedra diminuto con cristales en la espalda | el bivalvo |
 | `golems/11-estalactita` | piedra pequeño con una lanza por brazo | el muro con el bivalvo encima |
 | `golems/12-demoledor` | piedra ancho con maza de pinchos | el bloque de 2x2x1 con el bivalvo encima |
+| `golems/13-acorazado-y-rey-geoda` | piedra grande con placas en la espalda y coloso con cristales | la cantera y el peñasco |
 | `alambique-de-un-bloque` | el primer alambique, vacío y lleno | el de dos bloques y las piezas de cobre |
 | `cristales-planos` | los siete cristales en aspa | los cristales en 3D |
 | `torres-antiguas` | las tres torres del principio (`.nbt`) | las dieciséis torres |
