@@ -14,6 +14,7 @@ import silbertinte.Silbertinte;
 public final class PruebaMuro {
     private static final BlockPos SITIO = new BlockPos(12, 4, 12);
     private static final int HOLGURA = 5;
+    private static final Turnos TURNOS = new TurnosMuro();
 
     private static Golem muro(GameTestHelper h) {
         Golem g = h.spawn(Golems.entidad(Tipo.STEINRIESE), SITIO);
@@ -70,8 +71,8 @@ public final class PruebaMuro {
     @GameTest(structure = "silbertinte:golem_llano")
     public static void cadaPiezaLlegaATiempo(GameTestHelper h) {
         for (Montaje como : Montaje.values())
-            for (String p : OrdenMuro.PESADAS) {
-                OrdenMuro o = OrdenMuro.de(p, como);
+            for (String p : TURNOS.pesadas()) {
+                Orden o = TURNOS.de(p, como);
                 h.assertTrue(o.sale() < o.llega() && o.puesta(0) == 0 && o.puesta(1) == 1, como + ": " + p);
             }
         h.succeed();

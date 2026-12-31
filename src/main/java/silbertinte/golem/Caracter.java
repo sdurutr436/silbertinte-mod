@@ -3,7 +3,7 @@ package silbertinte.golem;
 import net.minecraft.server.level.ServerLevel;
 
 interface Caracter { // lo que pone cada material: tiempos, gestos y ruidos. Por defecto, nada
-    Caracter COMUN = new Caracter() {}, BARRO = new CaracterBarro(), BROTE = new CaracterBrote(), BIVALVO = new CaracterBivalvo(), MURO = new CaracterMuro(),
+    Caracter COMUN = new Caracter() {}, BARRO = new CaracterBarro(), BROTE = new CaracterBrote(), BIVALVO = new CaracterBivalvo(), MURO = new CaracterMuro(), BASTION = new CaracterBastion(),
         BRINZAL = new CaracterArbol(90, 54, GestoArbol.de(Tamano.GRANDE)), ARBOL = new CaracterArbol(120, 72, GestoArbol.de(Tamano.COLOSO));
     float LLEGA = .42F; // en que momento de la accion llega el puno
 
@@ -11,6 +11,7 @@ interface Caracter { // lo que pone cada material: tiempos, gestos y ruidos. Por
         if (t == Tipo.LEHMLING) return BARRO;
         if (Tipo.bivalvo(t, g)) return BIVALVO;
         if (Tipo.muro(t, g)) return MURO;
+        if (Tipo.bastion(t, g)) return BASTION;
         if (t != Tipo.SILBERLING) return COMUN;
         return switch (g) {
             case GRANDE -> BRINZAL;

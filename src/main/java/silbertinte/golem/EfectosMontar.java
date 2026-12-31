@@ -8,27 +8,33 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 
-final class EfectosMuro { // lo que se oye y salta mientras las losas cambian de sitio, a la par que AnimacionMontarMuro
+final class EfectosMontar { // lo que se oye y salta mientras las losas cambian de sitio, a la par que su Montador
     private static final ParticleOptions ARENILLA = new BlockParticleOption(ParticleTypes.FALLING_DUST, Blocks.GRAVEL.defaultBlockState());
     private static final Vec3 CENTRO = new Vec3(0, .9, 0);
     private static final int CADA = 6; // ticks entre rozaduras
 
-    static void montar(Golem g, ServerLevel l, Montaje como, int tick, int dura) {
+    static void montar(Golem g, ServerLevel l, Turnos turnos, Montaje como, int tick, int dura) {
         if (tick < 0) return;
         switch (como) {
             case EROSION -> erosionar(g, l, tick, dura);
             case BISAGRA -> { if (tick == 0) EfectosPiedra.rodar(g); }
         }
-        if (OrdenMuro.PESADAS.stream().anyMatch(p -> tick == tick(OrdenMuro.de(p, como).llega(), dura))) encajar(g, tick, dura);
+        if (turnos.pesadas().stream().anyMatch(p -> tick == tick(turnos.de(p, como).llega(), dura))) encajar(g, tick, dura);
     }
 
-    static void apilar(Golem g, Montaje como, int tick, int dura) { // al reves: cada losa llega al muro cuando deja el cuerpo
+    static void apilar(Golem g, Turnos turnos, Montaje como, int tick, int dura) { // al reves: cada losa llega al bloque cuando deja el cuerpo
         if (tick == 0) EfectosPiedra.rodar(g);
-        if (OrdenMuro.PESADAS.stream().anyMatch(p -> tick == dura - tick(OrdenMuro.de(p, como).sale(), dura))) encajar(g, tick, dura);
+        if (turnos.pesadas().stream().anyMatch(p -> tick == dura - tick(turnos.de(p, como).sale(), dura))) encajar(g, tick, dura);
+    }
+
+    static void encerrar(Golem g, ServerLevel l, Turnos turnos, int tick, int dura) { // a la par que Encierro
+        int entra = Math.round(dura * Encierro.ENTRA), sale = Math.round(dura * Encierro.SALE);
+        apilar(g, turnos, Montaje.BISAGRA, tick, entra);
+        montar(g, l, turnos, Montaje.BISAGRA, tick - sale, dura - sale);
     }
 
     private static void erosionar(Golem g, ServerLevel l, int tick, int dura) { // cae arenilla mientras rozan
-        if (tick > tick(OrdenMuro.ABRE, dura)) return;
+        if (tick > tick(Orden.ABRE, dura)) return;
         EfectosPiedra.soltar(g, l, ARENILLA, CENTRO, 3, .35);
         if (tick % CADA == 0) EfectosPiedra.sonar(g, SoundEvents.GRAVEL_BREAK, .35F, .6F);
     }
@@ -37,5 +43,5 @@ final class EfectosMuro { // lo que se oye y salta mientras las losas cambian de
 
     static int tick(float x, int dura) { return (int) Math.round(dura * (.5 - Math.sin(Math.asin(1 - 2 * x) / 3))); } // Pliegue va suavizado: esto lo deshace
 
-    private EfectosMuro() {}
+    private EfectosMontar() {}
 }

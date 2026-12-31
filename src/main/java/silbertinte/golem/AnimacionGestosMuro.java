@@ -8,12 +8,16 @@ final class AnimacionGestosMuro { // lo que hace el muro mientras espera
     static final float SUELTO = .3F, EMPUJA = .6F, ENCAJA = .7F; // la losa, de 0 a 1, a la par que CaracterMuro
     private static final float SALE = 4; // en pixeles
 
-    static void mover(GolemModelo m, GestoMuro g, float x) { // x: de 0 a 1
+    private final Montador montador;
+
+    AnimacionGestosMuro(Montador montador) { this.montador = montador; }
+
+    void mover(GolemModelo m, GestoMuro g, float x) { // x: de 0 a 1
         switch (g) {
             case ESCUPIR_EL_TAPON -> Concha.escupir(m, x);
             case MIRARSE_EL_PUNO -> mirarseElPuno(m, x);
             case ENCAJARSE_UN_SILLAR -> encajar(m, x);
-            case HACERSE_EL_MURO -> hacerseElMuro(m, x);
+            case HACERSE_EL_MURO -> Encierro.mover(m, montador, x);
         }
     }
 
@@ -38,14 +42,5 @@ final class AnimacionGestosMuro { // lo que hace el muro mientras espera
         m.torso.zRot += .06F * golpe;
     }
 
-    private static void hacerseElMuro(GolemModelo m, float x) { // se cierra entero y mira a los lados por la rendija
-        AnimacionMontarMuro.mover(m, Montaje.BISAGRA, 1 - tramo(x, 0, .3F) + tramo(x, .74F, 1));
-        float asoma = Mth.smoothstep(tramo(x, .36F, .42F)) * (1 - tramo(x, .66F, .7F));
-        Concha.cerrar(m, -.6F * asoma);
-        m.cabeza.yRot += .3F * Mth.sin(Mth.TWO_PI * tramo(x, .42F, .68F)) * asoma;
-    }
-
     private static float meseta(float x, float entrada) { return Mth.smoothstep(Math.min(1, Math.min(x, 1 - x) / entrada)); }
-
-    private AnimacionGestosMuro() {}
 }

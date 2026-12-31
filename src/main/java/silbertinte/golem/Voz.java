@@ -17,7 +17,7 @@ record Voz(@Nullable Supplier<SoundEvent> paso, @Nullable Supplier<SoundEvent> g
     static Voz de(Tipo tipo, Tamano tamano) {
         if (tipo == Tipo.LEHMLING) return BARRO;
         if (Tipo.brota(tipo)) return Tipo.arrastra(tipo, tamano) ? SAVIA : ARBOL;
-        if (Tipo.bivalvo(tipo, tamano) || Tipo.muro(tipo, tamano)) return LOSA;
+        if (Tipo.bivalvo(tipo, tamano) || Tipo.muro(tipo, tamano) || Tipo.bastion(tipo, tamano)) return LOSA;
         return tamano == Tamano.COLOSO ? COLOSAL : MENUDA;
     }
 }

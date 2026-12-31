@@ -345,6 +345,16 @@ Para salir del reposo no se deshace: se abre, como el bivalvo.
 
 [![del reposo a estar de pie](127-muro-abrirse.webp)](127-muro-abrirse.webp)
 
+El grande es el bastión, un bloque de 2x2x2 con el bivalvo encima. Los costados son los brazos y las esquinas de abajo, los pies:
+
+[![el bastión, apagado y de pie](128-bastion.webp)](128-bastion.webp)
+
+Al despertar sube el vientre, los pies se meten debajo, salen los brazos, se abre el pecho y, al final, la tapa:
+
+[![cómo despierta](129-bastion-despierta.webp)](129-bastion-despierta.webp)
+
+[![reposo, golpes, esperas y trabajo](130-bastion-estados.webp)](130-bastion-estados.webp)
+
 ## Piedra: la familia del bivalvo, por decidir
 
 El pequeño ya es el muro de arriba; ancho, grande y coloso siguen por decidir. Los otros cuatro tamaños, sacados del diminuto: losas, cantos por articulación, cara en la rendija, musgo arriba y tapón. Son bocetos, aún no están en el juego.

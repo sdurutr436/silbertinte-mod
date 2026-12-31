@@ -39,9 +39,10 @@ stateDiagram-v2
 | estado actual y cuenta de ticks | `golem/Maquina` |
 | lo que hace un estado al entrar, durar y salir | `golem/Fase` y las suyas |
 | gestos de la espera: azar, pausas y corte | `golem/Gestos` |
-| tiempos, gestos y ruidos de cada material | `golem/Caracter`; el barro, en `CaracterBarro`; el plata hasta el ancho, en `CaracterBrote`, y el grande y el coloso, en `CaracterArbol`; el de piedra diminuto, en `CaracterBivalvo`, y el pequeño, en `CaracterMuro` |
-| cómo se ven los gestos y el reposo | `golem/Animacion`; el barro, en `AnimacionGestosBarro`; el plata hasta el ancho, en `AnimacionGestosBrote`, y el grande y el coloso, en `AnimacionGestosArbol`; el paso de planta a gólem y la muerte, en `Brotar` y las suyas; el de piedra diminuto, en `AnimacionGestosBivalvo`, y su despertar, en `AnimacionDespertarBivalvo`; el de piedra pequeño, en `AnimacionGestosMuro` y `AnimacionMontarMuro` |
+| tiempos, gestos y ruidos de cada material | `golem/Caracter`; el barro, en `CaracterBarro`; el plata hasta el ancho, en `CaracterBrote`, y el grande y el coloso, en `CaracterArbol`; el de piedra diminuto, en `CaracterBivalvo`; el pequeño, en `CaracterMuro`, y el grande, en `CaracterBastion`, los dos sobre `CaracterLosas` |
+| cómo se ven los gestos y el reposo | `golem/Animacion`; el barro, en `AnimacionGestosBarro`; el plata hasta el ancho, en `AnimacionGestosBrote`, y el grande y el coloso, en `AnimacionGestosArbol`; el paso de planta a gólem y la muerte, en `Brotar` y las suyas; el de piedra diminuto, en `AnimacionGestosBivalvo`, y su despertar, en `AnimacionDespertarBivalvo`; el de piedra pequeño, en `AnimacionGestosMuro` y `AnimacionMontarMuro`, y el grande, en `AnimacionGestosBastion` y `AnimacionMontarBastion`; lo común a los dos, en `AnimacionLosas` |
 | puñetazos y oficios del plata | `AnimacionPunos` y `AnimacionTrabajos`; cuánto tarda en llegar el golpe, en `Caracter.impacto` y `Golpe` |
+| volverse hacia lo que golpea o trabaja | `Encaro`, para todos |
 | rastro de tinta de los que se arrastran | `Rastro` y `GolemRastro` |
 
 ## El bivalvo
@@ -61,7 +62,7 @@ El de piedra pequeño es un muro de dos bloques con el bivalvo encima. Al desper
 
 Para entrar y salir del reposo **se cierra y se abre**, como el bivalvo, con el mismo recorrido, más deprisa y sin desgastarse: las piernas, en V, se juntan, son las dos hiladas de abajo y tapan la piedra de en medio; los hombros giran por delante como puertas y son las otras dos. Al abrirse, los hombros suben los guijarros que cuelgan de ellos.
 
-Cuál de las dos toca lo dice `Montaje`, y los turnos de cada pieza están en `OrdenMuro`.
+Cuál de las dos toca lo dice `Montaje`, y los turnos de cada pieza están en `TurnosMuro`.
 
 La tinta, negra, une las piedras (`Hilo`, el mismo que en el barro) y se estira cuando se separan. Sin sello no hay tinta, y las piedras quedan sueltas.
 
@@ -75,6 +76,19 @@ El pecho son tres losas: la del centro y los dos hombros. Lleva seis guijarros, 
 | hacerse el muro | se cierra entero, mira a los lados por la rendija y se vuelve a levantar |
 
 Pega con un puño cada vez, girando el cuerpo; en los oficios mueve los dos brazos. En reposo es el muro, con el sello encendido en la tapa.
+
+## El bastión
+
+El de piedra grande es un bloque de 2x2x2 con el bivalvo encima, a talla mayor. Se mueve como el muro: al despertar y al apagarse se erosiona, y para el reposo se cierra y se abre. Sus turnos están en `TurnosBastion`: sube el vientre, los pies de las esquinas se deslizan debajo, se separan los costados, que son los brazos, se ladean las dos losas del pecho y se abre la tapa.
+
+| Gesto | Qué hace |
+|---|---|
+| escupir el tapón | como el bivalvo |
+| chocar los brazos | los adelanta y da dos palmadas de piedra |
+| sentarse | aparta los pies, apoya el vientre y mira alrededor |
+| hacerse el bloque | como el muro: se cierra, mira por la rendija y se levanta |
+
+Al golpear, la tinta se estira y el brazo sale despedido hacia delante.
 
 ## Gestos del barro
 
