@@ -5,5 +5,10 @@ final class AnimacionBastion extends AnimacionLosas {
 
     AnimacionBastion() { super(new AnimacionMontarBastion(), Porte.BASTION); }
 
+    @Override public void mover(GolemModelo m, GolemEstado s, Compas c) {
+        super.mover(m, s, c);
+        PiernasBastion.deslizar(m);
+    }
+
     @Override public void gesto(GolemModelo m, int gesto, float hecho) { gestos.mover(m, GestoBastion.values()[gesto], hecho); }
 }

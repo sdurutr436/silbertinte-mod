@@ -34,12 +34,15 @@ final class AnimacionGestosBastion { // lo que hace el bastion mientras espera
         Concha.cerrar(m, .4F * junta * peso);
     }
 
-    private static void sentarse(GolemModelo m, float x) { // aparta los pies y apoya el vientre; mira alrededor
-        float baja = tramo(x, .03F, SENTADO), peso = baja * baja * (1 - Mth.smoothstep(tramo(x, SE_ALZA, 1)));
+    private static void sentarse(GolemModelo m, float x) { // saca las piernas y apoya el vientre; mira alrededor
+        float baja = tramo(x, .03F, SENTADO), peso = baja * (1 - Mth.smoothstep(tramo(x, SE_ALZA, 1)));
+        float aparta = Math.min(1, 2 * peso); // los bloques salen antes de que el vientre llegue abajo
         m.apagar(p -> switch (Turnos.parte(p)) {
-            case "torso", "cintura", "cadera", "pie", "pata" -> peso;
+            case "torso", "cintura", "espalda", "pie" -> peso;
+            case "pata" -> aparta;
             default -> 0;
         });
+        for (String b : PiernasBastion.BLOQUES) PiernasBastion.rodear(m, b, 1 - aparta);
         m.cabeza.yRot += .4F * Mth.sin(Mth.TWO_PI * tramo(x, .35F, .75F)) * peso;
         Concha.cerrar(m, .5F * Mth.sin(Mth.PI * tramo(x, SENTADO, SENTADO + .1F)));
     }

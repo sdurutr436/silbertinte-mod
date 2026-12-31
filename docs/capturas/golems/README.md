@@ -345,15 +345,15 @@ Para salir del reposo no se deshace: se abre, como el bivalvo.
 
 [![del reposo a estar de pie](127-muro-abrirse.webp)](127-muro-abrirse.webp)
 
-El grande es el bastión, un bloque de 2x2x2 con el bivalvo encima. Los costados son los brazos: cada uno guarda dentro una pierna, el bloque claro de la esquina de abajo, y lleva encima una bola. El pecho son las dos losas de delante; las rocas de detrás no se mueven:
+El grande es el bastión, un bloque de 2x2x2 con el bivalvo encima, a su tamaño. Cada piedra mide lo mismo cerrada que abierta. La hilada de abajo, partida en dos, son los pies. Los costados son los brazos: cada uno guarda dentro una pierna, el bloque claro de la esquina de abajo, y lleva encima una bola. El pecho son las dos losas de delante; las rocas de detrás no se mueven:
 
 [![el bastión, apagado y de pie](128-bastion.webp)](128-bastion.webp)
 
-Al despertar sube el vientre, las piernas salen de los brazos y se meten debajo, las bolas ruedan hasta quedar por dentro de los brazos, se levanta un poco el pecho y, al final, la tapa:
+Al despertar sube el vientre, las piernas salen de los brazos y se meten entre los pies y el vientre, las bolas ruedan hasta quedar por dentro de los brazos, se levanta un poco el pecho y, al final, la tapa:
 
 [![cómo despierta](129-bastion-despierta.webp)](129-bastion-despierta.webp)
 
-[![reposo, esperas y trabajo](130-bastion-estados.webp)](130-bastion-estados.webp)
+[![reposo, paso, golpe, esperas y trabajo](130-bastion-estados.webp)](130-bastion-estados.webp)
 
 ## Piedra: la familia del bivalvo, por decidir
 

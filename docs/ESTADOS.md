@@ -79,16 +79,16 @@ Pega con un puño cada vez, girando el cuerpo; en los oficios mueve los dos braz
 
 ## El bastión
 
-El de piedra grande es un bloque de 2x2x2 con el bivalvo encima, a talla mayor. Se mueve como el muro: al despertar y al apagarse se erosiona, y para el reposo se cierra y se abre. Sus turnos están en `TurnosBastion`: sube el vientre; las piernas, un bloque metido en cada brazo, se deslizan debajo; se apartan los brazos, y la bola que llevan encima rueda hasta quedar entre ellos y el pecho; se levantan un poco las dos losas del pecho, solo esas, porque las rocas de detrás siguen posadas, y se abre la tapa.
+El de piedra grande es un bloque de 2x2x2 con el bivalvo encima, a su tamaño. Las piedras son rígidas: miden lo mismo cerradas que abiertas y durante todo el movimiento. Al despertar y al apagarse rozan entre arenilla, y para el reposo se cierra y se abre, más deprisa. Sus turnos están en `TurnosBastion`: sube el vientre; las piernas, un bloque metido en cada brazo, suben y se meten entre el vientre y los pies, que son la hilada de abajo partida en dos (`PiernasBastion`); se apartan los brazos, y la bola que llevan encima rueda hasta quedar entre ellos y el pecho; se levantan un poco las dos losas del pecho, solo esas, porque las rocas de detrás siguen posadas, y se abre la tapa.
 
 | Gesto | Qué hace |
 |---|---|
 | escupir el tapón | como el bivalvo |
 | chocar los brazos | los adelanta y da dos palmadas de piedra |
-| sentarse | aparta los pies, apoya el vientre y mira alrededor |
+| sentarse | saca las piernas, apoya el vientre en los pies y mira alrededor |
 | hacerse el bloque | como el muro: se cierra, mira por la rendija y se levanta |
 
-Al golpear, la tinta se estira y el brazo sale despedido hacia delante.
+Al andar, los pies avanzan planos. Al golpear, la tinta se estira y el brazo sale despedido hacia delante.
 
 ## Gestos del barro
 

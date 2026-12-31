@@ -6,7 +6,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.phys.Vec3;
 
 final class CaracterBastion extends CaracterLosas {
-    private static final Vec3 AGUJERO = new Vec3(.3, 1.77, -.43), MANOS = new Vec3(0, 1.1, .95), SUELO = new Vec3(0, .1, 0); // mirando hacia +z
+    private static final Vec3 AGUJERO = new Vec3(.19, 1.95, -.29), MANOS = new Vec3(0, 1.3, .9), SUELO = new Vec3(0, .1, 0); // mirando hacia +z
 
     CaracterBastion() { super(new TurnosBastion(), 120, 46, 16); }
 
