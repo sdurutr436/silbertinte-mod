@@ -4,7 +4,7 @@ from figuras.cuerpo import LADOS, Cuerpo
 from figuras.recoger import recoger
 from golems.concha import DETRAS as TAPA_DETRAS, GRUESO, concha
 from golems.losas import guijarro, losa
-from golems.munones import FONDO, GORDA, TRONCO, munones, uniones
+from golems.munones import FONDO, TRONCO, munones, uniones
 from golems.patas import patas
 
 CADERA, TALLE = 13.2, 9.5  # talle: lo que mide la losa del tronco

@@ -55,12 +55,6 @@ def blindaje(q):
     return k + (remache & (min(a, b) > 5)) * 1.8
 
 
-def cuarzo(q):
-    a, ancho = (q.x - q.c.x, q.c.w) if q.de_frente else (q.z - q.c.z, q.c.d)
-    borde = np.where(a < 1, 1.3, np.where(a > ancho - 1, -1.1, 0)) if ancho > 1 else .4
-    return borde + ((np.floor(a) + np.floor(q.y)) % 7 == 0) * 1.2
-
-
 def liana(q):
     s = (q.x + q.z + q.y * .55) % 3
     return np.where(s < 1, -.8, np.where(s < 2, .5, .05))
@@ -239,8 +233,8 @@ def musgo(q, tono):  # crece encima de la piedra
 
 
 POR_MATERIAL = {"barrena": barrena, "liana": liana, "capullo": capullo, "espora": espora, "tocon": tocon, "anillos": tocon, "trenza": trenza, "correa": correa, "borde": liso, "tallo": liso, "nervio": liso, **dict.fromkeys(("arcilla", "pecho", "panzon", "lomo", "punio", "faldon"), arcilla), "ojal": liso,
-                **dict.fromkeys(("cuno", "hebilla", "clave", "marca", "chapa"), sellada), **dict.fromkeys(("coraza", "acero"), blindaje),
-                **dict.fromkeys(("hojon", "hojon2", "savia_hoja", "petalo", "pina"), hojon), **dict.fromkeys(("cuarzo", "punta"), cuarzo),
+                **dict.fromkeys(("cuno", "hebilla", "marca", "chapa"), sellada), **dict.fromkeys(("coraza", "acero"), blindaje),
+                **dict.fromkeys(("hojon", "hojon2", "savia_hoja", "petalo", "pina"), hojon),
                 "losa_musgosa": roca.losa_musgosa, "sillar": roca.sillar}
 POR_RAMPA = {"losa": roca.losa, "guijarro": roca.guijarro, "hoja_palida": nervada, "fronda": fronda, **dict.fromkeys(("savia_gris", "savia_azul", "charco"), mojado), "seta": seta, "paja": paja, "pizarra": pizarra, "hierro": hierro, "cobre": cobre, "manta": manta, "lana": lana, "eiche": roble,
              **dict.fromkeys(("barro", "engobe", "cocido", "barniz"), barro), **dict.fromkeys(("piedra", "piedra_clara"), piedra), **dict.fromkeys(("plata", "corteza"), rama),

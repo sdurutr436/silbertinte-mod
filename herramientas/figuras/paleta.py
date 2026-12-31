@@ -54,8 +54,8 @@ RAMPAS = {k: [tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) for h in v.split()] 
 RAMPA_DE = {  # materiales que toman la rampa de otro
     **dict.fromkeys(("panza", "costado", "barriga", "labio", "arcilla", "pecho", "panzon", "lomo", "punio", "faldon"), "barro"), **dict.fromkeys(("mascara", "hebilla", "trenza", "anillos"), "plata"),
     **dict.fromkeys(("hueco_lehm", "hollin", "boca", "cara_bivalva"), "hueco"), "borde": "engobe", "correa": "solapa", "ojal": "engobe", "cuno": "engobe", "fleco": "lana",
-    **dict.fromkeys(("clave", "placa", "pua", "calavera", "mandibula"), "piedra_clara"), "canto": "piedra", **dict.fromkeys(("losa_musgosa", "sillar"), "losa"), **dict.fromkeys(("canto2", "mena"), "pizarra"),
-    **dict.fromkeys(("punta", "geoda"), "cuarzo"), "colada": "basalto", "barrena": "acero_azul",
+    "pua": "piedra_clara", "canto": "piedra", **dict.fromkeys(("losa_musgosa", "sillar"), "losa"), "mena": "pizarra",
+    "colada": "basalto", "barrena": "acero_azul",
     **dict.fromkeys(("grapa", "chapa", "fleje", "hogar", "reja", "careta", "acero", "filo"), "hierro"),
     **dict.fromkeys(("lampara", "ascua", "nucleo", "garfio"), "laton"), **dict.fromkeys(("marca", "tocon"), "madera"), "cara_roble": "eiche",
     **dict.fromkeys(("hojon", "capullo", "morro", "cara_planta"), "hoja_roble"), **dict.fromkeys(("hojon2", "espora", "liana"), "hoja_honda"),
