@@ -10,7 +10,7 @@ from golems.partes import R, canto, cj, placa, pua, sub
 from golems.rostro import rostro
 
 MEDIDAS = {
-    "ancho": dict(lp=8, th=14, tw=17, td=9, lx=5.25, lg=6, hw=8, hh=7, hd=7, hz=-3, sx=12, bg=5, bl=6, bm=7),
+    "grande": dict(lp=7, th=14, tw=20, td=17, lx=6, lg=7, hw=10, hh=8, hd=8, hz=-9, sx=13, bg=7, bl=9, bm=9),
     "coloso": dict(lp=13, th=20, tw=27, td=16, lx=7.5, lg=10, hw=11, hh=9, hd=9, hz=-8.5, sx=18.5, bg=9, bl=11, bm=12)}
 
 
@@ -41,39 +41,37 @@ def zarpas(E, n):
         for i in range(n): cj(E.e[s], x + (i - (n - 1) / 2) * (M.lg + .5) / n, 24 - a, -M.lg / 2 - 2, max(1, M.lg / n - .6), a, 2, "pua")
 
 
-def demoledor(E):
+def acorazado(E):
     t, b, M, yt, yb = E.t, E.b, E.M, E.yt, E.yb
-    w, d, f, hw, hh, hd, hz, g = M.tw, M.td, -M.td / 2, M.hw, M.hh, M.hd, M.hz, M.bg
-    cj(t, 0, yb - 6, 0, w * .6, 7, d - 2, "canto2")
-    canto(t, 0, yt, .5, w + 1, 9, d + 1)
-    for s in (-1, 1): canto(t, s * 4.2, yt + .5, f - .3, 8, 7, 3)
-    for i in range(2):
-        for s in (-1, 1): canto(t, s * 2.7, yt + 8.3 + i * 2.8, f + .6, 5, 3, 2)
-    placa(E, 0, yt + 6.5, f - 2.6, "marca")
-    canto(t, 0, yb - 2, 0, w * .72, 3, d)
-    y = yt + .5
-    canto(b, 0, y - 3, 0, hw + 2, 4, hd, mat="canto2")
-    cj(b, 0, y - hh, hz, hw, hh, hd, "calavera")
-    cj(b, 0, y - hh - .7, hz - .5, hw + 1, 2, hd, "canto")
-    cj(b, 0, y - 2, hz - 1, hw - 2, 3, hd, "mandibula")
-    rostro(E, "calavera", hw, hh, alto=.4)
-    k = b.hija("casco", (0, y - hh, hz))
-    for i in range(3): pua(k, 0, y - hh, hz - 2 + i * 2.5, 2, 4.5 + (i == 1), (-.15 - .3 * i, 0, 0))
+    w, h, d, f, hw, hh, hd, hz, g = M.tw, M.th, M.td, -M.td / 2, M.hw, M.hh, M.hd, M.hz, M.bg
+    canto(t, 0, yt + 1, .5, w, h - 2, d)
+    canto(t, 0, yb - 4, 1, w * .7, 5, d * .8, mat="canto2")
+    for i, (z, l, a, x) in enumerate(((-6, 7, -.12, 18), (0, 7, -.04, 21), (6, 7, .1, 18))):
+        q = t.hija(("losa_der", "losa_izq", "losa_cola")[i], (0, yt + 3, z), (a, 0, 0))
+        cj(q, 0, yt - 1.5 - (i == 1), z, x, 3, l, "placa")
+        cj(q, 0, yt - 2.5 - (i == 1), z + .5, x - 6, 2, l - 1, "placa")
+        for s in (-1, 1):
+            cj(q, s * (x / 2 - .5), yt - .5, z, 3, 7, l - 1, "placa", (0, 0, -s * .22))
+            prisma(q, s * 4.5, yt - 1.5, z + .5, 2 + (i == 1), 5 + 2 * (i == 1), (-.25 - .1 * i, 0, s * .4))
+        prisma(q, 0, yt - 1.5, z + 1, 3, 7 + 2 * (i == 1), (-.35 - .1 * i, 0, 0))
+    placa(E, 0, yb - 3.6, f - 1, "clave")
+    y = yt + 8
+    canto(b, 0, y - 6, -5, hw, 7, 8, mat="canto2")
+    cj(b, 0, y - hh, hz, hw, hh - 1, hd, "calavera")
+    cj(b, 0, y - hh - .7, hz - .7, hw + 2, 2, hd, "placa", (.1, 0, 0))
+    cj(b, 0, y - 3, hz - 1.6, hw - 2, 4, hd, "mandibula")
+    for s in (-1, 1): pua(b, s * 4, y - 1.5, hz - hd / 2 - .5, 2, 5, (.25, 0, s * .1))
+    rostro(E, "calavera", hw, hh - 1, alto=.4)
     for s in E.a:
         x = s * M.sx
-        canto(E.a[s], x, yt - 2, 0, 9, 8, 9)
-        canto(E.a[s], x, yt + 5, 0, g, 4, g, mat="canto2")
-        for r in ((0, 0, s * .45), (-.9, 0, s * .7), (.9, 0, s * .7)): pua(E.a[s], x, yt + 2, 0, 2, 7.5, r)
-    x, m = -M.sx, E.m[-1]
-    cj(m, x, E.ym - 1, 0, 4, 4, 4, "canto2")
-    canto(m, x, E.ym + 2, 0, 9, 9, 9)
-    for r in ((0, 0, math.pi), (math.pi / 2, 0, 0), (-math.pi / 2, 0, 0), (0, 0, math.pi / 2), (0, 0, -math.pi / 2), (math.pi * .75, 0, .5), (math.pi * .75, 0, -.5), (-math.pi * .75, 0, .5), (-math.pi * .75, 0, -.5), (1.1, 0, .7), (1.1, 0, -.7)):
-        pua(m, x, E.ym + 6.5, 0, 2, 7, r)
-    x, m = -x, E.m[1]
-    canto(m, x, E.ym - 1, 0, 6, 5, 6, mat="canto2")
-    canto(m, x, E.ym + 3, -.5, 9, 7, 9)
-    for i in range(4): canto(m, x + (i - 1.5) * 2.3, E.ym + 5, -5, 2, 4, 2)
-    return (0, y - hh - .5, hz, 1.2), (0, yt + 1.5, d / 2 + 1, 1.35), (0, y, hz * .6, 1.3)
+        canto(E.a[s], x, yt - .5, -1, 9, 8, 10)
+        cj(E.a[s], x + s * 1.5, yt - 1.5, -1, 8, 3, 11, "placa", (0, 0, s * .3))
+        canto(E.a[s], x, yt + 6, -1, g, 5, g, mat="canto2")
+        canto(E.m[s], x, E.ym - 1, -1, 8, 5, 8)
+        canto(E.m[s], x, E.ym + 3, -1.5, 10, 7, 11)
+        cj(E.m[s], x + s * 4, E.ym + 1, -1, 3, 7, 8, "placa", (0, 0, -s * .1))
+        for i in range(3): canto(E.m[s], x + (i - 1) * 3.2, E.ym + 6, -7, 3, 4, 3, mat="pua")
+    return (0, y - hh - .4, hz, 1.45), (0, yt + 1, d / 2 + 2.4, 1.5), (0, y - 1, f - .5, 1.5)
 
 
 def rey_geoda(E):
@@ -117,8 +115,8 @@ def rey_geoda(E):
     return (0, y - hh - .3, hz, 1.65), (0, yt + 6, d / 2 + 3, 1.9), (0, y + .5, hz * .6, 1.9)
 
 
-FIGURAS = {"ancho": demoledor, "coloso": rey_geoda}
-DE_LOSA = {"diminuto": bivalvo, "pequeno": lambda: muro("parejo"), "grande": bastion}
+FIGURAS = {"grande": acorazado, "coloso": rey_geoda}
+DE_LOSA = {"diminuto": bivalvo, "pequeno": lambda: muro("parejo"), "ancho": bastion}
 MUROS = {f"steinriese_pequeno_{m}": lambda m=m: muro(m) for m in MODELOS if m != "parejo"}  # como en Variante.java
 
 
@@ -131,4 +129,4 @@ def piedra(tam):
     c.marcas += [("mandibula", "frente", lambda i, j: 0 if j == 0 or j == 1 and i % 2 else 6 if j == 1 else None),
                  ("geoda", "frente", lambda i, j: "luz" if (i * 3 + j * 5) % 4 == 0 else "tenue")]
     c.marcas += [("punta", q, lambda i, j: "tenue") for q in ("frente", "dorso", "lado", "lado2", "arriba")]
-    return acabar(E, *ropa, torso=.3, brazo=-.35, cabeza=.4)
+    return acabar(E, *ropa, torso=.1 if tam == "grande" else .3, brazo=-.1 if tam == "grande" else -.35, cabeza=.4)

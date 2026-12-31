@@ -1,6 +1,6 @@
 {
  "type": "minecraft:function",
- "function": "silbertinte:pruebabastionsolo_el_grande",
+ "function": "silbertinte:pruebabastionsolo_el_ancho",
  "environment": "minecraft:default",
  "structure": "silbertinte:golem_llano",
  "max_ticks": 100,

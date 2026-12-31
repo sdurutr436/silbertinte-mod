@@ -190,7 +190,7 @@ La velocidad es la de su tamaño normal; cambia poco con los demás.
 |---|---|---|---|---|---|
 | Barro | tarro de galletas | ánfora con asas | crátera de asas anchas | tinaja redonda atada con sogas, de puños enormes | guerrero haniwa de hombros en punta, con una grieta de luz |
 | Plata | semilla que germina, con la cáscara en la cabeza | brote: bola de savia con una hoja que lleva el sello | bola de savia con un tocón por casco | brinzal: barriga de savia entre ramas, piernas de raíz y puños de savia | árbol joven: la bola vive en el hueco del tronco; manos de savia agarrada por raíces |
-| Piedra | erizo de cristales | estalactita, con lanzas por brazos | demoledor, con maza de pinchos | acorazado, a cuatro patas | rey geoda |
+| Piedra | bivalvo: dos losas con bisagra | muro de losas con el bivalvo encima | bastión: un bloque de 2x2x1 que se abre, con el bivalvo encima | acorazado, a cuatro patas | rey geoda |
 | Roble | seta | flor carnívora, con cepo y látigo | piña | cañón, con dos troncos al hombro | señor del roble |
 | Minero | vigía, con ojos de buey y broca | cuchilla, con pico y martillo | fauces, con la boca en el pecho | clamor, con un horno por boca | rey de la forja |
 | Barrenero | gorila flaco con brocas por cabeza y brazos | = | = | = | = |

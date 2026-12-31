@@ -20,7 +20,7 @@ public final class PruebaBastion {
 
     private static Golem bastion(GameTestHelper h) {
         Golem g = h.spawn(Golems.entidad(Tipo.STEINRIESE), SITIO);
-        g.setTamano(Tamano.GRANDE);
+        g.setTamano(Tamano.ANCHO);
         return g;
     }
 
@@ -70,8 +70,8 @@ public final class PruebaBastion {
     }
 
     @GameTest(structure = "silbertinte:golem_llano")
-    public static void soloElGrande(GameTestHelper h) {
-        for (Tamano t : Tamano.values()) h.assertTrue((Caracter.de(Tipo.STEINRIESE, t) == Caracter.BASTION) == (t == Tamano.GRANDE), "bastion: " + t);
+    public static void soloElAncho(GameTestHelper h) {
+        for (Tamano t : Tamano.values()) h.assertTrue((Caracter.de(Tipo.STEINRIESE, t) == Caracter.BASTION) == (t == Tamano.ANCHO), "bastion: " + t);
         h.assertTrue(Caracter.BASTION.reposa() && Caracter.BASTION.gestos() >= 3, "reposo y tres gestos");
         h.succeed();
     }

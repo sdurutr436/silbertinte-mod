@@ -337,7 +337,7 @@ Las dos láminas de arriba son de una versión anterior, con dedos y otra coloca
 | zurdo | 2 | 4 |
 | manco | 5 | 1 |
 
-Al despertar se erosiona: las piedras se gastan al deslizarse unas sobre otras y se rehacen en su sitio.
+Al despertar se erosiona: las piedras rozan al deslizarse unas sobre otras hasta su sitio, sin cambiar de tamaño.
 
 [![se erosiona y se desliza](126-muro-erosion.webp)](126-muro-erosion.webp)
 
@@ -345,7 +345,7 @@ Para salir del reposo no se deshace: se abre, como el bivalvo.
 
 [![del reposo a estar de pie](127-muro-abrirse.webp)](127-muro-abrirse.webp)
 
-El grande es el bastión, un bloque de 2x2x2 con el bivalvo encima, a su tamaño. Cada piedra mide lo mismo cerrada que abierta. La hilada de abajo, partida en dos, son los pies. Los costados son los brazos: cada uno guarda dentro una pierna, el bloque claro de la esquina de abajo, y lleva encima una bola. El pecho son las dos losas de delante; las rocas de detrás no se mueven:
+El ancho es el bastión, un bloque de 2x2x1 con el bivalvo encima, a su tamaño. Cada piedra mide lo mismo cerrada que abierta. La hilada de abajo, partida en dos, son los pies. Los costados son los brazos: cada uno guarda dentro una pierna, el bloque claro de la esquina de abajo, y lleva encima una bola. El pecho son las dos losas de delante; las rocas de detrás no se mueven:
 
 [![el bastión, apagado y de pie](128-bastion.webp)](128-bastion.webp)
 
@@ -357,7 +357,7 @@ Al despertar sube el vientre, las piernas salen de los brazos y se meten entre l
 
 ## Piedra: la familia del bivalvo, por decidir
 
-El pequeño ya es el muro de arriba; ancho, grande y coloso siguen por decidir. Los otros cuatro tamaños, sacados del diminuto: losas, cantos por articulación, cara en la rendija, musgo arriba y tapón. Son bocetos, aún no están en el juego.
+El pequeño ya es el muro de arriba y el ancho, el bastión; grande y coloso siguen por decidir. Los otros cuatro tamaños, sacados del diminuto: losas, cantos por articulación, cara en la rendija, musgo arriba y tapón. Son bocetos, aún no están en el juego.
 
 [![los cinco tamaños](119-piedra-familia-bivalvo.webp)](119-piedra-familia-bivalvo.webp)
 

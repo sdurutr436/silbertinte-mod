@@ -39,8 +39,8 @@ stateDiagram-v2
 | estado actual y cuenta de ticks | `golem/Maquina` |
 | lo que hace un estado al entrar, durar y salir | `golem/Fase` y las suyas |
 | gestos de la espera: azar, pausas y corte | `golem/Gestos` |
-| tiempos, gestos y ruidos de cada material | `golem/Caracter`; el barro, en `CaracterBarro`; el plata hasta el ancho, en `CaracterBrote`, y el grande y el coloso, en `CaracterArbol`; el de piedra diminuto, en `CaracterBivalvo`; el pequeño, en `CaracterMuro`, y el grande, en `CaracterBastion`, los dos sobre `CaracterLosas` |
-| cómo se ven los gestos y el reposo | `golem/Animacion`; el barro, en `AnimacionGestosBarro`; el plata hasta el ancho, en `AnimacionGestosBrote`, y el grande y el coloso, en `AnimacionGestosArbol`; el paso de planta a gólem y la muerte, en `Brotar` y las suyas; el de piedra diminuto, en `AnimacionGestosBivalvo`, y su despertar, en `AnimacionDespertarBivalvo`; el de piedra pequeño, en `AnimacionGestosMuro` y `AnimacionMontarMuro`, y el grande, en `AnimacionGestosBastion` y `AnimacionMontarBastion`; lo común a los dos, en `AnimacionLosas` |
+| tiempos, gestos y ruidos de cada material | `golem/Caracter`; el barro, en `CaracterBarro`; el plata hasta el ancho, en `CaracterBrote`, y el grande y el coloso, en `CaracterArbol`; el de piedra diminuto, en `CaracterBivalvo`; el pequeño, en `CaracterMuro`, y el ancho, en `CaracterBastion`, los dos sobre `CaracterLosas` |
+| cómo se ven los gestos y el reposo | `golem/Animacion`; el barro, en `AnimacionGestosBarro`; el plata hasta el ancho, en `AnimacionGestosBrote`, y el grande y el coloso, en `AnimacionGestosArbol`; el paso de planta a gólem y la muerte, en `Brotar` y las suyas; el de piedra diminuto, en `AnimacionGestosBivalvo`, y su despertar, en `AnimacionDespertarBivalvo`; el de piedra pequeño, en `AnimacionGestosMuro` y `AnimacionMontarMuro`, y el ancho, en `AnimacionGestosBastion` y `AnimacionMontarBastion`; lo común a los dos, en `AnimacionLosas` |
 | puñetazos y oficios del plata | `AnimacionPunos` y `AnimacionTrabajos`; cuánto tarda en llegar el golpe, en `Caracter.impacto` y `Golpe` |
 | volverse hacia lo que golpea o trabaja | `Encaro`, para todos |
 | rastro de tinta de los que se arrastran | `Rastro` y `GolemRastro` |
@@ -58,9 +58,9 @@ Anda rodando sobre el guijarro de delante. Muerde y trabaja con la tapa. Mientra
 
 ## El muro
 
-El de piedra pequeño es un muro de dos bloques con el bivalvo encima. Al despertar tiembla, asoma los ojos y **se erosiona**: entre arenilla, las piedras se gastan al deslizarse unas sobre otras y se rehacen en su sitio, primero las piernas, luego los hombros y tras ellos los guijarros. Al final abre la tapa. Al apagarse hace lo mismo al revés.
+El de piedra pequeño es un muro de dos bloques con el bivalvo encima. Al despertar tiembla, asoma los ojos y **se erosiona**: entre arenilla, las piedras rozan al deslizarse unas sobre otras hasta su sitio, sin cambiar de tamaño, primero las piernas, luego los hombros y tras ellos los guijarros. Al final abre la tapa. Al apagarse hace lo mismo al revés.
 
-Para entrar y salir del reposo **se cierra y se abre**, como el bivalvo, con el mismo recorrido, más deprisa y sin desgastarse: las piernas, en V, se juntan, son las dos hiladas de abajo y tapan la piedra de en medio; los hombros giran por delante como puertas y son las otras dos. Al abrirse, los hombros suben los guijarros que cuelgan de ellos.
+Para entrar y salir del reposo **se cierra y se abre**, como el bivalvo, con el mismo recorrido, más deprisa y sin arenilla: las piernas, en V, se juntan, son las dos hiladas de abajo y tapan la piedra de en medio; los hombros giran por delante como puertas y son las otras dos. Al abrirse, los hombros suben los guijarros que cuelgan de ellos.
 
 Cuál de las dos toca lo dice `Montaje`, y los turnos de cada pieza están en `TurnosMuro`.
 
@@ -79,7 +79,7 @@ Pega con un puño cada vez, girando el cuerpo; en los oficios mueve los dos braz
 
 ## El bastión
 
-El de piedra grande es un bloque de 2x2x2 con el bivalvo encima, a su tamaño. Las piedras son rígidas: miden lo mismo cerradas que abiertas y durante todo el movimiento. Al despertar y al apagarse rozan entre arenilla, y para el reposo se cierra y se abre, más deprisa. Sus turnos están en `TurnosBastion`: sube el vientre; las piernas, un bloque metido en cada brazo, suben y se meten entre el vientre y los pies, que son la hilada de abajo partida en dos (`PiernasBastion`); se apartan los brazos, y la bola que llevan encima rueda hasta quedar entre ellos y el pecho; se levantan un poco las dos losas del pecho, solo esas, porque las rocas de detrás siguen posadas, y se abre la tapa.
+El de piedra ancho es un bloque de 2x2x1 con el bivalvo encima, a su tamaño. Las piedras son rígidas: miden lo mismo cerradas que abiertas y durante todo el movimiento. Al despertar y al apagarse rozan entre arenilla, y para el reposo se cierra y se abre, más deprisa. Sus turnos están en `TurnosBastion`: sube el vientre; las piernas, un bloque metido en cada brazo, suben y se meten entre el vientre y los pies, que son la hilada de abajo partida en dos (`PiernasBastion`); se apartan los brazos, y la bola que llevan encima rueda hasta quedar entre ellos y el pecho; se levantan un poco las dos losas del pecho, solo esas, porque las rocas de detrás siguen posadas, y se abre la tapa.
 
 | Gesto | Qué hace |
 |---|---|

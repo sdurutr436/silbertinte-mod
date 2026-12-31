@@ -16,6 +16,10 @@ final class AnimacionSteinriese implements Animacion {
         m.torso.y += (pisa * 1.6F - aire * .3F) * m.k;
         m.brazos(-Mth.cos(fase) * paso * .3F, Mth.cos(fase) * paso * .5F);
         m.mirar(s, .45F);
+        float eriza = aire * .015F + pisa * .04F + .22F * golpe;
+        m.pieza("losa_der").xRot += eriza;
+        m.pieza("losa_izq").xRot -= eriza * .5F;
+        m.pieza("losa_cola").xRot -= eriza * 1.4F;
         if (s.accion <= 0) return;
         float alza = s.alza();
         m.brazoDer.xRot -= 2.2F * alza;

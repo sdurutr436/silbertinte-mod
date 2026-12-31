@@ -1,11 +1,11 @@
-"""Piedra grande: un bloque de 2x2x2 con el bivalvo encima. Cada piedra mide lo mismo cerrada que abierta: solo cambia de sitio."""
+"""Piedra ancho: un bloque de 2x2x1 con el bivalvo encima. Cada piedra mide lo mismo cerrada que abierta: solo cambia de sitio."""
 from figuras.cuerpo import LADOS, Cuerpo
 from figuras.recoger import recoger
 from golems.concha import DETRAS as TAPA_DETRAS, GRUESO, concha
 from golems.losas import guijarro, losa
 
 SUELO, ANCHO = 24, 18
-DELANTE, DETRAS = -8, 12  # el cuerpo queda algo atras, para que el pecho no tape la cara
+DELANTE, DETRAS = -8, 8
 FONDO, MEDIO = DETRAS - DELANTE, (DELANTE + DETRAS) / 2
 PIE, VIENTRE, PECHO = 6, 7, 8  # altos de cada hilada, de abajo arriba
 PIERNA = (4, 4, 8)  # el bloque que duerme en la muesca del brazo
@@ -43,7 +43,7 @@ def vientre(t):
 def espalda(t):  # las rocas de detras no se levantan: siguen posadas en el vientre
     y, z, fondo = CINTURA - PECHO, DETRAS - (FONDO - HONDO) / 2, FONDO - HONDO
     q = t.hija("espalda", (0, y + BOLA / 2, z))  # a la altura de la bola, para que no asome la tinta
-    losa(q, -3.5, y, z, 11, PECHO, fondo, "losa_musgosa", ((-3, 3, 6, 5, 3, 2),))
+    losa(q, -3.5, y, z, 11, PECHO, fondo, "losa_musgosa", ((-3, 3, fondo / 2, 5, 3, 2),))
     losa(q, 5.5, y + 1, z - .5, 7, PECHO - 1, fondo - 1, "losa_musgosa")
     return {q.nombre: (q.pivote, (0, CERRADO + BOLA / 2, z), NADA)}
 
