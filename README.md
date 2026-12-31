@@ -184,7 +184,7 @@ La velocidad es la de su tamaño normal; cambia poco con los demás.
 
 **Crecer**: en la mesa, el gólem con 2, 4, 6 u 8 de su material pasa al tamaño siguiente. El material es bloque de arcilla, tablones de plata, piedra, tronco de roble, pizarra profunda (también en roca) o lingote de cobre.
 
-**Aspecto**. Cada tipo tiene un modelo propio en cada tamaño. La plata sigue las fases de un árbol: cuanto más grande, menos savia y más madera ([cómo se diseñó](docs/PLATA.md)).
+**Aspecto**. Cada tipo tiene un modelo propio en cada tamaño. La plata sigue las fases de un árbol: cuanto más grande, menos savia y más madera ([cómo se diseñó](docs/PLATA.md)). La piedra añade rocas con cada tamaño ([cómo se diseñó](docs/PIEDRA.md)).
 
 | Gólem | Diminuto | Pequeño | Ancho | Grande | Coloso |
 |---|---|---|---|---|---|

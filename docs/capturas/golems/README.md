@@ -229,6 +229,8 @@ Estados que faltaban por enseñar: combate, oficios, golpe recibido y levantarse
 
 ## Piedra: punto de partida
 
+La historia completa del diseño está en [PIEDRA.md](../../PIEDRA.md).
+
 En el juego: despiertos, tras 40 segundos sin nada que hacer, apagados y de noche.
 
 [![la piedra antes](103-piedra-antes.webp)](103-piedra-antes.webp)
@@ -243,7 +245,7 @@ El golpe hiere antes de que baje el brazo.
 
 ### Veinte propuestas
 
-Cuatro por tamaño, sin elegir todavía. Bocetos de fuera del juego.
+Cuatro por tamaño. Bocetos de fuera del juego, descartados.
 
 [![propuestas](106-piedra-propuestas.webp)](106-piedra-propuestas.webp)
 
@@ -276,7 +278,7 @@ Por detrás.
 
 ### Otras veinte, al azar
 
-Sin tamaño fijo y sin elegir todavía.
+Sin tamaño fijo. Descartadas; quedó el acabado en roca de las últimas.
 
 [![al azar](108-piedra-al-azar.webp)](108-piedra-al-azar.webp)
 
@@ -301,6 +303,12 @@ Por detrás.
 
 [![por detrás, 21 a 30](114-piedra-roca-21-30-dorso.webp)](114-piedra-roca-21-30-dorso.webp)
 [![por detrás, 31 a 40](115-piedra-roca-31-40-dorso.webp)](115-piedra-roca-31-40-dorso.webp)
+
+## Piedra: los dibujos
+
+De arriba abajo: el bivalvo, el muro y el bastión. El último está rotulado 2x2x2, pero es el de 2x2x1.
+
+[![los tres dibujos](140-piedra-dibujos.webp)](140-piedra-dibujos.webp)
 
 ## Piedra diminuto: el bivalvo
 
@@ -340,6 +348,10 @@ Las dos láminas de arriba son de una versión anterior, con dedos y otra coloca
 Al despertar se erosiona: las piedras rozan al deslizarse unas sobre otras hasta su sitio, sin cambiar de tamaño.
 
 [![se erosiona y se desliza](126-muro-erosion.webp)](126-muro-erosion.webp)
+
+Antes se probaron dos formas de montarse, a estallido y por erosión. El estallido se descartó:
+
+[![las dos formas de montarse](141-muro-montajes.webp)](141-muro-montajes.webp)
 
 Para salir del reposo no se deshace: se abre, como el bivalvo.
 
@@ -392,19 +404,23 @@ Cómo despiertan. Las piedras se rodean unas a otras para no cruzarse:
 
 [![golpe, trabajo, esperas y reposo](138-cumulos-estados.webp)](138-cumulos-estados.webp)
 
+Oficios, un golpe recibido, apagarse y caer:
+
+[![oficios, golpe, apagarse y caer](142-cumulos-oficios.webp)](142-cumulos-oficios.webp)
+
 Los cinco tamaños en el juego:
 
 [![los cinco de piedra](139-piedra-familia.webp)](139-piedra-familia.webp)
 
-## Piedra: la familia del bivalvo, por decidir
+## Piedra: bocetos a partir del bivalvo
 
-El pequeño ya es el muro de arriba y el ancho, el bastión; grande y coloso siguen por decidir. Los otros cuatro tamaños, sacados del diminuto: losas, cantos por articulación, cara en la rendija, musgo arriba y tapón. Son bocetos, aún no están en el juego.
+Los otros cuatro tamaños, sacados del diminuto: losas, cantos por articulación, cara en la rendija, musgo arriba y tapón. Son bocetos y no llegaron al juego.
 
 [![los cinco tamaños](119-piedra-familia-bivalvo.webp)](119-piedra-familia-bivalvo.webp)
 
 ### Otras ocho ideas
 
-También a partir del bivalvo, dos por tamaño, con mecanismos vistos en figuras de tierra, metal y cristal. Bocetos sin elegir todavía.
+También a partir del bivalvo, dos por tamaño, con mecanismos vistos en figuras de tierra, metal y cristal. Bocetos descartados.
 
 [![otras ocho ideas](120-piedra-bivalvo-otras-ideas.webp)](120-piedra-bivalvo-otras-ideas.webp)
 
@@ -421,7 +437,7 @@ También a partir del bivalvo, dos por tamaño, con mecanismos vistos en figuras
 
 ### Con manos
 
-Todos ayudan al jugador, así que todos llevan al menos una mano: palma de losa, tres dedos y pulgar de guijarro, la misma pieza a distinto tamaño. Al recogerse cierran el puño. La geoda las saca por la rendija y las guarda dentro, y el diminuto, al final, no lleva; el carnero anda sobre ellas; tenazas lleva una mano y una pinza. Bocetos, aún no están en el juego.
+Los mismos bocetos con al menos una mano: palma de losa, tres dedos y pulgar de guijarro, la misma pieza a distinto tamaño. Al recogerse cierran el puño. La geoda las saca por la rendija y las guarda dentro, y el diminuto, al final, no lleva; el carnero anda sobre ellas; tenazas lleva una mano y una pinza. Tampoco se construyeron.
 
 [![la familia, con manos](121-piedra-manos-familia.webp)](121-piedra-manos-familia.webp)
 
