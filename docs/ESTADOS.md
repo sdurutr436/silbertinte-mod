@@ -79,7 +79,7 @@ Pega con un puño cada vez, girando el cuerpo; en los oficios mueve los dos braz
 
 ## El bastión
 
-El de piedra grande es un bloque de 2x2x2 con el bivalvo encima, a talla mayor. Se mueve como el muro: al despertar y al apagarse se erosiona, y para el reposo se cierra y se abre. Sus turnos están en `TurnosBastion`: sube el vientre, los pies de las esquinas se deslizan debajo, se separan los costados, que son los brazos, se ladean las dos losas del pecho y se abre la tapa.
+El de piedra grande es un bloque de 2x2x2 con el bivalvo encima, a talla mayor. Se mueve como el muro: al despertar y al apagarse se erosiona, y para el reposo se cierra y se abre. Sus turnos están en `TurnosBastion`: sube el vientre; las piernas, un bloque metido en cada brazo, se deslizan debajo; se apartan los brazos, y la bola que llevan encima rueda hasta quedar entre ellos y el pecho; se levantan un poco las dos losas del pecho, solo esas, porque las rocas de detrás siguen posadas, y se abre la tapa.
 
 | Gesto | Qué hace |
 |---|---|

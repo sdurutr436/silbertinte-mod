@@ -166,16 +166,17 @@ final class GolemModelle {
                 suma(pieza.apply("torso"), (float) peso.applyAsDouble("torso"), 0F, 3.2F, 0F, 0F, -0F, 0F);
                 suma(pieza.apply("cintura"), (float) peso.applyAsDouble("cintura"), 0F, -2F, 0F, 0F, -0F, 0F);
                 suma(pieza.apply("cadera"), (float) peso.applyAsDouble("cadera"), 0F, 2.8F, 0F, 0F, -0F, 0F);
+                suma(pieza.apply("espalda"), (float) peso.applyAsDouble("espalda"), 0F, -2F, 0F, 0F, -0F, 0F);
                 suma(pieza.apply("pecho_der"), (float) peso.applyAsDouble("pecho_der"), 0.2F, 0F, 0F, 0F, -0F, 0.13F);
-                suma(pieza.apply("codo_der"), (float) peso.applyAsDouble("codo_der"), 1.2F, 9.4F, -4F, 0F, -0F, 0F);
-                suma(pieza.apply("puno_der"), (float) peso.applyAsDouble("puno_der"), 4.5F, -0.5F, 0F, 0F, -0F, 0F);
-                suma(pieza.apply("pata_der"), (float) peso.applyAsDouble("pata_der"), 1F, 2F, 0F, 0F, -0F, 0F);
-                suma(pieza.apply("pie_der"), (float) peso.applyAsDouble("pie_der"), -7F, 0F, -2F, 0F, -0F, 0F);
+                suma(pieza.apply("codo_der"), (float) peso.applyAsDouble("codo_der"), 0.5F, -2.5F, 2.5F, 0F, -0F, 0F);
+                suma(pieza.apply("puno_der"), (float) peso.applyAsDouble("puno_der"), 4.5F, 3.5F, 0F, 0F, -0F, 0F);
+                suma(pieza.apply("pata_der"), (float) peso.applyAsDouble("pata_der"), 0.5F, 2F, 0F, 0F, -0F, 0F);
+                suma(pieza.apply("pie_der"), (float) peso.applyAsDouble("pie_der"), -7.5F, 0F, -0.5F, 0F, -0F, 0F);
                 suma(pieza.apply("pecho_izq"), (float) peso.applyAsDouble("pecho_izq"), -0.2F, 0F, 0F, 0F, -0F, -0.13F);
-                suma(pieza.apply("codo_izq"), (float) peso.applyAsDouble("codo_izq"), -1.2F, 9.4F, -4F, 0F, -0F, 0F);
-                suma(pieza.apply("puno_izq"), (float) peso.applyAsDouble("puno_izq"), -4.5F, -0.5F, 0F, 0F, -0F, 0F);
-                suma(pieza.apply("pata_izq"), (float) peso.applyAsDouble("pata_izq"), -1F, 2F, 0F, 0F, -0F, 0F);
-                suma(pieza.apply("pie_izq"), (float) peso.applyAsDouble("pie_izq"), 7F, 0F, -2F, 0F, -0F, 0F);
+                suma(pieza.apply("codo_izq"), (float) peso.applyAsDouble("codo_izq"), -0.5F, -2.5F, 2.5F, 0F, -0F, 0F);
+                suma(pieza.apply("puno_izq"), (float) peso.applyAsDouble("puno_izq"), -4.5F, 3.5F, 0F, 0F, -0F, 0F);
+                suma(pieza.apply("pata_izq"), (float) peso.applyAsDouble("pata_izq"), -0.5F, 2F, 0F, 0F, -0F, 0F);
+                suma(pieza.apply("pie_izq"), (float) peso.applyAsDouble("pie_izq"), 7.5F, 0F, -0.5F, 0F, -0F, 0F);
             }
             case "steinriese_coloso" -> {
                 suma(pieza.apply("pierna_der"), (float) peso.applyAsDouble("pierna_der"), 0F, 0.763F, 0F, -0.5F, 0F, 0F);
@@ -612,16 +613,16 @@ final class GolemModelle {
             case "steinriese_grande" -> List.of(
                 new Hilo(new Hilo.Nudo(List.of("torso", "cadera"), 0F, 3.4F, 0F), new Hilo.Nudo(List.of("torso", "cintura"), 0F, 2.6F, 0F), 11.2F, 2F),
                 new Hilo(new Hilo.Nudo(List.of("torso", "cintura"), 0F, 2F, -0.3F), new Hilo.Nudo(List.of("torso", "cabeza"), 0F, 0.1F, -0.3F), 6F, 10.9F),
-                new Hilo(new Hilo.Nudo(List.of("torso", "cintura"), -4.6F, 2F, 0F), new Hilo.Nudo(List.of("torso", "pecho_der"), 0.6F, 1.5F, 0F), 7F, 6F),
-                new Hilo(new Hilo.Nudo(List.of("torso", "pecho_der"), -3F, 0.5F, 0F), new Hilo.Nudo(List.of("torso", "brazo_der", "codo_der"), 0F, 0F, 0F), 2.1F, 3.8F),
-                new Hilo(new Hilo.Nudo(List.of("torso", "brazo_der", "codo_der"), 0F, 0F, 0F), new Hilo.Nudo(List.of("torso", "brazo_der", "antebrazo_der", "puno_der"), 1.5F, -2.5F, 0F), 2.1F, 3.5F),
-                new Hilo(new Hilo.Nudo(List.of("torso", "cadera"), -5F, 4F, 0F), new Hilo.Nudo(List.of("pierna_der", "pata_der"), 0F, -0.5F, 0F), 2.8F, 2.5F),
-                new Hilo(new Hilo.Nudo(List.of("pierna_der", "pata_der"), 0F, 0.5F, 0F), new Hilo.Nudo(List.of("pierna_der", "espinilla_der", "pie_der"), 0F, 0F, 1F), 2.8F, 2.5F),
-                new Hilo(new Hilo.Nudo(List.of("torso", "cintura"), 4.6F, 2F, 0F), new Hilo.Nudo(List.of("torso", "pecho_izq"), -0.6F, 1.5F, 0F), 7F, 6F),
-                new Hilo(new Hilo.Nudo(List.of("torso", "pecho_izq"), 3F, 0.5F, 0F), new Hilo.Nudo(List.of("torso", "brazo_izq", "codo_izq"), 0F, 0F, 0F), 2.1F, 3.8F),
-                new Hilo(new Hilo.Nudo(List.of("torso", "brazo_izq", "codo_izq"), 0F, 0F, 0F), new Hilo.Nudo(List.of("torso", "brazo_izq", "antebrazo_izq", "puno_izq"), -1.5F, -2.5F, 0F), 2.1F, 3.5F),
-                new Hilo(new Hilo.Nudo(List.of("torso", "cadera"), 5F, 4F, 0F), new Hilo.Nudo(List.of("pierna_izq", "pata_izq"), 0F, -0.5F, 0F), 2.8F, 2.5F),
-                new Hilo(new Hilo.Nudo(List.of("pierna_izq", "pata_izq"), 0F, 0.5F, 0F), new Hilo.Nudo(List.of("pierna_izq", "espinilla_izq", "pie_izq"), 0F, 0F, 1F), 2.8F, 2.5F));
+                new Hilo(new Hilo.Nudo(List.of("torso", "cintura"), -5.1F, 2F, -6F), new Hilo.Nudo(List.of("torso", "pecho_der"), 0.1F, 1.5F, 0.5F), 5.6F, 6F),
+                new Hilo(new Hilo.Nudo(List.of("torso", "espalda"), -7F, 2F, -2.5F), new Hilo.Nudo(List.of("torso", "brazo_der", "codo_der"), 0.5F, 0F, 0F), 2.8F, 4.5F),
+                new Hilo(new Hilo.Nudo(List.of("torso", "brazo_der", "codo_der"), -0.5F, 0F, 0F), new Hilo.Nudo(List.of("torso", "brazo_der", "antebrazo_der", "puno_der"), 2.5F, -2F, 2F), 2.8F, 3F),
+                new Hilo(new Hilo.Nudo(List.of("torso", "cadera"), -4.5F, 4F, 0F), new Hilo.Nudo(List.of("pierna_der", "pata_der"), 0F, 0F, 0F), 2.1F, 3F),
+                new Hilo(new Hilo.Nudo(List.of("pierna_der", "pata_der"), 0F, 0F, 0F), new Hilo.Nudo(List.of("pierna_der", "espinilla_der", "pie_der"), 0F, 0F, 1F), 2.1F, 3F),
+                new Hilo(new Hilo.Nudo(List.of("torso", "cintura"), 5.1F, 2F, -6F), new Hilo.Nudo(List.of("torso", "pecho_izq"), -0.1F, 1.5F, 0.5F), 5.6F, 6F),
+                new Hilo(new Hilo.Nudo(List.of("torso", "espalda"), 7F, 2.5F, -2.5F), new Hilo.Nudo(List.of("torso", "brazo_izq", "codo_izq"), -0.5F, 0.5F, 0F), 2.8F, 4.5F),
+                new Hilo(new Hilo.Nudo(List.of("torso", "brazo_izq", "codo_izq"), 0.5F, 0F, 0F), new Hilo.Nudo(List.of("torso", "brazo_izq", "antebrazo_izq", "puno_izq"), -2.5F, -2F, 2F), 2.8F, 3F),
+                new Hilo(new Hilo.Nudo(List.of("torso", "cadera"), 4.5F, 4F, 0F), new Hilo.Nudo(List.of("pierna_izq", "pata_izq"), 0F, 0F, 0F), 2.1F, 3F),
+                new Hilo(new Hilo.Nudo(List.of("pierna_izq", "pata_izq"), 0F, 0F, 0F), new Hilo.Nudo(List.of("pierna_izq", "espinilla_izq", "pie_izq"), 0F, 0F, 1F), 2.1F, 3F));
             case "clay_ancho_b_barril" -> List.of(
                 new Hilo(new Hilo.Nudo(List.of("torso"), 0F, -13F, 0F), new Hilo.Nudo(List.of("torso", "cabeza", "dentro"), 0F, 0F, 0F), 5.6F, 2.5F),
                 new Hilo(new Hilo.Nudo(List.of("torso", "cabeza", "dentro"), 0F, -3F, 0F), new Hilo.Nudo(List.of("torso", "cabeza", "tapa"), -1F, -1F, -1F), 5.6F, 2.5F),
@@ -2668,97 +2669,104 @@ final class GolemModelle {
         PartDefinition torso = raiz.addOrReplaceChild("torso", CubeListBuilder.create()
             , PartPose.offset(0F, 18F, 0F));
         PartDefinition cabeza = torso.addOrReplaceChild("cabeza", CubeListBuilder.create()
-            .texOffs(64, 83).addBox(-7.5F, -3.9F, -7.3F, 15F, 6F, 14F)
+            .texOffs(140, 54).addBox(-7.5F, -3.9F, -7.3F, 15F, 6F, 14F)
             , PartPose.offsetAndRotation(0F, -16.2F, 0F, -0.13F, 0F, 0F));
         PartDefinition tapa = cabeza.addOrReplaceChild("tapa", CubeListBuilder.create()
-            .texOffs(122, 83).addBox(-9F, -5F, -15.25F, 18F, 5F, 14F)
-            .texOffs(0, 83).addBox(-8F, -5F, -16.25F, 16F, 5F, 16F, new CubeDeformation(0.03F))
-            .texOffs(182, 122).addBox(3.6F, -4.25F, -16.95F, 6F, 3F, 3F)
-            .texOffs(194, 104).addBox(-9.5F, -3.95F, -11.25F, 4F, 3F, 9F)
-            .texOffs(160, 122).addBox(-7.9F, -4.1F, -2.25F, 8F, 3F, 3F)
-            .texOffs(28, 131).addBox(1.25F, -6F, -1.25F, 8F, 1F, 1F)
-            .texOffs(68, 122).addBox(7.75F, -6F, -7.25F, 1F, 1F, 6F)
+            .texOffs(0, 75).addBox(-9F, -5F, -15.25F, 18F, 5F, 14F)
+            .texOffs(0, 54).addBox(-8F, -5F, -16.25F, 16F, 5F, 16F, new CubeDeformation(0.03F))
+            .texOffs(200, 110).addBox(3.6F, -4.25F, -16.95F, 6F, 3F, 3F)
+            .texOffs(206, 94).addBox(-9.5F, -3.95F, -11.25F, 4F, 3F, 9F)
+            .texOffs(178, 110).addBox(-7.9F, -4.1F, -2.25F, 8F, 3F, 3F)
+            .texOffs(56, 119).addBox(1.25F, -6F, -1.25F, 8F, 1F, 1F)
+            .texOffs(86, 110).addBox(7.75F, -6F, -7.25F, 1F, 1F, 6F)
             , PartPose.offsetAndRotation(0F, 0F, 8.25F, -0.3F, 0F, -0.13F));
         tapa.addOrReplaceChild("casco", CubeListBuilder.create()
-            .texOffs(232, 122).addBox(-2F, -1.5F, -1.5F, 4F, 3F, 3F)
-            .texOffs(124, 122).addBox(-1.5F, -2F, -1.5F, 3F, 4F, 3F, new CubeDeformation(0.03F))
-            .texOffs(82, 122).addBox(-1.5F, -1.5F, -2F, 3F, 3F, 4F, new CubeDeformation(0.06F))
+            .texOffs(0, 119).addBox(-2F, -1.5F, -1.5F, 4F, 3F, 3F)
+            .texOffs(142, 110).addBox(-1.5F, -2F, -1.5F, 3F, 4F, 3F, new CubeDeformation(0.03F))
+            .texOffs(100, 110).addBox(-1.5F, -1.5F, -2F, 3F, 3F, 4F, new CubeDeformation(0.06F))
             , PartPose.offset(5.25F, -5.5F, -3.75F));
         tapa.addOrReplaceChild("sello", CubeListBuilder.create()
             , PartPose.offsetAndRotation(0F, -5.1F, -8.25F, -1.571F, 0F, 0F));
         torso.addOrReplaceChild("cintura", CubeListBuilder.create()
-            .texOffs(162, 29).addBox(-9F, 0F, -10F, 18F, 6F, 20F)
-            .texOffs(120, 0).addBox(-8F, 0F, -11F, 16F, 6F, 22F, new CubeDeformation(0.03F))
+            .texOffs(168, 0).addBox(-9F, 0F, -10F, 18F, 6F, 20F)
+            .texOffs(0, 0).addBox(-8F, 0F, -11F, 16F, 6F, 22F, new CubeDeformation(0.03F))
             , PartPose.offset(0F, -7.2F, 0F));
         torso.addOrReplaceChild("cadera", CubeListBuilder.create()
-            .texOffs(152, 57).addBox(-8F, 0F, -9F, 16F, 6F, 18F)
-            .texOffs(0, 57).addBox(-7F, 0F, -10F, 14F, 6F, 20F, new CubeDeformation(0.03F))
+            .texOffs(160, 28).addBox(-8F, 0F, -9F, 16F, 6F, 18F)
+            .texOffs(0, 28).addBox(-7F, 0F, -10F, 14F, 6F, 20F, new CubeDeformation(0.03F))
             , PartPose.offset(0F, -6F, 0F));
+        torso.addOrReplaceChild("espalda", CubeListBuilder.create()
+            .texOffs(64, 75).addBox(-9F, 0F, -5.5F, 11F, 7F, 11F)
+            .texOffs(198, 54).addBox(-8F, 0F, -6.5F, 9F, 7F, 13F, new CubeDeformation(0.03F))
+            .texOffs(42, 119).addBox(-9F, 3F, 5.4F, 5F, 3F, 2F)
+            .texOffs(36, 94).addBox(2F, 1F, -5.5F, 7F, 6F, 10F)
+            .texOffs(180, 75).addBox(3F, 1F, -6.5F, 5F, 6F, 12F, new CubeDeformation(0.03F))
+            , PartPose.offset(0F, -14.2F, 4.5F));
         torso.addOrReplaceChild("pecho_der", CubeListBuilder.create()
-            .texOffs(42, 29).addBox(-5F, -3.5F, -10F, 10F, 7F, 20F)
-            .texOffs(0, 0).addBox(-4F, -3.5F, -11F, 8F, 7F, 22F, new CubeDeformation(0.03F))
-            .texOffs(200, 122).addBox(-5.1F, -1.3F, -11.9F, 5F, 3F, 3F)
-            , PartPose.offsetAndRotation(-5.2F, -12.7F, 0F, 0F, 0F, -0.13F));
+            .texOffs(138, 94).addBox(-5F, -3.5F, -3.5F, 10F, 7F, 7F)
+            .texOffs(70, 94).addBox(-4F, -3.5F, -4.5F, 8F, 7F, 9F, new CubeDeformation(0.03F))
+            .texOffs(218, 110).addBox(-5.1F, -1.3F, -5.5F, 5F, 3F, 3F)
+            , PartPose.offsetAndRotation(-5.2F, -12.7F, -6.5F, 0F, 0F, -0.13F));
         PartDefinition brazo_der = torso.addOrReplaceChild("brazo_der", CubeListBuilder.create()
             , PartPose.offset(-9.5F, -12.2F, 0F));
         brazo_der.addOrReplaceChild("codo_der", CubeListBuilder.create()
-            .texOffs(0, 131).addBox(-2F, -1.5F, -1.5F, 4F, 3F, 3F)
-            .texOffs(136, 122).addBox(-1.5F, -2F, -1.5F, 3F, 4F, 3F, new CubeDeformation(0.03F))
-            .texOffs(96, 122).addBox(-1.5F, -1.5F, -2F, 3F, 3F, 4F, new CubeDeformation(0.06F))
-            , PartPose.offset(-2.5F, 0F, 0F));
+            .texOffs(50, 110).addBox(-2.5F, -2F, -2F, 5F, 4F, 4F)
+            .texOffs(18, 110).addBox(-2F, -2.5F, -2F, 4F, 5F, 4F, new CubeDeformation(0.03F))
+            .texOffs(232, 94).addBox(-2F, -2F, -2.5F, 4F, 4F, 5F, new CubeDeformation(0.06F))
+            , PartPose.offset(-2.5F, 0F, 2F));
         PartDefinition antebrazo_der = brazo_der.addOrReplaceChild("antebrazo_der", CubeListBuilder.create()
             , PartPose.offset(-4F, 0F, 0F));
         antebrazo_der.addOrReplaceChild("puno_der", CubeListBuilder.create()
-            .texOffs(68, 57).addBox(-3.5F, -6F, -7F, 7F, 12F, 14F)
-            .texOffs(196, 0).addBox(-2.5F, -6F, -8F, 5F, 12F, 16F, new CubeDeformation(0.03F))
-            .texOffs(42, 104).addBox(-3.5F, 5F, -6.5F, 4F, 4F, 13F, new CubeDeformation(0.03F))
-            , PartPose.offset(-3.5F, 2.5F, 0F));
+            .texOffs(68, 28).addBox(-4.5F, -5.5F, -7F, 9F, 11F, 14F)
+            .texOffs(76, 0).addBox(-3.5F, -5.5F, -8F, 7F, 11F, 16F, new CubeDeformation(0.03F))
+            .texOffs(64, 54).addBox(-4.5F, 4.5F, -8F, 3F, 5F, 16F, new CubeDeformation(0.06F))
+            , PartPose.offset(-4.5F, 2F, 0F));
         PartDefinition pierna_der = raiz.addOrReplaceChild("pierna_der", CubeListBuilder.create()
-            , PartPose.offset(-5F, 18F, 0F));
+            , PartPose.offset(-4.5F, 18F, 0F));
         pierna_der.addOrReplaceChild("pata_der", CubeListBuilder.create()
-            .texOffs(32, 122).addBox(-2.5F, -2F, -2F, 5F, 4F, 4F)
-            .texOffs(0, 122).addBox(-2F, -2.5F, -2F, 4F, 5F, 4F, new CubeDeformation(0.03F))
-            .texOffs(220, 104).addBox(-2F, -2F, -2.5F, 4F, 4F, 5F)
+            .texOffs(14, 119).addBox(-2F, -1.5F, -1.5F, 4F, 3F, 3F)
+            .texOffs(154, 110).addBox(-1.5F, -2F, -1.5F, 3F, 4F, 3F, new CubeDeformation(0.03F))
+            .texOffs(114, 110).addBox(-1.5F, -1.5F, -2F, 3F, 3F, 4F)
             , PartPose.offset(0F, 1F, 0F));
         PartDefinition espinilla_der = pierna_der.addOrReplaceChild("espinilla_der", CubeListBuilder.create()
             , PartPose.offset(0F, 2F, 0F));
         espinilla_der.addOrReplaceChild("pie_der", CubeListBuilder.create()
-            .texOffs(110, 104).addBox(-4.5F, -2F, -6F, 9F, 4F, 12F)
-            .texOffs(186, 83).addBox(-3.5F, -2F, -7F, 7F, 4F, 14F, new CubeDeformation(0.03F))
+            .texOffs(214, 75).addBox(-3F, -2F, -6F, 6F, 4F, 12F)
+            .texOffs(108, 75).addBox(-2F, -2F, -7F, 4F, 4F, 14F, new CubeDeformation(0.03F))
             , PartPose.offset(0F, 2F, -1F));
         torso.addOrReplaceChild("pecho_izq", CubeListBuilder.create()
-            .texOffs(102, 29).addBox(-5F, -3.5F, -10F, 10F, 7F, 20F)
-            .texOffs(60, 0).addBox(-4F, -3.5F, -11F, 8F, 7F, 22F, new CubeDeformation(0.03F))
-            .texOffs(216, 122).addBox(0.1F, -1.3F, -11.9F, 5F, 3F, 3F)
-            , PartPose.offsetAndRotation(5.2F, -12.7F, 0F, 0F, 0F, 0.13F));
+            .texOffs(172, 94).addBox(-5F, -3.5F, -3.5F, 10F, 7F, 7F)
+            .texOffs(104, 94).addBox(-4F, -3.5F, -4.5F, 8F, 7F, 9F, new CubeDeformation(0.03F))
+            .texOffs(234, 110).addBox(0.1F, -1.3F, -5.5F, 5F, 3F, 3F)
+            , PartPose.offsetAndRotation(5.2F, -12.7F, -6.5F, 0F, 0F, 0.13F));
         PartDefinition brazo_izq = torso.addOrReplaceChild("brazo_izq", CubeListBuilder.create()
             , PartPose.offset(9.5F, -12.2F, 0F));
         brazo_izq.addOrReplaceChild("codo_izq", CubeListBuilder.create()
-            .texOffs(14, 131).addBox(-2F, -1.5F, -1.5F, 4F, 3F, 3F)
-            .texOffs(148, 122).addBox(-1.5F, -2F, -1.5F, 3F, 4F, 3F, new CubeDeformation(0.03F))
-            .texOffs(110, 122).addBox(-1.5F, -1.5F, -2F, 3F, 3F, 4F, new CubeDeformation(0.06F))
-            , PartPose.offset(2.5F, 0F, 0F));
+            .texOffs(68, 110).addBox(-2.5F, -2F, -2F, 5F, 4F, 4F)
+            .texOffs(34, 110).addBox(-2F, -2.5F, -2F, 4F, 5F, 4F, new CubeDeformation(0.03F))
+            .texOffs(0, 110).addBox(-2F, -2F, -2.5F, 4F, 4F, 5F, new CubeDeformation(0.06F))
+            , PartPose.offset(2.5F, 0F, 2F));
         PartDefinition antebrazo_izq = brazo_izq.addOrReplaceChild("antebrazo_izq", CubeListBuilder.create()
             , PartPose.offset(4F, 0F, 0F));
         antebrazo_izq.addOrReplaceChild("puno_izq", CubeListBuilder.create()
-            .texOffs(110, 57).addBox(-3.5F, -6F, -7F, 7F, 12F, 14F)
-            .texOffs(0, 29).addBox(-2.5F, -6F, -8F, 5F, 12F, 16F, new CubeDeformation(0.03F))
-            .texOffs(76, 104).addBox(-0.5F, 5F, -6.5F, 4F, 4F, 13F, new CubeDeformation(0.03F))
-            , PartPose.offset(3.5F, 2.5F, 0F));
+            .texOffs(114, 28).addBox(-4.5F, -5.5F, -7F, 9F, 11F, 14F)
+            .texOffs(122, 0).addBox(-3.5F, -5.5F, -8F, 7F, 11F, 16F, new CubeDeformation(0.03F))
+            .texOffs(102, 54).addBox(1.5F, 4.5F, -8F, 3F, 5F, 16F, new CubeDeformation(0.06F))
+            , PartPose.offset(4.5F, 2F, 0F));
         PartDefinition pierna_izq = raiz.addOrReplaceChild("pierna_izq", CubeListBuilder.create()
-            , PartPose.offset(5F, 18F, 0F));
+            , PartPose.offset(4.5F, 18F, 0F));
         pierna_izq.addOrReplaceChild("pata_izq", CubeListBuilder.create()
-            .texOffs(50, 122).addBox(-2.5F, -2F, -2F, 5F, 4F, 4F)
-            .texOffs(16, 122).addBox(-2F, -2.5F, -2F, 4F, 5F, 4F, new CubeDeformation(0.03F))
-            .texOffs(238, 104).addBox(-2F, -2F, -2.5F, 4F, 4F, 5F)
+            .texOffs(28, 119).addBox(-2F, -1.5F, -1.5F, 4F, 3F, 3F)
+            .texOffs(166, 110).addBox(-1.5F, -2F, -1.5F, 3F, 4F, 3F, new CubeDeformation(0.03F))
+            .texOffs(128, 110).addBox(-1.5F, -1.5F, -2F, 3F, 3F, 4F)
             , PartPose.offset(0F, 1F, 0F));
         PartDefinition espinilla_izq = pierna_izq.addOrReplaceChild("espinilla_izq", CubeListBuilder.create()
             , PartPose.offset(0F, 2F, 0F));
         espinilla_izq.addOrReplaceChild("pie_izq", CubeListBuilder.create()
-            .texOffs(152, 104).addBox(-4.5F, -2F, -6F, 9F, 4F, 12F)
-            .texOffs(0, 104).addBox(-3.5F, -2F, -7F, 7F, 4F, 14F, new CubeDeformation(0.03F))
+            .texOffs(0, 94).addBox(-3F, -2F, -6F, 6F, 4F, 12F)
+            .texOffs(144, 75).addBox(-2F, -2F, -7F, 4F, 4F, 14F, new CubeDeformation(0.03F))
             , PartPose.offset(0F, 2F, -1F));
-        return LayerDefinition.create(malla, 256, 256);
+        return LayerDefinition.create(malla, 256, 128);
     }
 
     static LayerDefinition steinriese_coloso() {
